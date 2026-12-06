@@ -562,6 +562,275 @@
                 </div>
 
                 <!-- CHẾ ĐỘ 1: XEM THEO NGÀY -->
+                <div id="menu-daily-container" class="mt-5">
+                    <!-- Thanh tab chọn Thứ 2 -> Chủ Nhật -->
+                    <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 no-print" role="tablist" aria-label="Chọn ngày trong tuần"></div>
+
+                    <!-- Tiêu đề ngày đang chọn -->
+                    <div class="mt-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 id="active-day-title" class="text-base sm:text-lg font-bold text-slate-900">Thực đơn Thứ 2</h4>
+                        <span id="active-day-total" class="text-xs sm:text-sm font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-lg border border-teal-100">
+                            Tổng mục tiêu: 0 kcal
+                        </span>
+                    </div>
+
+                    <!-- Lưới 4 bữa ăn trong ngày -->
+                    <div id="daily-meals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- CHẾ ĐỘ 2: TỔNG QUAN CẢ TUẦN -->
+                <div id="menu-weekly-container" class="hidden mt-5">
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200">
+                                    <th class="py-3 px-3.5 font-bold whitespace-nowrap">Ngày</th>
+                                    <th class="py-3 px-3.5 font-bold min-w-[180px]">
+                                        🌅 Bữa sáng <span id="wk-kcal-breakfast" class="block text-[11px] font-medium text-amber-700"></span>
+                                    </th>
+                                    <th class="py-3 px-3.5 font-bold min-w-[180px]">
+                                        ☀️ Bữa trưa <span id="wk-kcal-lunch" class="block text-[11px] font-medium text-emerald-700"></span>
+                                    </th>
+                                    <th class="py-3 px-3.5 font-bold min-w-[150px]">
+                                        🍎 Bữa phụ <span id="wk-kcal-snack" class="block text-[11px] font-medium text-sky-700"></span>
+                                    </th>
+                                    <th class="py-3 px-3.5 font-bold min-w-[180px]">
+                                        🌙 Bữa tối <span id="wk-kcal-dinner" class="block text-[11px] font-medium text-indigo-700"></span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="weekly-menu-tbody" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mẹo chế biến chuẩn Việt Nam -->
+                <div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80 print-break-inside-avoid">
+                    <h4 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span>🥢</span> Nguyên tắc chế biến &amp; ăn uống chuẩn Việt giúp giảm mỡ hiệu quả
+                    </h4>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>Ưu tiên luộc, hấp, áp chảo, nướng nồi chiên không dầu:</strong> Hạn chế tối đa chiên ngập dầu và nêm nhiều đường khi kho/rim.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>Thứ tự ăn khoa học:</strong> Ăn <em>Rau xanh → Đạm (thịt/cá/trứng) → Tinh bột (cơm/bún)</em> giúp kiểm soát đường huyết và no lâu hơn.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>Kiểm soát nước chấm &amp; nước dùng:</strong> Pha nhạt nước mắm, hạn chế chấm tương ngọt, hớt bỏ váng mỡ khi ăn phở/bún nước.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>Khi ăn ngoài:</strong> Luôn dặn quán <em>"ít cơm/ít bánh, bỏ da gà, không mỡ hành, thêm rau trụng"</em> để giữ đúng mức calo.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="bg-white border-t border-slate-200/80 mt-8 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-500 leading-relaxed">
+            <p><strong>Lưu ý y khoa:</strong> Chỉ số BMI, BMR/TDEE và thực đơn chỉ mang tính tham khảo cho người trưởng thành (không áp dụng cho phụ nữ mang thai, vận động viên chuyên nghiệp hoặc người có bệnh lý nền đặc biệt). Hãy tham khảo ý kiến bác sĩ hoặc chuyên gia dinh dưỡng khi cần lộ trình chuyên sâu.</p>
+        </div>
+    </footer>
+
+    <script>
+        // CẤU HÌNH TIÊU CHUẨN PHÂN LOẠI BMI (IDI & WPRO CHÂU Á VÀ WHO QUỐC TẾ)
+        const STANDARDS = {
+            asia: {
+                name: 'IDI & WPRO',
+                fullName: 'IDI & WPRO (Châu Á - Thái Bình Dương)',
+                desc: 'Khuyến nghị cho người Việt Nam và khu vực Châu Á - Thái Bình Dương.',
+                normalMin: 18.5,
+                normalMax: 22.9,
+                overweightThreshold: 23.0,
+                scaleMin: 14,
+                scaleMax: 35,
+                ticks: [14, 18.5, 23, 25, 30, 35],
+                categories: [
+                    {
+                        id: 'underweight',
+                        label: 'Thiếu cân (Gầy)',
+                        min: 0,
+                        max: 18.5,
+                        rangeText: '< 18.5',
+                        barColor: 'bg-sky-400',
+                        dotColor: 'bg-sky-500',
+                        badgeClass: 'bg-sky-100 text-sky-800',
+                        rowHighlight: 'bg-sky-50 text-sky-900 font-semibold'
+                    },
+                    {
+                        id: 'normal',
+                        label: 'Bình thường',
+                        min: 18.5,
+                        max: 23.0,
+                        rangeText: '18.5 – 22.9',
+                        barColor: 'bg-emerald-500',
+                        dotColor: 'bg-emerald-500',
+                        badgeClass: 'bg-emerald-100 text-emerald-800',
+                        rowHighlight: 'bg-emerald-50 text-emerald-900 font-semibold'
+                    },
+                    {
+                        id: 'overweight',
+                        label: 'Thừa cân (Tiền béo phì)',
+                        min: 23.0,
+                        max: 25.0,
+                        rangeText: '23.0 – 24.9',
+                        barColor: 'bg-amber-400',
+                        dotColor: 'bg-amber-500',
+                        badgeClass: 'bg-amber-100 text-amber-800',
+                        rowHighlight: 'bg-amber-50 text-amber-900 font-semibold'
+                    },
+                    {
+                        id: 'obese1',
+                        label: 'Béo phì độ I',
+                        min: 25.0,
+                        max: 30.0,
+                        rangeText: '25.0 – 29.9',
+                        barColor: 'bg-orange-500',
+                        dotColor: 'bg-orange-500',
+                        badgeClass: 'bg-orange-100 text-orange-800',
+                        rowHighlight: 'bg-orange-50 text-orange-900 font-semibold'
+                    },
+                    {
+                        id: 'obese2',
+                        label: 'Béo phì độ II',
+                        min: 30.0,
+                        max: Infinity,
+                        rangeText: '≥ 30.0',
+                        barColor: 'bg-rose-600',
+                        dotColor: 'bg-rose-600',
+                        badgeClass: 'bg-rose-100 text-rose-800',
+                        rowHighlight: 'bg-rose-50 text-rose-900 font-semibold'
+                    }
+                ]
+            },
+            who: {
+                name: 'WHO',
+                fullName: 'WHO (Tổ chức Y tế Thế giới - Quốc tế)',
+                desc: 'Tiêu chuẩn chung áp dụng rộng rãi trên toàn cầu theo Tổ chức Y tế Thế giới.',
+                normalMin: 18.5,
+                normalMax: 24.9,
+                overweightThreshold: 25.0,
+                scaleMin: 14,
+                scaleMax: 42,
+                ticks: [14, 18.5, 25, 30, 35, 40],
+                categories: [
+                    {
+                        id: 'underweight',
+                        label: 'Thiếu cân (Gầy)',
+                        min: 0,
+                        max: 18.5,
+                        rangeText: '< 18.5',
+                        barColor: 'bg-sky-400',
+                        dotColor: 'bg-sky-500',
+                        badgeClass: 'bg-sky-100 text-sky-800',
+                        rowHighlight: 'bg-sky-50 text-sky-900 font-semibold'
+                    },
+                    {
+                        id: 'normal',
+                        label: 'Bình thường',
+                        min: 18.5,
+                        max: 25.0,
+                        rangeText: '18.5 – 24.9',
+                        barColor: 'bg-emerald-500',
+                        dotColor: 'bg-emerald-500',
+                        badgeClass: 'bg-emerald-100 text-emerald-800',
+                        rowHighlight: 'bg-emerald-50 text-emerald-900 font-semibold'
+                    },
+                    {
+                        id: 'overweight',
+                        label: 'Thừa cân',
+                        min: 25.0,
+                        max: 30.0,
+                        rangeText: '25.0 – 29.9',
+                        barColor: 'bg-amber-400',
+                        dotColor: 'bg-amber-500',
+                        badgeClass: 'bg-amber-100 text-amber-800',
+                        rowHighlight: 'bg-amber-50 text-amber-900 font-semibold'
+                    },
+                    {
+                        id: 'obese1',
+                        label: 'Béo phì độ I',
+                        min: 30.0,
+                        max: 35.0,
+                        rangeText: '30.0 – 34.9',
+                        barColor: 'bg-orange-500',
+                        dotColor: 'bg-orange-500',
+                        badgeClass: 'bg-orange-100 text-orange-800',
+                        rowHighlight: 'bg-orange-50 text-orange-900 font-semibold'
+                    },
+                    {
+                        id: 'obese2',
+                        label: 'Béo phì độ II',
+                        min: 35.0,
+                        max: 40.0,
+                        rangeText: '35.0 – 39.9',
+                        barColor: 'bg-rose-500',
+                        dotColor: 'bg-rose-500',
+                        badgeClass: 'bg-rose-100 text-rose-800',
+                        rowHighlight: 'bg-rose-50 text-rose-900 font-semibold'
+                    },
+                    {
+                        id: 'obese3',
+                        label: 'Béo phì độ III',
+                        min: 40.0,
+                        max: Infinity,
+                        rangeText: '≥ 40.0',
+                        barColor: 'bg-red-700',
+                        dotColor: 'bg-red-700',
+                        badgeClass: 'bg-red-100 text-red-800',
+                        rowHighlight: 'bg-red-50 text-red-900 font-semibold'
+                    }
+                ]
+            }
+        };
+
+        // CẤU HÌNH TỐC ĐỘ GIẢM CÂN (MỨC THÂM HỤT CALO MỖI NGÀY)
+        const PACES = {
+            mild: { deficit: 300 },
+            standard: { deficit: 500 },
+            aggressive: { deficit: 750 }
+        };
+
+        // CẤU HÌNH 3 CHẾ ĐỘ PHÂN BỔ DINH DƯỠNG (MACROS)
+        const MACRO_PRESETS = {
+            balanced: {
+                name: 'Cân bằng giảm mỡ',
+                desc: 'Món Việt quen thuộc tinh chỉnh lành mạnh, không lặp món giữa các ngày, dễ nấu hoặc dễ mua.',
+                carb: 40,
+                protein: 30,
+                fat: 30
+            },
+            highprotein: {
+                name: 'Giàu Đạm giữ cơ',
+                desc: 'Tăng cường đạm nạc từ ức gà, thịt bò, cá, tôm và trứng giúp no lâu và bảo toàn khối cơ khi giảm mỡ.',
+                carb: 35,
+                protein: 40,
+                fat: 25
+            },
+            lowcarb: {
+                name: 'Low-Carb',
+                desc: 'Giảm tối đa tinh bột trắng, ưu tiên rau xanh và chất béo tốt (trái bơ, cá béo, dầu ô liu, các loại hạt).',
+                carb: 20,
+                protein: 35,
+                fat: 45
+            }
+        };
+
+        // CẤU HÌNH TỶ LỆ PHÂN BỔ CALO CHO 4 BỮA TRONG NGÀY
+        const MEAL_SLOTS = [
+            { key: 'breakfast', label: 'Bữa sáng', icon: '🌅', pct: 0.25, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200' },
+            { key: 'lunch', label: 'Bữa trưa', icon: '☀️', pct: 0.35, badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+            { key: 'snack', label: 'Bữa phụ chiều', icon: '🍎', pct: 0.10, badgeClass: 'bg-sky-50 text-sky-800 border-sky-200' },
+            { key: 'dinner', label: 'Bữa tối', icon: '🌙', pct: 0.30, badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200' }
+        ];
+
         // 3 BỘ THỰC ĐƠN 7 NGÀY CHUẨN ẨM THỰC VIỆT NAM (ĐỊNH LƯỢNG GRAM CHI TIẾT Ở MỨC CHUẨN 1.800 KCAL)
         const WEEKLY_MENUS = {
             balanced: [
