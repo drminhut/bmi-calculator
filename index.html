@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Công Cụ Tính Chỉ Số BMI Chuẩn Y Khoa</title>
+    <title>Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Tải font chữ Inter hỗ trợ tiếng Việt -->
@@ -16,15 +16,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        medical: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                        }
                     }
                 }
             }
@@ -35,20 +26,20 @@
 
     <!-- Thanh tiêu đề (Header) -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20 backdrop-blur-md bg-white/90">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0">
                     <!-- Icon Y tế / Trái tim -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Tính Chỉ Số BMI</h1>
-                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng chuẩn y khoa</p>
+                    <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight">Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng, tính năng lượng (BMR/TDEE) &amp; lộ trình dinh dưỡng chuẩn y khoa</p>
                 </div>
             </div>
-            <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100">
+            <div class="hidden md:flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-teal-500"></span>
                 IDI &amp; WPRO / WHO
             </div>
@@ -56,22 +47,22 @@
     </header>
 
     <!-- Nội dung chính -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         
-        <!-- Lưới 2 cột trên màn hình lớn, 1 cột trên điện thoại -->
+        <!-- PHẦN 1 & 2: NHẬP LIỆU VÀ KẾT QUẢ BMI -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             <!-- CỘT TRÁI: Form nhập liệu -->
             <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="mb-5">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Thông số cơ thể</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Nhập cân nặng (kg) và chiều cao (m) của bạn</p>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Thông số cơ thể &amp; Vận động</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Nhập thông tin để tính BMI và kế hoạch dinh dưỡng</p>
                 </div>
 
                 <!-- Bộ chọn tiêu chuẩn phân loại -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                        Tiêu chuẩn phân loại
+                        Tiêu chuẩn đánh giá BMI
                     </label>
                     <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="radiogroup" aria-label="Tiêu chuẩn phân loại BMI">
                         <button type="button" id="std-asia" onclick="setStandard('asia')"
@@ -89,50 +80,99 @@
                 </div>
 
                 <form id="bmi-form" novalidate class="space-y-4">
-                    <!-- Nhập Cân nặng (kg) -->
-                    <div>
-                        <label for="weight" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                            Cân nặng
-                        </label>
-                        <div class="relative">
-                            <input type="number" id="weight" name="weight" step="0.1" min="1" max="500"
-                                placeholder="Ví dụ: 65.5"
-                                inputmode="decimal"
-                                class="w-full pl-4 pr-14 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
-                                kg
-                            </span>
+                    <!-- Hàng 1: Cân nặng & Chiều cao -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Cân nặng (kg) -->
+                        <div>
+                            <label for="weight" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Cân nặng
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="weight" name="weight" step="0.1" min="1" max="500"
+                                    value="72" placeholder="Ví dụ: 72" inputmode="decimal"
+                                    class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
+                                    kg
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Chiều cao (m) -->
+                        <div>
+                            <label for="height" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Chiều cao
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="height" name="height" step="0.01" min="0.3" max="3.0"
+                                    value="1.65" placeholder="Ví dụ: 1.65" inputmode="decimal"
+                                    class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
+                                    m
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Nhập Chiều cao (m) -->
-                    <div>
-                        <label for="height" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                            Chiều cao
-                        </label>
-                        <div class="relative">
-                            <input type="number" id="height" name="height" step="0.01" min="0.3" max="3.0"
-                                placeholder="Ví dụ: 1.70"
-                                inputmode="decimal"
-                                class="w-full pl-4 pr-14 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
-                                m
-                            </span>
+                    <!-- Cảnh báo thông minh khi người dùng lỡ nhập cm (giá trị > 3) -->
+                    <div id="cm-warning" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                        <div class="flex items-start gap-2 text-xs text-amber-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <span id="cm-warning-text">Có vẻ bạn đang nhập theo centimet (cm)?</span>
+                        </div>
+                        <button type="button" id="convert-cm-btn"
+                            class="shrink-0 text-xs font-semibold text-amber-900 bg-amber-200/80 hover:bg-amber-300 px-2.5 py-1.5 rounded-lg transition-colors">
+                            Đổi sang m
+                        </button>
+                    </div>
+
+                    <!-- Hàng 2: Giới tính & Tuổi (Phục vụ tính BMR/TDEE) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-slate-100">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Giới tính
+                            </label>
+                            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                                <button type="button" id="gender-male" onclick="setGender('male')"
+                                    class="py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm">
+                                    Nam
+                                </button>
+                                <button type="button" id="gender-female" onclick="setGender('female')"
+                                    class="py-2 px-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+                                    Nữ
+                                </button>
+                            </div>
                         </div>
 
-                        <!-- Cảnh báo thông minh khi người dùng lỡ nhập cm (giá trị > 3) -->
-                        <div id="cm-warning" class="hidden mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start justify-between gap-2">
-                            <div class="flex items-start gap-2 text-xs text-amber-800">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                </svg>
-                                <span id="cm-warning-text">Có vẻ bạn đang nhập theo centimet (cm)?</span>
+                        <div>
+                            <label for="age" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Tuổi
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="age" name="age" step="1" min="15" max="100"
+                                    value="25" placeholder="Ví dụ: 25" inputmode="numeric"
+                                    class="w-full pl-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 select-none">
+                                    tuổi
+                                </span>
                             </div>
-                            <button type="button" id="convert-cm-btn"
-                                class="shrink-0 text-xs font-semibold text-amber-900 bg-amber-200/80 hover:bg-amber-300 px-2.5 py-1 rounded-lg transition-colors">
-                                Đổi sang m
-                            </button>
                         </div>
+                    </div>
+
+                    <!-- Hàng 3: Mức độ vận động -->
+                    <div>
+                        <label for="activity" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Mức độ vận động
+                        </label>
+                        <select id="activity" name="activity"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                            <option value="1.2" selected>Ít vận động (làm văn phòng, ít tập luyện) — x1.2</option>
+                            <option value="1.375">Vận động nhẹ (tập 1–3 buổi/tuần) — x1.375</option>
+                            <option value="1.55">Vận động vừa (tập 3–5 buổi/tuần) — x1.55</option>
+                            <option value="1.725">Vận động nhiều (tập 6–7 buổi/tuần) — x1.725</option>
+                            <option value="1.9">Vận động rất nhiều (lao động nặng / VĐV) — x1.9</option>
+                        </select>
                     </div>
 
                     <!-- Thông báo lỗi nhập liệu -->
@@ -147,7 +187,7 @@
                     <div class="pt-2 flex gap-3">
                         <button type="submit"
                             class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold text-sm sm:text-base shadow-sm shadow-teal-600/20 active:scale-[0.99] transition-all">
-                            Tính BMI
+                            Tính BMI &amp; Dinh Dưỡng
                         </button>
                         <button type="button" id="reset-btn"
                             class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base active:scale-[0.99] transition-all">
@@ -157,24 +197,26 @@
                 </form>
 
                 <!-- Ghi chú công thức -->
-                <div class="mt-6 pt-5 border-t border-slate-100">
-                    <div class="flex items-center justify-between text-xs text-slate-500">
-                        <span class="font-medium">Công thức tính:</span>
-                        <span class="font-mono font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
-                            BMI = Cân nặng (kg) / [Chiều cao (m)]²
-                        </span>
+                <div class="mt-5 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-500">
+                    <div class="flex items-center justify-between gap-2">
+                        <span>Công thức BMI:</span>
+                        <span class="font-mono font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">kg / m²</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span>Công thức BMR:</span>
+                        <span class="font-mono font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">Mifflin-St Jeor</span>
                     </div>
                 </div>
             </section>
 
-            <!-- CỘT PHẢI: Kết quả & Thước đo -->
+            <!-- CỘT PHẢI: Kết quả BMI & Bảng tham chiếu -->
             <section class="lg:col-span-7 space-y-6">
                 
-                <!-- Khối hiển thị kết quả -->
+                <!-- Khối hiển thị kết quả BMI -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                     
-                    <!-- Trạng thái chờ (chưa nhập) -->
-                    <div id="empty-state" class="py-10 text-center">
+                    <!-- Trạng thái chờ (khi bấm Đặt lại) -->
+                    <div id="empty-state" class="hidden py-10 text-center">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -182,12 +224,12 @@
                         </div>
                         <h3 class="text-base font-bold text-slate-800">Chưa có dữ liệu tính toán</h3>
                         <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-                            Nhập cân nặng và chiều cao của bạn ở biểu mẫu bên cạnh, sau đó nhấn <strong>Tính BMI</strong> để xem kết quả chi tiết.
+                            Nhập thông số cơ thể của bạn ở biểu mẫu bên cạnh và nhấn <strong>Tính BMI &amp; Dinh Dưỡng</strong> để xem kết quả.
                         </p>
                     </div>
 
                     <!-- Trạng thái có kết quả -->
-                    <div id="result-state" class="hidden">
+                    <div id="result-state">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chỉ số BMI của bạn</p>
@@ -222,27 +264,24 @@
                                 </div>
 
                                 <!-- Thanh màu phân đoạn -->
-                                <div id="scale-bar" class="h-3.5 w-full rounded-full overflow-hidden flex shadow-inner bg-slate-100">
-                                    <!-- Các đoạn màu sẽ được render động theo tiêu chuẩn -->
-                                </div>
+                                <div id="scale-bar" class="h-3.5 w-full rounded-full overflow-hidden flex shadow-inner bg-slate-100"></div>
 
                                 <!-- Nhãn mốc số dưới thanh thước đo -->
-                                <div id="scale-ticks" class="relative h-4 mt-1.5 text-[11px] font-medium text-slate-400">
-                                    <!-- Các mốc số sẽ được render động -->
-                                </div>
+                                <div id="scale-ticks" class="relative h-4 mt-1.5 text-[11px] font-medium text-slate-400"></div>
                             </div>
                         </div>
 
-                        <!-- Khoảng cân nặng lý tưởng & Chênh lệch -->
+                        <!-- Khoảng cân nặng lý tưởng & Số cân nặng dư thừa -->
                         <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100">
-                                <p class="text-xs font-semibold text-teal-700 uppercase tracking-wide">Cân nặng lý tưởng</p>
+                                <p class="text-xs font-semibold text-teal-700 uppercase tracking-wide">Khoảng cân nặng lý tưởng</p>
                                 <p id="ideal-weight-range" class="text-lg font-bold text-slate-900 mt-1">-- - -- kg</p>
                                 <p class="text-xs text-slate-500 mt-0.5">Tương ứng chiều cao <span id="res-height-text" class="font-medium text-slate-700"></span></p>
                             </div>
                             <div id="diff-card" class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Đánh giá chênh lệch</p>
-                                <p id="weight-diff-text" class="text-sm font-bold text-slate-800 mt-1.5 leading-snug">--</p>
+                                <p id="diff-card-title" class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Số cân nặng dư thừa</p>
+                                <p id="weight-diff-value" class="text-lg font-extrabold text-slate-900 mt-1">--</p>
+                                <p id="weight-diff-sub" class="text-xs text-slate-600 mt-0.5 leading-snug">--</p>
                             </div>
                         </div>
                     </div>
@@ -265,9 +304,7 @@
                                     <th class="py-3 px-5 sm:px-6 text-right">Chỉ số BMI</th>
                                 </tr>
                             </thead>
-                            <tbody id="reference-tbody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Dữ liệu bảng được render bằng JavaScript -->
-                            </tbody>
+                            <tbody id="reference-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -275,9 +312,254 @@
             </section>
         </div>
 
+        <!-- PHẦN 3: KẾ HOẠCH NĂNG LƯỢNG & DINH DƯỠNG (CHO CÂN NẶNG DƯ / DUY TRÌ / TĂNG CÂN) -->
+        <section id="nutrition-section" class="space-y-6">
+            
+            <!-- Tiêu đề phần Dinh dưỡng + BMR & TDEE -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="nutrition-main-title" class="text-lg sm:text-xl font-bold text-slate-900">Kế Hoạch Năng Lượng &amp; Dinh Dưỡng Giảm Cân</h2>
+                            <p id="nutrition-main-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Phân tích mức calo và dinh dưỡng cụ thể cho số cân nặng dư thừa của bạn</p>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ tóm tắt BMR & TDEE -->
+                    <div class="flex flex-wrap gap-3">
+                        <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">BMR (Chuyển hóa cơ bản)</p>
+                            <p class="text-base sm:text-lg font-extrabold text-slate-900"><span id="bmr-value">0</span> <span class="text-xs font-medium text-slate-500">kcal/ngày</span></p>
+                        </div>
+                        <div class="px-4 py-2.5 rounded-xl bg-teal-50/80 border border-teal-100">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">TDEE (Năng lượng duy trì)</p>
+                            <p class="text-base sm:text-lg font-extrabold text-teal-900"><span id="tdee-value">0</span> <span class="text-xs font-medium text-teal-700">kcal/ngày</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BỘ CHỌN TỐC ĐỘ GIẢM CÂN (Chỉ hiển thị khi có cân nặng dư thừa) -->
+                <div id="pace-selector-block" class="mt-5">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                        Chọn tốc độ giảm cân mục tiêu
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3" role="radiogroup" aria-label="Tốc độ giảm cân">
+                        <button type="button" id="pace-mild" onclick="setPace('mild')"
+                            class="text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-300 transition-all">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold text-slate-800">Nhẹ nhàng</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">-275 kcal/ngày</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Giảm ~0.25 kg/tuần • Dễ duy trì lâu dài</p>
+                        </button>
+
+                        <button type="button" id="pace-standard" onclick="setPace('standard')"
+                            class="text-left p-3.5 rounded-xl border-2 border-teal-500 bg-teal-50/40 transition-all">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold text-teal-900">Khuyến nghị y khoa</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">-500 kcal/ngày</span>
+                            </div>
+                            <p class="text-xs text-teal-700 mt-1">Giảm ~0.5 kg/tuần • An toàn &amp; tối ưu</p>
+                        </button>
+
+                        <button type="button" id="pace-aggressive" onclick="setPace('aggressive')"
+                            class="text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-300 transition-all">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold text-slate-800">Tích cực</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">-825 kcal/ngày</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Giảm ~0.75 kg/tuần • Cần kỷ luật cao</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cảnh báo ngưỡng an toàn y khoa (khi calo mục tiêu < 1200 nữ / 1500 nam) -->
+                <div id="safety-floor-warning" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        <strong class="font-bold">Đã áp dụng ngưỡng an toàn y khoa:</strong>
+                        <span id="safety-floor-text"></span>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ CHỈ SỐ NĂNG LƯỢNG CHÍNH -->
+                <div id="energy-cards-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Thẻ 1: Số cân cần giảm / Mục tiêu -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <p id="card1-label" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Số cân cần giảm</p>
+                        <p id="card1-value" class="text-2xl font-extrabold text-slate-900 mt-1">0.0 kg</p>
+                        <p id="card1-sub" class="text-xs text-slate-500 mt-1">Để về ngưỡng BMI bình thường</p>
+                    </div>
+
+                    <!-- Thẻ 2: Tổng năng lượng mỡ cần đốt -->
+                    <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-100">
+                        <p id="card2-label" class="text-xs font-semibold uppercase tracking-wide text-orange-700">Tổng năng lượng cần đốt</p>
+                        <p id="card2-value" class="text-2xl font-extrabold text-orange-950 mt-1">0 kcal</p>
+                        <p id="card2-sub" class="text-xs text-orange-700/80 mt-1">1 kg mỡ ≈ 7,700 kcal</p>
+                    </div>
+
+                    <!-- Thẻ 3: Năng lượng nạp mục tiêu -->
+                    <div class="p-4 rounded-xl bg-teal-50/80 border border-teal-200/80">
+                        <p id="card3-label" class="text-xs font-semibold uppercase tracking-wide text-teal-800">Năng lượng nạp mục tiêu</p>
+                        <p id="card3-value" class="text-2xl font-extrabold text-teal-950 mt-1">0 kcal</p>
+                        <p id="card3-sub" class="text-xs text-teal-700 mt-1">Mỗi ngày (Thâm hụt 500 kcal)</p>
+                    </div>
+
+                    <!-- Thẻ 4: Thời gian dự kiến -->
+                    <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                        <p id="card4-label" class="text-xs font-semibold uppercase tracking-wide text-indigo-700">Thời gian dự kiến</p>
+                        <p id="card4-value" class="text-2xl font-extrabold text-indigo-950 mt-1">-- tuần</p>
+                        <p id="card4-sub" class="text-xs text-indigo-700/80 mt-1">Tương đương ~-- tháng</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHÂN BỔ DINH DƯỠNG (MACROS) & NƯỚC / CHẤT XƠ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Cột trái: Phân bổ 3 nhóm chất chính -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Phân bổ dinh dưỡng mỗi ngày (Macros)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Tính theo mức năng lượng mục tiêu <strong id="macro-target-kcal" class="text-slate-700">0 kcal/ngày</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Chế độ phân bổ dinh dưỡng -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1 bg-slate-100 rounded-xl mb-5" role="radiogroup" aria-label="Chế độ dinh dưỡng">
+                        <button type="button" id="macro-balanced" onclick="setMacroPreset('balanced')"
+                            class="py-2 px-2.5 rounded-lg text-xs font-semibold transition-all bg-white text-teal-700 shadow-sm">
+                            Cân bằng giảm mỡ<br><span class="text-[11px] font-normal opacity-80">30% Đạm / 40% Bột / 30% Béo</span>
+                        </button>
+                        <button type="button" id="macro-highprotein" onclick="setMacroPreset('highprotein')"
+                            class="py-2 px-2.5 rounded-lg text-xs font-medium transition-all text-slate-600 hover:text-slate-900">
+                            Giàu Đạm giữ cơ<br><span class="text-[11px] font-normal opacity-80">35% Đạm / 35% Bột / 30% Béo</span>
+                        </button>
+                        <button type="button" id="macro-lowcarb" onclick="setMacroPreset('lowcarb')"
+                            class="py-2 px-2.5 rounded-lg text-xs font-medium transition-all text-slate-600 hover:text-slate-900">
+                            Giảm Tinh bột (Low-Carb)<br><span class="text-[11px] font-normal opacity-80">35% Đạm / 25% Bột / 40% Béo</span>
+                        </button>
+                    </div>
+
+                    <!-- Thanh biểu đồ tỷ lệ nhóm chất (Stacked Progress Bar) -->
+                    <div class="mb-5">
+                        <div class="h-4 w-full rounded-full overflow-hidden flex shadow-inner bg-slate-100">
+                            <div id="bar-protein" class="bg-emerald-500 h-full transition-all duration-500" style="width: 30%;" title="Chất đạm (Protein)"></div>
+                            <div id="bar-carb" class="bg-sky-500 h-full transition-all duration-500" style="width: 40%;" title="Tinh bột (Carb)"></div>
+                            <div id="bar-fat" class="bg-amber-400 h-full transition-all duration-500" style="width: 30%;" title="Chất béo tốt (Fat)"></div>
+                        </div>
+                        <div class="flex justify-between text-xs font-medium text-slate-500 mt-2">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Đạm (<span id="pct-protein">30</span>%)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Tinh bột (<span id="pct-carb">40</span>%)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Chất béo (<span id="pct-fat">30</span>%)</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 thẻ gram & kcal chi tiết -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <p class="text-xs font-semibold text-emerald-800">Chất đạm (Protein)</p>
+                            <p class="text-xl font-extrabold text-emerald-950 mt-1"><span id="gram-protein">0</span> <span class="text-xs font-semibold">g/ngày</span></p>
+                            <p class="text-xs text-emerald-700 mt-0.5"><span id="kcal-protein">0</span> kcal • 4 kcal/g</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100">
+                            <p class="text-xs font-semibold text-sky-800">Tinh bột (Carb)</p>
+                            <p class="text-xl font-extrabold text-sky-950 mt-1"><span id="gram-carb">0</span> <span class="text-xs font-semibold">g/ngày</span></p>
+                            <p class="text-xs text-sky-700 mt-0.5"><span id="kcal-carb">0</span> kcal • 4 kcal/g</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                            <p class="text-xs font-semibold text-amber-800">Chất béo tốt (Lipid)</p>
+                            <p class="text-xl font-extrabold text-amber-950 mt-1"><span id="gram-fat">0</span> <span class="text-xs font-semibold">g/ngày</span></p>
+                            <p class="text-xs text-amber-700 mt-0.5"><span id="kcal-fat">0</span> kcal • 9 kcal/g</p>
+                        </div>
+                    </div>
+
+                    <!-- Chất xơ & Lượng nước khuyến nghị -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-lg bg-lime-100 text-lime-700 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">Chất xơ khuyến nghị</p>
+                                <p class="text-sm font-bold text-slate-900">25 – 30 g/ngày</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">Lượng nước cần uống (~35 ml/kg)</p>
+                                <p class="text-sm font-bold text-slate-900"><span id="water-liters">2.5</span> lít/ngày</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Gợi ý phân bổ bữa ăn & thực phẩm Việt Nam -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Gợi ý phân bổ bữa ăn (Ẩm thực Việt)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5 mb-4">Chia nhỏ năng lượng giúp no lâu và kiểm soát đường huyết</p>
+
+                        <div class="space-y-3">
+                            <!-- Bữa sáng 25% -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-slate-800">Bữa sáng (25%)</span>
+                                    <span id="meal-breakfast" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">0 kcal</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">2 quả trứng luộc/ốp la ít dầu + 1 củ khoai lang hoặc 1 lát bánh mì nguyên cám + rau xanh.</p>
+                            </div>
+
+                            <!-- Bữa trưa 35% -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-slate-800">Bữa trưa (35%)</span>
+                                    <span id="meal-lunch" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">0 kcal</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">1 chén cơm gạo lứt + 150g ức gà áp chảo hoặc cá basa/cá hồi + rau luộc chấm nước mắm nhạt.</p>
+                            </div>
+
+                            <!-- Bữa tối 30% -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-slate-800">Bữa tối (30%)</span>
+                                    <span id="meal-dinner" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">0 kcal</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">Đậu hũ non/thịt nạc/tôm hấp + canh rau ngót/bí đao + nửa chén cơm lứt, thêm 1 thìa dầu ô liu.</p>
+                            </div>
+
+                            <!-- Bữa phụ 10% -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-slate-800">Bữa phụ (10%)</span>
+                                    <span id="meal-snack" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">0 kcal</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">1 hộp sữa chua không đường hoặc 1 quả ổi/táo, hoặc 15–20g hạt hạnh nhân/óc chó.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Lưu ý y khoa -->
-        <footer class="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-500 leading-relaxed">
-            <strong class="text-slate-700">Lưu ý y khoa:</strong> Chỉ số BMI là công cụ sàng lọc phổ biến giúp ước lượng tình trạng cân nặng ở người trưởng thành (từ 18 tuổi trở lên). Tuy nhiên, BMI không phân biệt được khối lượng cơ bắp và mỡ thừa, do đó có thể không phản ánh chính xác ở vận động viên, phụ nữ mang thai hoặc người cao tuổi. Hãy tham khảo ý kiến bác sĩ hoặc chuyên gia dinh dưỡng để được tư vấn toàn diện.
+        <footer class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <strong class="text-slate-700">Lưu ý y khoa:</strong> Công cụ này mang tính chất tham khảo dựa trên công thức BMI (IDI &amp; WPRO / WHO) và công thức tính chuyển hóa Mifflin-St Jeor, không thay thế cho chẩn đoán hay tư vấn trực tiếp từ bác sĩ hoặc chuyên gia dinh dưỡng. Chỉ số BMI không phân biệt giữa khối lượng cơ bắp và mỡ thừa, do đó cần cân nhắc thêm ở vận động viên, phụ nữ mang thai hoặc người có bệnh lý nền.
         </footer>
     </main>
 
@@ -294,65 +576,16 @@
                 desc: 'Khuyến nghị cho người Việt Nam và khu vực Châu Á - Thái Bình Dương.',
                 normalMin: 18.5,
                 normalMax: 22.9,
+                overweightThreshold: 23.0,
                 scaleMin: 14,
                 scaleMax: 35,
                 ticks: [18.5, 23, 25, 30],
                 categories: [
-                    {
-                        id: 'underweight',
-                        label: 'Thiếu cân (Gầy)',
-                        rangeText: '< 18.5',
-                        min: 0,
-                        max: 18.5,
-                        barColor: 'bg-sky-400',
-                        dotColor: 'bg-sky-500',
-                        badgeClass: 'bg-sky-100 text-sky-800',
-                        rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900'
-                    },
-                    {
-                        id: 'normal',
-                        label: 'Bình thường',
-                        rangeText: '18.5 – 22.9',
-                        min: 18.5,
-                        max: 23.0,
-                        barColor: 'bg-emerald-500',
-                        dotColor: 'bg-emerald-500',
-                        badgeClass: 'bg-emerald-100 text-emerald-800',
-                        rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900'
-                    },
-                    {
-                        id: 'overweight',
-                        label: 'Thừa cân / Tiền béo phì',
-                        rangeText: '23.0 – 24.9',
-                        min: 23.0,
-                        max: 25.0,
-                        barColor: 'bg-amber-400',
-                        dotColor: 'bg-amber-500',
-                        badgeClass: 'bg-amber-100 text-amber-800',
-                        rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900'
-                    },
-                    {
-                        id: 'obese1',
-                        label: 'Béo phì độ I',
-                        rangeText: '25.0 – 29.9',
-                        min: 25.0,
-                        max: 30.0,
-                        barColor: 'bg-orange-500',
-                        dotColor: 'bg-orange-500',
-                        badgeClass: 'bg-orange-100 text-orange-800',
-                        rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900'
-                    },
-                    {
-                        id: 'obese2',
-                        label: 'Béo phì độ II',
-                        rangeText: '≥ 30.0',
-                        min: 30.0,
-                        max: Infinity,
-                        barColor: 'bg-rose-600',
-                        dotColor: 'bg-rose-600',
-                        badgeClass: 'bg-rose-100 text-rose-800',
-                        rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900'
-                    }
+                    { id: 'underweight', label: 'Thiếu cân (Gầy)', rangeText: '< 18.5', min: 0, max: 18.5, barColor: 'bg-sky-400', dotColor: 'bg-sky-500', badgeClass: 'bg-sky-100 text-sky-800', rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900' },
+                    { id: 'normal', label: 'Bình thường', rangeText: '18.5 – 22.9', min: 18.5, max: 23.0, barColor: 'bg-emerald-500', dotColor: 'bg-emerald-500', badgeClass: 'bg-emerald-100 text-emerald-800', rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900' },
+                    { id: 'overweight', label: 'Thừa cân', rangeText: '23.0 – 24.9', min: 23.0, max: 25.0, barColor: 'bg-amber-400', dotColor: 'bg-amber-500', badgeClass: 'bg-amber-100 text-amber-800', rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900' },
+                    { id: 'obese1', label: 'Béo phì độ I', rangeText: '25.0 – 29.9', min: 25.0, max: 30.0, barColor: 'bg-orange-500', dotColor: 'bg-orange-500', badgeClass: 'bg-orange-100 text-orange-800', rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900' },
+                    { id: 'obese2', label: 'Béo phì độ II', rangeText: '≥ 30.0', min: 30.0, max: Infinity, barColor: 'bg-rose-600', dotColor: 'bg-rose-600', badgeClass: 'bg-rose-100 text-rose-800', rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900' }
                 ]
             },
             who: {
@@ -361,88 +594,48 @@
                 desc: 'Tiêu chuẩn quốc tế áp dụng rộng rãi trên toàn cầu.',
                 normalMin: 18.5,
                 normalMax: 24.9,
+                overweightThreshold: 25.0,
                 scaleMin: 14,
                 scaleMax: 44,
                 ticks: [18.5, 25, 30, 35, 40],
                 categories: [
-                    {
-                        id: 'underweight',
-                        label: 'Thiếu cân (Gầy)',
-                        rangeText: '< 18.5',
-                        min: 0,
-                        max: 18.5,
-                        barColor: 'bg-sky-400',
-                        dotColor: 'bg-sky-500',
-                        badgeClass: 'bg-sky-100 text-sky-800',
-                        rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900'
-                    },
-                    {
-                        id: 'normal',
-                        label: 'Bình thường',
-                        rangeText: '18.5 – 24.9',
-                        min: 18.5,
-                        max: 25.0,
-                        barColor: 'bg-emerald-500',
-                        dotColor: 'bg-emerald-500',
-                        badgeClass: 'bg-emerald-100 text-emerald-800',
-                        rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900'
-                    },
-                    {
-                        id: 'overweight',
-                        label: 'Thừa cân',
-                        rangeText: '25.0 – 29.9',
-                        min: 25.0,
-                        max: 30.0,
-                        barColor: 'bg-amber-400',
-                        dotColor: 'bg-amber-500',
-                        badgeClass: 'bg-amber-100 text-amber-800',
-                        rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900'
-                    },
-                    {
-                        id: 'obese1',
-                        label: 'Béo phì độ I',
-                        rangeText: '30.0 – 34.9',
-                        min: 30.0,
-                        max: 35.0,
-                        barColor: 'bg-orange-500',
-                        dotColor: 'bg-orange-500',
-                        badgeClass: 'bg-orange-100 text-orange-800',
-                        rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900'
-                    },
-                    {
-                        id: 'obese2',
-                        label: 'Béo phì độ II',
-                        rangeText: '35.0 – 39.9',
-                        min: 35.0,
-                        max: 40.0,
-                        barColor: 'bg-red-500',
-                        dotColor: 'bg-red-500',
-                        badgeClass: 'bg-red-100 text-red-800',
-                        rowHighlight: 'bg-red-50/90 font-semibold text-red-900'
-                    },
-                    {
-                        id: 'obese3',
-                        label: 'Béo phì độ III',
-                        rangeText: '≥ 40.0',
-                        min: 40.0,
-                        max: Infinity,
-                        barColor: 'bg-rose-700',
-                        dotColor: 'bg-rose-700',
-                        badgeClass: 'bg-rose-100 text-rose-900',
-                        rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900'
-                    }
+                    { id: 'underweight', label: 'Thiếu cân (Gầy)', rangeText: '< 18.5', min: 0, max: 18.5, barColor: 'bg-sky-400', dotColor: 'bg-sky-500', badgeClass: 'bg-sky-100 text-sky-800', rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900' },
+                    { id: 'normal', label: 'Bình thường', rangeText: '18.5 – 24.9', min: 18.5, max: 25.0, barColor: 'bg-emerald-500', dotColor: 'bg-emerald-500', badgeClass: 'bg-emerald-100 text-emerald-800', rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900' },
+                    { id: 'overweight', label: 'Thừa cân', rangeText: '25.0 – 29.9', min: 25.0, max: 30.0, barColor: 'bg-amber-400', dotColor: 'bg-amber-500', badgeClass: 'bg-amber-100 text-amber-800', rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900' },
+                    { id: 'obese1', label: 'Béo phì độ I', rangeText: '30.0 – 34.9', min: 30.0, max: 35.0, barColor: 'bg-orange-500', dotColor: 'bg-orange-500', badgeClass: 'bg-orange-100 text-orange-800', rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900' },
+                    { id: 'obese2', label: 'Béo phì độ II', rangeText: '35.0 – 39.9', min: 35.0, max: 40.0, barColor: 'bg-red-500', dotColor: 'bg-red-500', badgeClass: 'bg-red-100 text-red-800', rowHighlight: 'bg-red-50/90 font-semibold text-red-900' },
+                    { id: 'obese3', label: 'Béo phì độ III', rangeText: '≥ 40.0', min: 40.0, max: Infinity, barColor: 'bg-rose-700', dotColor: 'bg-rose-700', badgeClass: 'bg-rose-100 text-rose-900', rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900' }
                 ]
             }
         };
 
+        // Cấu hình tốc độ giảm cân (deficit kcal/ngày)
+        const PACES = {
+            mild: { label: 'Nhẹ nhàng', deficit: 275, kgPerWeek: 0.25 },
+            standard: { label: 'Khuyến nghị y khoa', deficit: 500, kgPerWeek: 0.5 },
+            aggressive: { label: 'Tích cực', deficit: 825, kgPerWeek: 0.75 }
+        };
+
+        // Cấu hình 3 chế độ phân bổ nhóm chất (Macros)
+        const MACRO_PRESETS = {
+            balanced: { protein: 30, carb: 40, fat: 30 },
+            highprotein: { protein: 35, carb: 35, fat: 30 },
+            lowcarb: { protein: 35, carb: 25, fat: 40 }
+        };
+
         // Trạng thái ứng dụng
         let currentStandard = 'asia';
-        let lastResult = null; // Lưu kết quả gần nhất { weight, height, bmi }
+        let currentGender = 'male';
+        let currentPace = 'standard';
+        let currentMacro = 'balanced';
+        let lastData = null;
 
-        // Lấy các phần tử DOM
+        // Tham chiếu DOM
         const form = document.getElementById('bmi-form');
         const weightInput = document.getElementById('weight');
         const heightInput = document.getElementById('height');
+        const ageInput = document.getElementById('age');
+        const activitySelect = document.getElementById('activity');
         const resetBtn = document.getElementById('reset-btn');
         const cmWarning = document.getElementById('cm-warning');
         const cmWarningText = document.getElementById('cm-warning-text');
@@ -452,27 +645,14 @@
 
         const emptyState = document.getElementById('empty-state');
         const resultState = document.getElementById('result-state');
-        const bmiValueEl = document.getElementById('bmi-value');
-        const bmiBadgeEl = document.getElementById('bmi-badge');
-        const bmiBadgeDotEl = document.getElementById('bmi-badge-dot');
-        const bmiCategoryLabelEl = document.getElementById('bmi-category-label');
-        const scaleStdNameEl = document.getElementById('scale-std-name');
-        const bmiRangeHintEl = document.getElementById('bmi-range-hint');
-        const bmiPointerEl = document.getElementById('bmi-pointer');
-        const pointerValEl = document.getElementById('pointer-val');
-        const scaleBarEl = document.getElementById('scale-bar');
-        const scaleTicksEl = document.getElementById('scale-ticks');
-        const idealWeightRangeEl = document.getElementById('ideal-weight-range');
-        const resHeightTextEl = document.getElementById('res-height-text');
-        const weightDiffTextEl = document.getElementById('weight-diff-text');
-        const diffCardEl = document.getElementById('diff-card');
+        const nutritionSection = document.getElementById('nutrition-section');
 
-        const tableSubtitleEl = document.getElementById('table-subtitle');
-        const referenceTbodyEl = document.getElementById('reference-tbody');
+        // Định dạng số có dấu phẩy hàng nghìn
+        function fmtNum(num) {
+            return Math.round(num).toLocaleString('vi-VN');
+        }
 
-        /**
-         * Chuyển đổi tiêu chuẩn phân loại (IDI & WPRO hoặc WHO)
-         */
+        // Chuyển đổi tiêu chuẩn BMI
         function setStandard(std) {
             currentStandard = std;
             const stdAsiaBtn = document.getElementById('std-asia');
@@ -489,36 +669,74 @@
 
             descEl.textContent = STANDARDS[std].desc;
             renderScaleBar();
-            
-            // Nếu đã có kết quả, cập nhật lại ngay theo tiêu chuẩn mới
-            if (lastResult) {
-                displayResult(lastResult.weight, lastResult.height, lastResult.bmi);
+            if (lastData) updateAllViews();
+            else renderReferenceTable(null);
+        }
+
+        // Chuyển đổi giới tính
+        function setGender(gender) {
+            currentGender = gender;
+            const maleBtn = document.getElementById('gender-male');
+            const femaleBtn = document.getElementById('gender-female');
+
+            if (gender === 'male') {
+                maleBtn.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
+                femaleBtn.className = 'py-2 px-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
             } else {
-                renderReferenceTable(null);
+                femaleBtn.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
+                maleBtn.className = 'py-2 px-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+            }
+
+            if (lastData) {
+                lastData.gender = gender;
+                updateAllViews();
             }
         }
 
-        /**
-         * Tìm phân loại tương ứng với chỉ số BMI
-         */
+        // Chuyển đổi tốc độ giảm cân
+        function setPace(paceKey) {
+            currentPace = paceKey;
+            ['mild', 'standard', 'aggressive'].forEach((key) => {
+                const btn = document.getElementById(`pace-${key}`);
+                if (key === paceKey) {
+                    btn.className = 'text-left p-3.5 rounded-xl border-2 border-teal-500 bg-teal-50/40 transition-all';
+                } else {
+                    btn.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-300 transition-all';
+                }
+            });
+            if (lastData) updateNutritionPlan();
+        }
+
+        // Chuyển đổi chế độ phân bổ dinh dưỡng
+        function setMacroPreset(presetKey) {
+            currentMacro = presetKey;
+            ['balanced', 'highprotein', 'lowcarb'].forEach((key) => {
+                const btn = document.getElementById(`macro-${key}`);
+                if (key === presetKey) {
+                    btn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition-all bg-white text-teal-700 shadow-sm';
+                } else {
+                    btn.className = 'py-2 px-2.5 rounded-lg text-xs font-medium transition-all text-slate-600 hover:text-slate-900';
+                }
+            });
+            if (lastData) updateNutritionPlan();
+        }
+
+        // Lấy phân loại BMI
         function getCategory(bmi, stdKey) {
             const categories = STANDARDS[stdKey].categories;
             for (const cat of categories) {
-                if (bmi >= cat.min && bmi < cat.max) {
-                    return cat;
-                }
+                if (bmi >= cat.min && bmi < cat.max) return cat;
             }
             return categories[categories.length - 1];
         }
 
-        /**
-         * Vẽ thanh thước đo màu và các mốc số theo tiêu chuẩn hiện tại
-         */
+        // Vẽ thanh thước đo BMI
         function renderScaleBar() {
             const config = STANDARDS[currentStandard];
             const totalSpan = config.scaleMax - config.scaleMin;
+            const scaleBarEl = document.getElementById('scale-bar');
+            const scaleTicksEl = document.getElementById('scale-ticks');
 
-            // Vẽ các đoạn màu
             scaleBarEl.innerHTML = '';
             config.categories.forEach((cat) => {
                 const segStart = Math.max(cat.min, config.scaleMin);
@@ -533,7 +751,6 @@
                 }
             });
 
-            // Vẽ các mốc số bên dưới
             scaleTicksEl.innerHTML = '';
             config.ticks.forEach((tick) => {
                 const posPct = ((tick - config.scaleMin) / totalSpan) * 100;
@@ -545,179 +762,382 @@
             });
         }
 
-        /**
-         * Vẽ bảng tham chiếu phân loại và làm nổi bật dòng hiện tại
-         */
+        // Vẽ bảng tham chiếu phân loại BMI
         function renderReferenceTable(activeCategoryId) {
             const config = STANDARDS[currentStandard];
-            tableSubtitleEl.textContent = `Theo tiêu chuẩn ${config.fullName}`;
-            referenceTbodyEl.innerHTML = '';
+            document.getElementById('table-subtitle').textContent = `Theo tiêu chuẩn ${config.fullName}`;
+            const tbody = document.getElementById('reference-tbody');
+            tbody.innerHTML = '';
 
             config.categories.forEach((cat) => {
                 const isActive = cat.id === activeCategoryId;
                 const tr = document.createElement('tr');
-                tr.className = isActive
-                    ? `${cat.rowHighlight} transition-colors`
-                    : 'hover:bg-slate-50/80 text-slate-700 transition-colors';
-
+                tr.className = isActive ? `${cat.rowHighlight} transition-colors` : 'hover:bg-slate-50/80 text-slate-700 transition-colors';
                 tr.innerHTML = `
-                    <td class="py-3.5 px-5 sm:px-6 flex items-center gap-2.5">
+                    <td class="py-3 px-5 sm:px-6 flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full ${cat.dotColor} shrink-0"></span>
                         <span>${cat.label}</span>
                         ${isActive ? '<span class="ml-1.5 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/80 shadow-sm border border-black/5">Của bạn</span>' : ''}
                     </td>
-                    <td class="py-3.5 px-5 sm:px-6 text-right font-mono ${isActive ? 'font-bold' : 'font-medium text-slate-600'}">
+                    <td class="py-3 px-5 sm:px-6 text-right font-mono ${isActive ? 'font-bold' : 'font-medium text-slate-600'}">
                         ${cat.rangeText}
                     </td>
                 `;
-                referenceTbodyEl.appendChild(tr);
+                tbody.appendChild(tr);
             });
         }
 
-        /**
-         * Hiển thị kết quả tính toán BMI
-         */
-        function displayResult(weight, height, bmi) {
+        // Cập nhật toàn bộ giao diện BMI + Dinh dưỡng
+        function updateAllViews() {
+            const { weight, height } = lastData;
+            const bmi = weight / (height * height);
+            lastData.bmi = bmi;
+
             const config = STANDARDS[currentStandard];
             const category = getCategory(bmi, currentStandard);
             const bmiFormatted = bmi.toFixed(1);
 
             emptyState.classList.add('hidden');
             resultState.classList.remove('hidden');
+            nutritionSection.classList.remove('hidden');
 
-            // Số BMI & Nhãn phân loại
-            bmiValueEl.textContent = bmiFormatted;
-            bmiCategoryLabelEl.textContent = category.label;
-            bmiBadgeEl.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold ${category.badgeClass}`;
-            bmiBadgeDotEl.className = `w-2 h-2 rounded-full ${category.dotColor}`;
+            // Hiển thị điểm BMI & nhãn
+            document.getElementById('bmi-value').textContent = bmiFormatted;
+            document.getElementById('bmi-category-label').textContent = category.label;
+            document.getElementById('bmi-badge').className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold ${category.badgeClass}`;
+            document.getElementById('bmi-badge-dot').className = `w-2 h-2 rounded-full ${category.dotColor}`;
 
-            // Cập nhật thước đo & con trỏ
-            scaleStdNameEl.textContent = config.name;
-            bmiRangeHintEl.textContent = `Ngưỡng bình thường: ${config.normalMin} – ${config.normalMax}`;
-            pointerValEl.textContent = bmiFormatted;
+            // Cập nhật con trỏ thước đo
+            document.getElementById('scale-std-name').textContent = config.name;
+            document.getElementById('bmi-range-hint').textContent = `Ngưỡng bình thường: ${config.normalMin} – ${config.normalMax}`;
+            document.getElementById('pointer-val').textContent = bmiFormatted;
 
             const clampedBmi = Math.max(config.scaleMin, Math.min(config.scaleMax, bmi));
             const pointerPct = ((clampedBmi - config.scaleMin) / (config.scaleMax - config.scaleMin)) * 100;
-            // Giữ con trỏ không bị tràn sát mép
-            const safePct = Math.max(3, Math.min(97, pointerPct));
-            bmiPointerEl.style.left = `${safePct}%`;
+            document.getElementById('bmi-pointer').style.left = `${Math.max(3, Math.min(97, pointerPct))}%`;
 
             // Tính khoảng cân nặng lý tưởng
             const idealMin = config.normalMin * height * height;
             const idealMax = config.normalMax * height * height;
-            idealWeightRangeEl.textContent = `${idealMin.toFixed(1)} – ${idealMax.toFixed(1)} kg`;
-            resHeightTextEl.textContent = `${height.toFixed(2)} m`;
+            document.getElementById('ideal-weight-range').textContent = `${idealMin.toFixed(1)} – ${idealMax.toFixed(1)} kg`;
+            document.getElementById('res-height-text').textContent = `${height.toFixed(2)} m`;
 
-            // Tính chênh lệch cân nặng
-            if (weight < idealMin) {
-                const diff = (idealMin - weight).toFixed(1);
-                weightDiffTextEl.innerHTML = `Cần tăng thêm ít nhất <span class="text-sky-700">${diff} kg</span> để đạt mức cân nặng bình thường.`;
-                diffCardEl.className = 'p-4 rounded-xl bg-sky-50/70 border border-sky-100';
-            } else if (weight > idealMax) {
-                const diff = (weight - idealMax).toFixed(1);
-                weightDiffTextEl.innerHTML = `Cần giảm ít nhất <span class="text-rose-700">${diff} kg</span> để đưa cân nặng về mức bình thường.`;
-                diffCardEl.className = 'p-4 rounded-xl bg-rose-50/70 border border-rose-100';
+            // Đánh giá số cân nặng dư thừa / thiếu hụt
+            const diffCard = document.getElementById('diff-card');
+            const diffTitle = document.getElementById('diff-card-title');
+            const diffValue = document.getElementById('weight-diff-value');
+            const diffSub = document.getElementById('weight-diff-sub');
+
+            if (bmi >= config.overweightThreshold) {
+                const excessKg = Math.max(0.1, weight - idealMax);
+                diffCard.className = 'p-4 rounded-xl bg-rose-50/80 border border-rose-200/80';
+                diffTitle.className = 'text-xs font-semibold text-rose-700 uppercase tracking-wide';
+                diffTitle.textContent = 'Số cân nặng dư thừa';
+                diffValue.className = 'text-lg font-extrabold text-rose-700 mt-1';
+                diffValue.textContent = `+${excessKg.toFixed(1)} kg`;
+                diffSub.textContent = `Vượt ngưỡng cân nặng bình thường tối đa (${idealMax.toFixed(1)} kg).`;
+            } else if (bmi < config.normalMin) {
+                const deficitKg = Math.max(0.1, idealMin - weight);
+                diffCard.className = 'p-4 rounded-xl bg-sky-50/80 border border-sky-200/80';
+                diffTitle.className = 'text-xs font-semibold text-sky-700 uppercase tracking-wide';
+                diffTitle.textContent = 'Số cân nặng thiếu hụt';
+                diffValue.className = 'text-lg font-extrabold text-sky-700 mt-1';
+                diffValue.textContent = `-${deficitKg.toFixed(1)} kg`;
+                diffSub.textContent = `Cần tăng thêm để đạt mức tối thiểu (${idealMin.toFixed(1)} kg).`;
             } else {
-                weightDiffTextEl.innerHTML = `<span class="text-emerald-700">Tuyệt vời!</span> Cân nặng của bạn đang nằm trong khoảng lý tưởng.`;
-                diffCardEl.className = 'p-4 rounded-xl bg-emerald-50/70 border border-emerald-100';
+                diffCard.className = 'p-4 rounded-xl bg-emerald-50/80 border border-emerald-200/80';
+                diffTitle.className = 'text-xs font-semibold text-emerald-700 uppercase tracking-wide';
+                diffTitle.textContent = 'Đánh giá cân nặng';
+                diffValue.className = 'text-lg font-extrabold text-emerald-700 mt-1';
+                diffValue.textContent = 'Cân nặng lý tưởng';
+                diffSub.textContent = 'Cân nặng của bạn đang nằm trong ngưỡng chuẩn y khoa.';
             }
 
-            // Cập nhật bảng tham chiếu với dòng được highlight
             renderReferenceTable(category.id);
+            updateNutritionPlan();
         }
 
-        /**
-         * Hiển thị / ẩn thông báo lỗi
-         */
+        // Tính và hiển thị Kế hoạch Năng lượng & Dinh dưỡng
+        function updateNutritionPlan() {
+            const { weight, height, age, gender, activity, bmi } = lastData;
+            const config = STANDARDS[currentStandard];
+            const heightCm = height * 100;
+
+            // 1. Tính BMR theo công thức Mifflin-St Jeor
+            const bmr = gender === 'male'
+                ? (10 * weight) + (6.25 * heightCm) - (5 * age) + 5
+                : (10 * weight) + (6.25 * heightCm) - (5 * age) - 161;
+
+            // 2. Tính TDEE
+            const tdee = bmr * activity;
+
+            document.getElementById('bmr-value').textContent = fmtNum(bmr);
+            document.getElementById('tdee-value').textContent = fmtNum(tdee);
+
+            const idealMin = config.normalMin * height * height;
+            const idealMax = config.normalMax * height * height;
+            const idealMid = (idealMin + idealMax) / 2;
+
+            const isOverweight = bmi >= config.overweightThreshold;
+            const isUnderweight = bmi < config.normalMin;
+
+            const paceBlock = document.getElementById('pace-selector-block');
+            const safetyBox = document.getElementById('safety-floor-warning');
+            const safetyText = document.getElementById('safety-floor-text');
+
+            let targetCalories = tdee;
+
+            if (isOverweight) {
+                // TRƯỜNG HỢP CÓ CÂN NẶNG DƯ THỪA
+                paceBlock.classList.remove('hidden');
+                const excessKg = Math.max(0.1, weight - idealMax);
+                const excessToMid = Math.max(0.1, weight - idealMid);
+                const totalKcalToBurn = excessKg * 7700;
+
+                const pace = PACES[currentPace];
+                const minSafeKcal = gender === 'male' ? 1500 : 1200;
+                let rawTarget = tdee - pace.deficit;
+                let actualDeficit = pace.deficit;
+
+                if (rawTarget < minSafeKcal) {
+                    targetCalories = minSafeKcal;
+                    actualDeficit = Math.max(100, tdee - minSafeKcal);
+                    safetyBox.classList.remove('hidden');
+                    safetyText.textContent = `Mức năng lượng sau khi trừ thâm hụt (${fmtNum(rawTarget)} kcal) thấp hơn ngưỡng tối thiểu an toàn cho ${gender === 'male' ? 'nam giới (1.500 kcal/ngày)' : 'nữ giới (1.200 kcal/ngày)'}. Hệ thống đã tự động giữ mức nạp an toàn ${fmtNum(minSafeKcal)} kcal/ngày và tính lại thời gian thực tế.`;
+                } else {
+                    targetCalories = rawTarget;
+                    safetyBox.classList.add('hidden');
+                }
+
+                const daysNeeded = totalKcalToBurn / actualDeficit;
+                const weeksNeeded = Math.max(1, Math.ceil(daysNeeded / 7));
+                const monthsNeeded = (daysNeeded / 30).toFixed(1);
+
+                document.getElementById('nutrition-main-title').textContent = 'Kế Hoạch Năng Lượng & Dinh Dưỡng Giảm Cân';
+                document.getElementById('nutrition-main-subtitle').textContent = `Tính toán chi tiết cho ${excessKg.toFixed(1)} kg cân nặng dư thừa của bạn`;
+
+                document.getElementById('card1-label').textContent = 'Số cân cần giảm';
+                document.getElementById('card1-value').textContent = `${excessKg.toFixed(1)} kg`;
+                document.getElementById('card1-sub').textContent = `Về ngưỡng chuẩn (${idealMax.toFixed(1)} kg) • Mức giữa: -${excessToMid.toFixed(1)} kg`;
+
+                document.getElementById('card2-label').textContent = 'Tổng năng lượng mỡ cần đốt';
+                document.getElementById('card2-value').textContent = `${fmtNum(totalKcalToBurn)} kcal`;
+                document.getElementById('card2-sub').textContent = `${excessKg.toFixed(1)} kg × 7.700 kcal/kg mỡ`;
+
+                document.getElementById('card3-label').textContent = 'Năng lượng nạp mục tiêu';
+                document.getElementById('card3-value').textContent = `${fmtNum(targetCalories)} kcal`;
+                document.getElementById('card3-sub').textContent = `Mỗi ngày (Thâm hụt ~${fmtNum(actualDeficit)} kcal/ngày)`;
+
+                document.getElementById('card4-label').textContent = 'Thời gian dự kiến';
+                document.getElementById('card4-value').textContent = `~${weeksNeeded} tuần`;
+                document.getElementById('card4-sub').textContent = `Tương đương khoảng ${monthsNeeded} tháng`;
+
+            } else if (isUnderweight) {
+                // TRƯỜNG HỢP THIẾU CÂN
+                paceBlock.classList.add('hidden');
+                safetyBox.classList.add('hidden');
+
+                const deficitKg = Math.max(0.1, idealMin - weight);
+                const surplusPerDay = 400; // Khuyến nghị +300 đến +500 kcal/ngày
+                targetCalories = tdee + surplusPerDay;
+                const totalSurplusNeeded = deficitKg * 7700;
+                const weeksNeeded = Math.max(1, Math.ceil((totalSurplusNeeded / surplusPerDay) / 7));
+                const monthsNeeded = ((totalSurplusNeeded / surplusPerDay) / 30).toFixed(1);
+
+                document.getElementById('nutrition-main-title').textContent = 'Kế Hoạch Năng Lượng & Dinh Dưỡng Tăng Cân';
+                document.getElementById('nutrition-main-subtitle').textContent = `Lộ trình tăng cân lành mạnh cho ${deficitKg.toFixed(1)} kg còn thiếu`;
+
+                document.getElementById('card1-label').textContent = 'Số cân cần tăng';
+                document.getElementById('card1-value').textContent = `+${deficitKg.toFixed(1)} kg`;
+                document.getElementById('card1-sub').textContent = `Để đạt ngưỡng tối thiểu (${idealMin.toFixed(1)} kg)`;
+
+                document.getElementById('card2-label').textContent = 'Tổng năng lượng cần bổ sung';
+                document.getElementById('card2-value').textContent = `${fmtNum(totalSurplusNeeded)} kcal`;
+                document.getElementById('card2-sub').textContent = 'Tăng cơ và cân nặng bền vững';
+
+                document.getElementById('card3-label').textContent = 'Năng lượng nạp mục tiêu';
+                document.getElementById('card3-value').textContent = `${fmtNum(targetCalories)} kcal`;
+                document.getElementById('card3-sub').textContent = 'Mỗi ngày (Thặng dư +400 kcal/ngày)';
+
+                document.getElementById('card4-label').textContent = 'Thời gian dự kiến';
+                document.getElementById('card4-value').textContent = `~${weeksNeeded} tuần`;
+                document.getElementById('card4-sub').textContent = `Tương đương khoảng ${monthsNeeded} tháng`;
+
+            } else {
+                // TRƯỜNG HỢP BÌNH THƯỜNG
+                paceBlock.classList.add('hidden');
+                safetyBox.classList.add('hidden');
+                targetCalories = tdee;
+
+                document.getElementById('nutrition-main-title').textContent = 'Kế Hoạch Năng Lượng & Dinh Dưỡng Duy Trì';
+                document.getElementById('nutrition-main-subtitle').textContent = 'Cân nặng của bạn đang ở mức lý tưởng, hãy duy trì chế độ ăn cân bằng';
+
+                document.getElementById('card1-label').textContent = 'Tình trạng cân nặng';
+                document.getElementById('card1-value').textContent = 'Lý tưởng';
+                document.getElementById('card1-sub').textContent = `Không có cân nặng dư thừa`;
+
+                document.getElementById('card2-label').textContent = 'Chênh lệch năng lượng';
+                document.getElementById('card2-value').textContent = '0 kcal';
+                document.getElementById('card2-sub').textContent = 'Giữ cân bằng năng lượng nạp & tiêu hao';
+
+                document.getElementById('card3-label').textContent = 'Năng lượng duy trì';
+                document.getElementById('card3-value').textContent = `${fmtNum(targetCalories)} kcal`;
+                document.getElementById('card3-sub').textContent = 'Mỗi ngày (Bằng mức TDEE)';
+
+                document.getElementById('card4-label').textContent = 'Mục tiêu sức khỏe';
+                document.getElementById('card4-value').textContent = 'Giữ dáng';
+                document.getElementById('card4-sub').textContent = 'Kết hợp tập luyện đều đặn';
+            }
+
+            // 3. Tính phân bổ Macronutrients (Đạm - Tinh bột - Chất béo)
+            const ratio = MACRO_PRESETS[currentMacro];
+            const kcalProtein = targetCalories * (ratio.protein / 100);
+            const kcalCarb = targetCalories * (ratio.carb / 100);
+            const kcalFat = targetCalories * (ratio.fat / 100);
+
+            const gramProtein = Math.round(kcalProtein / 4);
+            const gramCarb = Math.round(kcalCarb / 4);
+            const gramFat = Math.round(kcalFat / 9);
+
+            document.getElementById('macro-target-kcal').textContent = `${fmtNum(targetCalories)} kcal/ngày`;
+
+            document.getElementById('bar-protein').style.width = `${ratio.protein}%`;
+            document.getElementById('bar-carb').style.width = `${ratio.carb}%`;
+            document.getElementById('bar-fat').style.width = `${ratio.fat}%`;
+
+            document.getElementById('pct-protein').textContent = ratio.protein;
+            document.getElementById('pct-carb').textContent = ratio.carb;
+            document.getElementById('pct-fat').textContent = ratio.fat;
+
+            document.getElementById('gram-protein').textContent = gramProtein;
+            document.getElementById('kcal-protein').textContent = fmtNum(kcalProtein);
+            document.getElementById('gram-carb').textContent = gramCarb;
+            document.getElementById('kcal-carb').textContent = fmtNum(kcalCarb);
+            document.getElementById('gram-fat').textContent = gramFat;
+            document.getElementById('kcal-fat').textContent = fmtNum(kcalFat);
+
+            // 4. Lượng nước khuyến nghị (~35 ml/kg)
+            const waterLiters = ((weight * 35) / 1000).toFixed(1);
+            document.getElementById('water-liters').textContent = waterLiters;
+
+            // 5. Phân bổ bữa ăn (25% / 35% / 30% / 10%)
+            document.getElementById('meal-breakfast').textContent = `${fmtNum(targetCalories * 0.25)} kcal`;
+            document.getElementById('meal-lunch').textContent = `${fmtNum(targetCalories * 0.35)} kcal`;
+            document.getElementById('meal-dinner').textContent = `${fmtNum(targetCalories * 0.30)} kcal`;
+            document.getElementById('meal-snack').textContent = `${fmtNum(targetCalories * 0.10)} kcal`;
+        }
+
+        // Hiển thị / ẩn lỗi
         function showError(msg) {
             errorMessage.textContent = msg;
             errorBox.classList.remove('hidden');
         }
-
         function hideError() {
             errorBox.classList.add('hidden');
         }
 
-        /**
-         * Kiểm tra cảnh báo nếu người dùng lỡ nhập chiều cao theo cm (> 3)
-         */
+        // Thực hiện kiểm tra và tính toán
+        function calculateAndRender(showValidationErrors = true) {
+            hideError();
+            const weight = parseFloat(weightInput.value);
+            const height = parseFloat(heightInput.value);
+            const age = parseInt(ageInput.value, 10);
+            const activity = parseFloat(activitySelect.value);
+
+            if (isNaN(weight) || weight <= 0 || weight > 500) {
+                if (showValidationErrors) {
+                    showError('Vui lòng nhập cân nặng hợp lệ (từ 1 đến 500 kg).');
+                    weightInput.focus();
+                }
+                return;
+            }
+            if (isNaN(height) || height <= 0) {
+                if (showValidationErrors) {
+                    showError('Vui lòng nhập chiều cao hợp lệ theo đơn vị mét (ví dụ: 1.65).');
+                    heightInput.focus();
+                }
+                return;
+            }
+            if (height > 3) {
+                if (showValidationErrors) {
+                    showError('Chiều cao tính theo mét không thể lớn hơn 3 m. Hãy bấm "Đổi sang m" nếu bạn nhập theo cm.');
+                    heightInput.focus();
+                }
+                return;
+            }
+            if (height < 0.3) {
+                if (showValidationErrors) {
+                    showError('Chiều cao quá nhỏ (tối thiểu 0.3 m).');
+                    heightInput.focus();
+                }
+                return;
+            }
+            if (isNaN(age) || age < 15 || age > 100) {
+                if (showValidationErrors) {
+                    showError('Vui lòng nhập tuổi hợp lệ (từ 15 đến 100 tuổi).');
+                    ageInput.focus();
+                }
+                return;
+            }
+
+            lastData = { weight, height, age, gender: currentGender, activity };
+            updateAllViews();
+        }
+
+        // Cảnh báo thông minh khi nhập chiều cao theo cm (> 3)
         heightInput.addEventListener('input', () => {
             hideError();
             const val = parseFloat(heightInput.value);
             if (!isNaN(val) && val > 3) {
-                const converted = (val / 100).toFixed(2);
-                cmWarningText.textContent = `Bạn đang nhập ${val}. Nếu đây là cm, hãy đổi sang ${converted} m.`;
+                cmWarningText.textContent = `Bạn đang nhập ${val}. Nếu đây là cm, hãy đổi sang ${(val / 100).toFixed(2)} m.`;
                 cmWarning.classList.remove('hidden');
             } else {
                 cmWarning.classList.add('hidden');
+                calculateAndRender(false);
             }
         });
 
-        weightInput.addEventListener('input', hideError);
+        // Cập nhật mượt mà khi thay đổi các trường khác
+        weightInput.addEventListener('input', () => calculateAndRender(false));
+        ageInput.addEventListener('input', () => calculateAndRender(false));
+        activitySelect.addEventListener('change', () => calculateAndRender(false));
 
-        // Nút chuyển đổi nhanh từ cm sang m
+        // Nút chuyển đổi nhanh cm -> m
         convertCmBtn.addEventListener('click', () => {
             const val = parseFloat(heightInput.value);
             if (!isNaN(val) && val > 3) {
                 heightInput.value = (val / 100).toFixed(2);
                 cmWarning.classList.add('hidden');
-                hideError();
+                calculateAndRender(true);
             }
         });
 
-        // Xử lý submit form (nút Tính BMI hoặc nhấn Enter)
+        // Submit form
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            hideError();
-
-            const weight = parseFloat(weightInput.value);
-            const height = parseFloat(heightInput.value);
-
-            if (isNaN(weight) || weight <= 0 || weight > 500) {
-                showError('Vui lòng nhập cân nặng hợp lệ (từ 1 đến 500 kg).');
-                weightInput.focus();
-                return;
-            }
-
-            if (isNaN(height) || height <= 0) {
-                showError('Vui lòng nhập chiều cao hợp lệ theo đơn vị mét (ví dụ: 1.70).');
-                heightInput.focus();
-                return;
-            }
-
-            if (height > 3) {
-                showError('Chiều cao tính theo mét không thể lớn hơn 3 m. Hãy bấm "Đổi sang m" nếu bạn nhập theo cm.');
-                heightInput.focus();
-                return;
-            }
-
-            if (height < 0.3) {
-                showError('Chiều cao quá nhỏ. Vui lòng kiểm tra lại (tối thiểu 0.3 m).');
-                heightInput.focus();
-                return;
-            }
-
-            const bmi = weight / (height * height);
-            lastResult = { weight, height, bmi };
-            displayResult(weight, height, bmi);
+            calculateAndRender(true);
         });
 
-        // Xử lý nút Đặt lại (Reset)
+        // Nút Đặt lại
         resetBtn.addEventListener('click', () => {
-            form.reset();
+            weightInput.value = '';
+            heightInput.value = '';
+            ageInput.value = '';
+            activitySelect.value = '1.2';
             hideError();
             cmWarning.classList.add('hidden');
-            lastResult = null;
+            lastData = null;
             resultState.classList.add('hidden');
+            nutritionSection.classList.add('hidden');
             emptyState.classList.remove('hidden');
             renderReferenceTable(null);
             weightInput.focus();
         });
 
-        // Khởi tạo giao diện ban đầu
+        // Khởi tạo với dữ liệu mẫu (72 kg, 1.65 m, Nam, 25 tuổi, Ít vận động)
         window.addEventListener('DOMContentLoaded', () => {
             renderScaleBar();
-            renderReferenceTable(null);
+            calculateAndRender(false);
         });
     </script>
 </body>
