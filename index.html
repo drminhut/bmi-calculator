@@ -98,7 +98,7 @@
                 </div>
                 <div>
                     <h1 class="text-base sm:text-xl font-extrabold bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-800 bg-clip-text text-transparent tracking-tight">Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</h1>
-                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng, tính BMR/TDEE &amp; thực đơn 7 ngày cá nhân hóa theo nguyên liệu</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng, tính BMR/TDEE, thực đơn 7 ngày &amp; lịch tập thể dục có hình minh họa</p>
                 </div>
             </div>
             <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-teal-700 bg-teal-50/90 px-3.5 py-1.5 rounded-full border border-teal-200/70 shrink-0 shadow-xs">
@@ -716,6 +716,85 @@
                         </li>
                     </ul>
                 </div>
+            </div>
+
+            <!-- PHẦN 5: LỊCH TẬP THỂ DỤC GIẢM CÂN CƠ BẢN 7 NGÀY (CÓ HÌNH MINH HỌA TỪNG BƯỚC) -->
+            <div id="workout-section" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 print-shadow-none">
+                <!-- Header phần Tập luyện -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0 text-xl">
+                            🏋️
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900">Lịch Tập Thể Dục Giảm Cân 7 Ngày</h3>
+                                <span id="workout-level-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                                    Cấp độ: Người mới
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                Các bài tập cơ bản tại nhà không cần dụng cụ, có sơ đồ minh họa từng bước &amp; tính calo đốt cháy theo cân nặng của bạn.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bộ chọn cấp độ tập luyện -->
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <div class="inline-flex p-1 bg-slate-100 rounded-xl" role="radiogroup" aria-label="Cấp độ tập luyện">
+                            <button type="button" id="wlevel-beginner" onclick="setWorkoutLevel('beginner')"
+                                class="px-3 py-2 rounded-lg text-xs font-semibold bg-white text-orange-700 shadow-sm transition-all">
+                                Người mới
+                            </button>
+                            <button type="button" id="wlevel-intermediate" onclick="setWorkoutLevel('intermediate')"
+                                class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">
+                                Trung bình
+                            </button>
+                            <button type="button" id="wlevel-advanced" onclick="setWorkoutLevel('advanced')"
+                                class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">
+                                Nâng cao
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt năng lượng đốt cháy & tiến độ buổi tập -->
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-orange-50/80 border border-orange-100 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-orange-700">Chủ đề buổi tập</p>
+                            <p id="workout-day-theme" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">--</p>
+                        </div>
+                        <span id="workout-day-duration" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-orange-700 border border-orange-200">25 phút</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-100">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-700">Calo đốt ước tính (theo cân nặng)</p>
+                        <p class="text-base sm:text-lg font-extrabold text-rose-900 mt-0.5">
+                            ~<span id="workout-day-kcal">0</span> <span class="text-xs font-semibold">kcal / buổi</span>
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-100">
+                        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-emerald-700 mb-1.5">
+                            <span>Tiến độ hôm nay</span>
+                            <span id="workout-progress-text">0/4 bài</span>
+                        </div>
+                        <div class="h-2.5 w-full rounded-full bg-emerald-200/70 overflow-hidden">
+                            <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh tab chọn Thứ 2 -> Chủ Nhật cho lịch tập -->
+                <div id="workout-day-tabs" class="mt-5 flex items-center gap-2 overflow-x-auto pb-2 no-print" role="tablist" aria-label="Chọn ngày tập luyện"></div>
+
+                <!-- Lưu ý khởi động -->
+                <div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-900 flex items-start gap-2">
+                    <span class="text-sm leading-none">🔥</span>
+                    <span><strong>Khởi động 5 phút trước khi tập:</strong> Xoay cổ tay, cổ chân, khớp vai, khớp hông và đi bộ tại chỗ nhẹ nhàng. Sau buổi tập dành 3–5 phút giãn cơ để giảm đau mỏi.</span>
+                </div>
+
+                <!-- Lưới hiển thị các bài tập trong ngày (Kèm hình minh họa từng bước) -->
+                <div id="workout-exercises-grid" class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
             </div>
         </section>
     </main>
@@ -2010,9 +2089,14 @@
         let currentMenuView = 'daily'; // 'daily' | 'weekly'
         let currentTargetCalories = 1800;
         let excludedIngredients = new Set(); // Tập hợp các nhóm nguyên liệu người dùng không ăn được
+        let currentWorkoutDay = 0; // 0 = Thứ 2 ... 6 = Chủ Nhật
+        let currentWorkoutLevel = 'beginner'; // 'beginner' | 'intermediate' | 'advanced'
+        let completedExercises = new Set(); // Lưu các bài tập đã hoàn thành dạng "dayIdx-exIdx"
+        let activeTimerInterval = null;
+        let activeTimerBtnId = null;
         let lastData = null;
 
-        // Tham chiếu DOM
+        // Tham chiếu các phần tử DOM chính
         const form = document.getElementById('bmi-form');
         const weightInput = document.getElementById('weight');
         const heightInput = document.getElementById('height');
@@ -2024,14 +2108,659 @@
         const convertCmBtn = document.getElementById('convert-cm-btn');
         const errorBox = document.getElementById('error-box');
         const errorMessage = document.getElementById('error-message');
-
         const emptyState = document.getElementById('empty-state');
         const resultState = document.getElementById('result-state');
         const nutritionSection = document.getElementById('nutrition-section');
 
-        // Định dạng số có dấu phẩy hàng nghìn
+        // Định dạng số theo chuẩn Việt Nam (làm tròn nguyên)
         function fmtNum(num) {
             return Math.round(num).toLocaleString('vi-VN');
+        }
+
+        // Co giãn định lượng gram/ml theo mức calo mục tiêu (mốc chuẩn thực đơn là 1.800 kcal)
+        function scaleGram(baseGram, ratio, fixed) {
+            if (fixed) return baseGram;
+            const raw = baseGram * ratio;
+            if (raw < 10) return Math.max(2, Math.round(raw));
+            return Math.max(5, Math.round(raw / 5) * 5);
+        }
+
+        // Hiển thị toàn bộ phần Thực đơn 7 ngày (Xem theo ngày & Tổng quan cả tuần)
+        function renderMenuSection() {
+            const preset = MACRO_PRESETS[currentMacro];
+            const weekData = WEEKLY_MENUS[currentMacro];
+            const scaleRatio = Math.max(0.65, Math.min(1.65, currentTargetCalories / 1800));
+
+            document.getElementById('menu-mode-badge').textContent = `Chế độ: ${preset.name}`;
+            document.getElementById('menu-mode-desc').textContent = preset.desc;
+            document.getElementById('portion-kcal-label').textContent = fmtNum(currentTargetCalories);
+
+            const ricePerMain = scaleGram(160, scaleRatio, false);
+            const proteinPerMain = scaleGram(160, scaleRatio, false);
+            document.getElementById('portion-guide-text').textContent =
+                `Trung bình mỗi bữa chính khoảng ${ricePerMain}g cơm gạo lứt chín (≈ ${(ricePerMain / 150).toFixed(1)} chén vừa) và ${proteinPerMain}g thịt/cá/tôm sống kết hợp 180–200g rau xanh.`;
+
+            // 1. Vẽ thanh tab chọn Thứ 2 -> Chủ Nhật
+            const dayTabsEl = document.getElementById('day-tabs');
+            dayTabsEl.innerHTML = '';
+            weekData.forEach((d, idx) => {
+                const isActive = idx === currentDayIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => setSelectedDay(idx);
+                btn.className = isActive
+                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25 transition-all'
+                    : 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 transition-all';
+                btn.textContent = d.day;
+                dayTabsEl.appendChild(btn);
+            });
+
+            // 2. Chế độ Xem theo ngày
+            const activeDay = weekData[currentDayIndex];
+            document.getElementById('active-day-title').textContent = `Thực đơn ${activeDay.day}`;
+            document.getElementById('active-day-total').textContent = `Tổng mục tiêu: ${fmtNum(currentTargetCalories)} kcal`;
+
+            const grid = document.getElementById('daily-meals-grid');
+            grid.innerHTML = '';
+
+            MEAL_SLOTS.forEach((slot, sIdx) => {
+                const { meal, replaced } = resolveMealForSlot(activeDay[slot.key], slot.key, currentDayIndex, currentMacro);
+                const slotKcal = currentTargetCalories * slot.pct;
+                const slotP = Math.round((slotKcal * (preset.protein / 100)) / 4);
+                const slotC = Math.round((slotKcal * (preset.carb / 100)) / 4);
+                const slotF = Math.round((slotKcal * (preset.fat / 100)) / 9);
+                const dishType = detectDishType(meal, slot.key);
+
+                const itemsHtml = meal.items.map((item) => {
+                    const qty = scaleGram(item.g, scaleRatio, item.fixed);
+                    const unit = item.unit || 'g';
+                    return `
+                        <li class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100 last:border-0 text-xs sm:text-sm">
+                            <span class="text-slate-700">${item.name}</span>
+                            <span class="shrink-0 font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100">${qty}${unit}</span>
+                        </li>
+                    `;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.style.animationDelay = `${sIdx * 60}ms`;
+                card.className = 'meal-card animate-fade-in-up rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:border-teal-300 flex flex-col print-break-inside-avoid';
+                card.innerHTML = `
+                    <div class="relative h-44 w-full overflow-hidden bg-slate-100">
+                        ${getDishPhotoHtml(dishType, meal.title)}
+                        <div class="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border shadow-xs backdrop-blur-sm ${slot.badgeClass}">
+                                <span>${slot.icon}</span>
+                                <span>${slot.label}</span>
+                            </span>
+                            ${replaced ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/95 text-amber-900 border border-amber-300 shadow-xs">✨ Đã đổi món</span>' : ''}
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900/80 text-white backdrop-blur-sm">
+                            ~${fmtNum(slotKcal)} kcal
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h5 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${meal.title}</h5>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1 mb-3">
+                            Đạm ~<strong class="text-emerald-700">${slotP}g</strong> • Tinh bột ~<strong class="text-sky-700">${slotC}g</strong> • Chất béo ~<strong class="text-amber-700">${slotF}g</strong>
+                        </p>
+                        <ul class="mt-auto">
+                            ${itemsHtml}
+                        </ul>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // 3. Chế độ Tổng quan cả tuần
+            MEAL_SLOTS.forEach((slot) => {
+                const el = document.getElementById(`wk-kcal-${slot.key}`);
+                if (el) el.textContent = `(~${fmtNum(currentTargetCalories * slot.pct)} kcal)`;
+            });
+
+            const weeklyTbody = document.getElementById('weekly-menu-tbody');
+            weeklyTbody.innerHTML = '';
+            weekData.forEach((dayObj, dIdx) => {
+                const tr = document.createElement('tr');
+                tr.className = dIdx % 2 === 0 ? 'bg-white hover:bg-teal-50/30 transition-colors' : 'bg-slate-50/50 hover:bg-teal-50/30 transition-colors';
+
+                const cellsHtml = MEAL_SLOTS.map((slot) => {
+                    const { meal, replaced } = resolveMealForSlot(dayObj[slot.key], slot.key, dIdx, currentMacro);
+                    const compactList = meal.items
+                        .map((item) => `${scaleGram(item.g, scaleRatio, item.fixed)}${item.unit || 'g'} ${item.name}`)
+                        .join(' • ');
+                    return `
+                        <td class="py-3 px-3.5 align-top">
+                            <div class="font-semibold text-slate-900 leading-snug">
+                                ${meal.title}
+                                ${replaced ? '<span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Đã đổi</span>' : ''}
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${compactList}</p>
+                        </td>
+                    `;
+                }).join('');
+
+                tr.innerHTML = `
+                    <td class="py-3 px-3.5 font-bold text-teal-800 whitespace-nowrap align-top">${dayObj.day}</td>
+                    ${cellsHtml}
+                `;
+                weeklyTbody.appendChild(tr);
+            });
+        }
+
+        // =========================================================================
+        // DỮ LIỆU BÀI TẬP THỂ DỤC GIẢM CÂN 7 NGÀY & HÌNH MINH HỌA TỪNG BƯỚC (SVG)
+        // =========================================================================
+        const WORKOUT_LEVELS = {
+            beginner: { label: 'Người mới', setsMult: 1, repsText: '3 hiệp', restSec: 45, metMult: 0.9 },
+            intermediate: { label: 'Trung bình', setsMult: 1.25, repsText: '4 hiệp', restSec: 35, metMult: 1.05 },
+            advanced: { label: 'Nâng cao', setsMult: 1.5, repsText: '4–5 hiệp', restSec: 25, metMult: 1.2 }
+        };
+
+        // Thư viện bài tập cơ bản (mỗi bài tập có hướng dẫn 3 bước + hình minh họa 2 bước SVG)
+        const EXERCISES_DB = {
+            jumping_jacks: {
+                name: 'Jumping Jacks (Bật nhảy dang tay chân)',
+                muscle: 'Toàn thân • Tim mạch',
+                met: 8.0,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 30 giây', intermediate: '4 hiệp × 40 giây', advanced: '4 hiệp × 50 giây' },
+                timerSec: 30,
+                steps: [
+                    'Đứng thẳng, hai chân khép sát, hai tay thả lỏng xuôi theo thân người.',
+                    'Bật nhảy nhẹ đồng thời dang rộng hai chân sang hai bên và đưa hai tay vươn cao qua đầu.',
+                    'Bật nhảy trở về tư thế đứng khép ban đầu, tiếp đất bằng mũi chân để bảo vệ khớp gối.'
+                ],
+                tip: 'Hít vào khi dang tay chân, thở ra đều khi khép về. Nếu đau khớp gối, bước từng chân sang ngang thay vì nhảy.'
+            },
+            squat: {
+                name: 'Squat cơ bản (Ngồi xổm đúng kỹ thuật)',
+                muscle: 'Đùi trước • Mông • Cơ lõi',
+                met: 5.5,
+                durationMin: 7,
+                baseTarget: { beginner: '3 hiệp × 12 lần', intermediate: '4 hiệp × 15 lần', advanced: '4 hiệp × 20 lần' },
+                timerSec: 45,
+                steps: [
+                    'Đứng thẳng, hai chân mở rộng bằng vai, mũi chân hơi xoay nhẹ ra ngoài 15°, hai tay đưa trước ngực giữ thăng bằng.',
+                    'Hít vào, đẩy hông ra sau như đang ngồi xuống ghế, hạ người cho đến khi đùi song song với sàn, giữ lưng thẳng.',
+                    'Thở ra, dồn lực vào gót chân và cơ mông đẩy người đứng thẳng trở lại.'
+                ],
+                tip: 'Đầu gối hướng theo mũi chân, không chụm gối vào trong và không gù lưng.'
+            },
+            pushup: {
+                name: 'Chống đẩy cơ bản (Hoặc chống đẩy quỳ gối)',
+                muscle: 'Ngực • Vai • Tay sau',
+                met: 6.0,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 8–10 lần (quỳ gối)', intermediate: '4 hiệp × 12 lần', advanced: '4 hiệp × 16 lần' },
+                timerSec: 40,
+                steps: [
+                    'Chống hai tay rộng hơn vai một chút, thân người tạo thành một đường thẳng từ đầu đến gót chân (hoặc đầu gối).',
+                    'Hít vào, siết bụng và từ từ hạ thấp ngực xuống gần chạm sàn, khuỷu tay mở góc khoảng 45°.',
+                    'Thở ra, ấn mạnh lòng bàn tay đẩy thân người trở về vị trí ban đầu.'
+                ],
+                tip: 'Người mới có thể chống tay lên tường hoặc ghế chắc chắn để làm quen lực đẩy.'
+            },
+            plank: {
+                name: 'Plank cơ bản (Tư thế tấm ván)',
+                muscle: 'Cơ bụng sâu • Lưng dưới • Vai',
+                met: 4.0,
+                durationMin: 5,
+                baseTarget: { beginner: '3 hiệp × 25 giây', intermediate: '3 hiệp × 45 giây', advanced: '4 hiệp × 60 giây' },
+                timerSec: 30,
+                steps: [
+                    'Chống hai khuỷu tay vuông góc ngay dưới vai, hai mũi chân chống xuống sàn.',
+                    'Nâng toàn bộ thân người lên khỏi sàn sao cho đầu, lưng, hông và gót chân tạo thành một đường thẳng.',
+                    'Siết chặt cơ bụng và cơ mông, hít thở đều và giữ yên tư thế đến hết thời gian.'
+                ],
+                tip: 'Tuyệt đối không để võng lưng dưới hoặc đẩy mông lên quá cao.'
+            },
+            lunge: {
+                name: 'Lunges (Chùng chân luân phiên)',
+                muscle: 'Đùi • Mông • Thăng bằng',
+                met: 5.5,
+                durationMin: 7,
+                baseTarget: { beginner: '3 hiệp × 10 lần/chân', intermediate: '4 hiệp × 12 lần/chân', advanced: '4 hiệp × 15 lần/chân' },
+                timerSec: 45,
+                steps: [
+                    'Đứng thẳng, hai chân rộng bằng hông, hai tay chống hông hoặc chắp trước ngực.',
+                    'Bước một chân dài về phía trước, hạ thấp thân người sao cho cả hai đầu gối tạo góc khoảng 90°, gối sau gần chạm sàn.',
+                    'Dồn lực vào gót chân trước đẩy người về tư thế đứng ban đầu rồi đổi chân.'
+                ],
+                tip: 'Giữ thân trên thẳng đứng, mắt nhìn thẳng, không để đầu gối trước vượt quá xa mũi chân.'
+            },
+            glute_bridge: {
+                name: 'Glute Bridge (Nâng hông cây cầu)',
+                muscle: 'Cơ mông • Đùi sau • Lưng dưới',
+                met: 4.0,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 15 lần', intermediate: '4 hiệp × 18 lần', advanced: '4 hiệp × 22 lần' },
+                timerSec: 40,
+                steps: [
+                    'Nằm ngửa trên thảm, gập hai đầu gối, bàn chân đặt phẳng trên sàn rộng bằng hông, hai tay xuôi theo thân.',
+                    'Thở ra, ấn mạnh gót chân và siết chặt mông đẩy hông lên cao cho đến khi vai, hông và gối tạo thành đường thẳng.',
+                    'Giữ đỉnh 1–2 giây rồi hít vào, từ từ hạ hông xuống gần chạm sàn và lặp lại.'
+                ],
+                tip: 'Không đẩy bụng bằng lực lưng dưới, tập trung cảm nhận cơ mông đang siết lại.'
+            },
+            mountain_climbers: {
+                name: 'Mountain Climbers (Leo núi tại chỗ)',
+                muscle: 'Bụng dưới • Đốt mỡ Cardio',
+                met: 8.0,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 25 giây', intermediate: '4 hiệp × 35 giây', advanced: '4 hiệp × 45 giây' },
+                timerSec: 30,
+                steps: [
+                    'Vào tư thế Plank cao (hai tay chống thẳng dưới vai, thân người thẳng hàng).',
+                    'Siết bụng, kéo nhanh đầu gối phải về sát phía ngực rồi đưa chân phải về lại vị trí cũ.',
+                    'Đổi sang kéo đầu gối trái liên tục nhịp nhàng như đang chạy leo núi.'
+                ],
+                tip: 'Giữ vai cố định trên cổ tay, không để mông nhấp nhô quá cao khi chạy.'
+            },
+            high_knees: {
+                name: 'High Knees (Chạy nâng cao đùi)',
+                muscle: 'Đốt mỡ toàn thân • Bụng • Chân',
+                met: 8.5,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 30 giây', intermediate: '4 hiệp × 40 giây', advanced: '4 hiệp × 50 giây' },
+                timerSec: 30,
+                steps: [
+                    'Đứng thẳng, hai chân mở rộng bằng hông, hai tay gập khuỷu đặt ngang eo.',
+                    'Chạy tại chỗ và nâng từng đầu gối lên cao ngang hông, kết hợp đánh tay ngược chiều.',
+                    'Tiếp đất nhẹ nhàng bằng phần ức bàn chân và giữ nhịp thở đều đặn.'
+                ],
+                tip: 'Nếu mới tập, bạn có thể bước nhanh nâng cao đùi (không nhảy) vẫn đốt calo rất tốt.'
+            },
+            crunches: {
+                name: 'Crunches (Gập bụng cơ bản)',
+                muscle: 'Cơ bụng trên • Cơ lõi',
+                met: 4.5,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 12 lần', intermediate: '4 hiệp × 16 lần', advanced: '4 hiệp × 20 lần' },
+                timerSec: 40,
+                steps: [
+                    'Nằm ngửa, gập gối đặt bàn chân trên sàn, hai tay đặt nhẹ sau tai hoặc bắt chéo trước ngực.',
+                    'Thở ra, siết cơ bụng cuộn nhẹ vai và lưng trên rời khỏi sàn khoảng 10–15 cm.',
+                    'Hít vào, hạ vai xuống chậm rãi có kiểm soát, không thả rơi người.'
+                ],
+                tip: 'Không dùng tay kéo cổ để tránh đau đốt sống cổ; mắt nhìn chếch lên trần nhà.'
+            },
+            bicycle_crunch: {
+                name: 'Bicycle Crunches (Đạp xe gập bụng)',
+                muscle: 'Cơ liên sườn (eo) • Bụng dưới',
+                met: 5.5,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 16 lần (2 bên)', intermediate: '4 hiệp × 20 lần', advanced: '4 hiệp × 26 lần' },
+                timerSec: 40,
+                steps: [
+                    'Nằm ngửa, nâng hai chân gập gối 90° trên không, hai tay đặt nhẹ sau tai.',
+                    'Xoay vai đưa khuỷu tay phải hướng về đầu gối trái đồng thời duỗi thẳng chân phải.',
+                    'Đổi bên nhịp nhàng như động tác đạp xe, luôn giữ lưng dưới ép sát sàn.'
+                ],
+                tip: 'Thực hiện chậm và cảm nhận cơ eo vặn xoắn thay vì làm quá nhanh.'
+            },
+            superman: {
+                name: 'Superman (Tư thế siêu nhân khỏe lưng)',
+                muscle: 'Lưng dưới • Vai sau • Mông',
+                met: 3.8,
+                durationMin: 5,
+                baseTarget: { beginner: '3 hiệp × 12 lần', intermediate: '4 hiệp × 15 lần', advanced: '4 hiệp × 18 lần' },
+                timerSec: 40,
+                steps: [
+                    'Nằm sấp trên thảm, duỗi thẳng hai tay về phía trước và duỗi thẳng hai chân ra sau.',
+                    'Thở ra, đồng thời nâng nhẹ ngực, hai tay và hai chân rời khỏi sàn khoảng 10–15 cm.',
+                    'Giữ 2 giây để siết lưng và mông, sau đó hít vào hạ xuống nhẹ nhàng.'
+                ],
+                tip: 'Giữ cổ thẳng hàng với cột sống, mắt nhìn xuống thảm, không ngửa cổ quá cao.'
+            },
+            burpee_light: {
+                name: 'Burpee biến thể nhẹ (Không nhảy cao)',
+                muscle: 'Đốt mỡ toàn thân cực mạnh',
+                met: 8.5,
+                durationMin: 6,
+                baseTarget: { beginner: '3 hiệp × 8 lần', intermediate: '4 hiệp × 10 lần', advanced: '4 hiệp × 14 lần' },
+                timerSec: 40,
+                steps: [
+                    'Đứng thẳng, sau đó hạ người xuống tư thế Squat và chống hai tay xuống sàn trước mũi chân.',
+                    'Bước (hoặc bật) hai chân ra sau về tư thế Plank cao, siết chắc bụng trong 1 giây.',
+                    'Bước (hoặc thu) hai chân về lại gần tay rồi đứng thẳng dậy vươn hai tay lên trời.'
+                ],
+                tip: 'Người mới chỉ cần bước từng chân ra sau và đứng lên vươn tay thay vì bật nhảy mạnh.'
+            },
+            brisk_walk: {
+                name: 'Đi bộ nhanh / Đi bộ tại chỗ đánh tay',
+                muscle: 'Tim mạch • Đốt mỡ bền vững',
+                met: 4.3,
+                durationMin: 20,
+                baseTarget: { beginner: '15–20 phút liên tục', intermediate: '25–30 phút liên tục', advanced: '30–40 phút tốc độ nhanh' },
+                timerSec: 60,
+                steps: [
+                    'Giữ lưng thẳng, mắt nhìn thẳng, thả lỏng vai và gập khuỷu tay khoảng 90°.',
+                    'Bước nhanh, đều nhịp sao cho nhịp thở hơi gấp nhưng vẫn có thể nói chuyện ngắn.',
+                    'Đánh tay nhịp nhàng theo bước chân để tăng lượng calo đốt cháy.'
+                ],
+                tip: 'Đi bộ nhanh là bài tập phục hồi chủ động tuyệt vời, ít áp lực lên khớp gối.'
+            },
+            cat_cow: {
+                name: 'Cat-Cow (Giãn cột sống tư thế Mèo - Bò)',
+                muscle: 'Cột sống • Lưng • Thư giãn',
+                met: 2.5,
+                durationMin: 5,
+                baseTarget: { beginner: '2 hiệp × 10 nhịp thở', intermediate: '3 hiệp × 10 nhịp thở', advanced: '3 hiệp × 12 nhịp thở' },
+                timerSec: 45,
+                steps: [
+                    'Chống hai tay và hai đầu gối xuống thảm (tư thế cái bàn), cổ tay thẳng dưới vai.',
+                    'Hít vào (Tư thế Bò): Võng nhẹ lưng xuống, mở ngực và hơi ngẩng đầu nhìn về trước.',
+                    'Thở ra (Tư thế Mèo): Cuộn tròn lưng lên cao hướng trần nhà, cúi nhẹ đầu thả lỏng cổ.'
+                ],
+                tip: 'Chuyển động chậm theo từng nhịp hít sâu – thở chậm để giải tỏa căng thẳng lưng.'
+            },
+            child_pose: {
+                name: 'Child’s Pose (Tư thế Em bé giãn cơ)',
+                muscle: 'Lưng dưới • Hông • Vai',
+                met: 2.2,
+                durationMin: 5,
+                baseTarget: { beginner: 'Giữ 60 giây × 2 lần', intermediate: 'Giữ 60 giây × 3 lần', advanced: 'Giữ 90 giây × 2 lần' },
+                timerSec: 60,
+                steps: [
+                    'Quỳ trên thảm, hai ngón chân cái chạm nhau, mở nhẹ hai đầu gối sang hai bên.',
+                    'Ngồi lùi mông về sát gót chân, gập thân người về phía trước và vươn dài hai tay trên thảm.',
+                    'Đặt trán chạm nhẹ xuống thảm, thả lỏng hoàn toàn vai và hít thở sâu bằng bụng.'
+                ],
+                tip: 'Rất lý tưởng để kết thúc buổi tập hoặc phục hồi vào ngày nghỉ Chủ Nhật.'
+            }
+        };
+
+        // LỊCH TẬP LUYỆN 7 NGÀY TRONG TUẦN (THỨ 2 -> CHỦ NHẬT)
+        const WEEKLY_WORKOUTS = [
+            {
+                day: 'Thứ 2',
+                theme: 'Đốt mỡ toàn thân cơ bản',
+                exercises: ['jumping_jacks', 'squat', 'pushup', 'plank']
+            },
+            {
+                day: 'Thứ 3',
+                theme: 'Săn chắc thân dưới (Chân & Mông)',
+                exercises: ['high_knees', 'squat', 'lunge', 'glute_bridge']
+            },
+            {
+                day: 'Thứ 4',
+                theme: 'Phục hồi chủ động & Cardio nhẹ',
+                exercises: ['brisk_walk', 'cat_cow', 'child_pose']
+            },
+            {
+                day: 'Thứ 5',
+                theme: 'Siết eo & Cơ lõi (Bụng - Core)',
+                exercises: ['mountain_climbers', 'plank', 'crunches', 'bicycle_crunch']
+            },
+            {
+                day: 'Thứ 6',
+                theme: 'Thân trên & Đốt mỡ liên hoàn',
+                exercises: ['jumping_jacks', 'pushup', 'superman', 'mountain_climbers']
+            },
+            {
+                day: 'Thứ 7',
+                theme: 'HIIT cơ bản đốt mỡ tối đa',
+                exercises: ['high_knees', 'squat', 'burpee_light', 'plank']
+            },
+            {
+                day: 'Chủ Nhật',
+                theme: 'Nghỉ ngơi & Giãn cơ toàn thân',
+                exercises: ['brisk_walk', 'cat_cow', 'glute_bridge', 'child_pose']
+            }
+        ];
+
+        // VẼ SƠ ĐỒ MINH HỌA TỪNG BƯỚC BÀI TẬP (SVG 2 KHUNG: BƯỚC 1 CHUẨN BỊ -> BƯỚC 2 ĐỘNG TÁC)
+        function getExerciseIllustrationSvg(exKey) {
+            // Khung nền chung hiện đại: 2 bước rõ ràng kèm mũi tên chuyển động
+            const wrap = (step1Svg, step2Svg, lbl1, lbl2) => `
+                <svg viewBox="0 0 360 148" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa 2 bước bài tập">
+                    <defs>
+                        <linearGradient id="bgEx" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f0fdfa"/>
+                            <stop offset="100%" stop-color="#fff7ed"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="360" height="148" fill="url(#bgEx)"/>
+                    <!-- Sàn tập -->
+                    <line x1="16" y1="122" x2="162" y2="122" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="198" y1="122" x2="344" y2="122" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Nhãn bước -->
+                    <rect x="14" y="10" width="60" height="18" rx="9" fill="#0f766e" fill-opacity="0.12"/>
+                    <text x="44" y="22.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">BƯỚC 1</text>
+                    <text x="89" y="139" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${lbl1}</text>
+
+                    <rect x="196" y="10" width="60" height="18" rx="9" fill="#ea580c" fill-opacity="0.14"/>
+                    <text x="226" y="22.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">BƯỚC 2</text>
+                    <text x="271" y="139" text-anchor="middle" font-size="10" font-weight="600" fill="#c2410c">${lbl2}</text>
+
+                    <!-- Mũi tên chuyển tiếp giữa Bước 1 và Bước 2 -->
+                    <circle cx="180" cy="74" r="13" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                    <path d="M174 74 H185 M181 69 L186 74 L181 79" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Nội dung Bước 1 (tâm x=89) -->
+                    <g stroke-linecap="round" stroke-linejoin="round">${step1Svg}</g>
+                    <!-- Nội dung Bước 2 (tâm x=271) -->
+                    <g stroke-linecap="round" stroke-linejoin="round">${step2Svg}</g>
+                </svg>
+            `;
+
+            const diagrams = {
+                jumping_jacks: wrap(
+                    // Bước 1: Đứng khép
+                    `<circle cx="89" cy="40" r="8.5" fill="#0f766e"/>
+                     <line x1="89" y1="49" x2="89" y2="84" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="89" y1="56" x2="77" y2="82" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="56" x2="101" y2="82" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="84" x2="84" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="89" y1="84" x2="94" y2="119" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Bật nhảy dang tay chân
+                    `<circle cx="271" cy="36" r="8.5" fill="#ea580c"/>
+                     <line x1="271" y1="45" x2="271" y2="80" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="271" y1="52" x2="246" y2="30" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="52" x2="296" y2="30" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="80" x2="249" y2="118" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="271" y1="80" x2="293" y2="118" stroke="#334155" stroke-width="4.5"/>
+                     <path d="M242 46 Q238 35 245 26" fill="none" stroke="#f97316" stroke-width="1.8" stroke-dasharray="3 2"/>
+                     <path d="M300 46 Q304 35 297 26" fill="none" stroke="#f97316" stroke-width="1.8" stroke-dasharray="3 2"/>`,
+                    'Đứng khép thẳng', 'Bật nhảy dang rộng'
+                ),
+                squat: wrap(
+                    // Bước 1: Đứng rộng bằng vai
+                    `<circle cx="89" cy="38" r="8.5" fill="#0f766e"/>
+                     <line x1="89" y1="47" x2="89" y2="82" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="89" y1="55" x2="110" y2="62" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="82" x2="85" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="89" y1="82" x2="95" y2="119" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Hạ hông đùi song song sàn
+                    `<circle cx="277" cy="56" r="8.5" fill="#ea580c"/>
+                     <line x1="274" y1="65" x2="255" y2="92" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="270" y1="70" x2="302" y2="70" stroke="#fb923c" stroke-width="4"/>
+                     <polyline points="255,92 283,92 279,119" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <path d="M245 78 L245 94 M241 90 L245 94 L249 90" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Đứng rộng bằng vai', 'Đẩy hông, đùi song song'
+                ),
+                pushup: wrap(
+                    // Bước 1: Plank cao
+                    `<circle cx="122" cy="70" r="8" fill="#0f766e"/>
+                     <line x1="115" y1="75" x2="54" y2="117" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="110" y1="79" x2="110" y2="119" stroke="#14b8a6" stroke-width="4.5"/>`,
+                    // Bước 2: Hạ ngực gần sàn
+                    `<circle cx="306" cy="96" r="8" fill="#ea580c"/>
+                     <line x1="298" y1="99" x2="232" y2="118" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="292,101 282,110 295,119" fill="none" stroke="#fb923c" stroke-width="4.5"/>
+                     <path d="M275 76 L275 91 M271 87 L275 91 L279 87" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Chống tay thẳng', 'Hạ ngực gập khuỷu 45°'
+                ),
+                plank: wrap(
+                    // Bước 1: Chống khuỷu tay
+                    `<circle cx="124" cy="86" r="8" fill="#0f766e"/>
+                     <line x1="116" y1="90" x2="52" y2="118" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="110,93 108,118 124,118" fill="none" stroke="#14b8a6" stroke-width="4.5"/>`,
+                    // Bước 2: Giữ thẳng lưng siết bụng
+                    `<circle cx="308" cy="86" r="8" fill="#ea580c"/>
+                     <line x1="300" y1="90" x2="234" y2="118" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="294,93 292,118 308,118" fill="none" stroke="#fb923c" stroke-width="4.5"/>
+                     <line x1="234" y1="108" x2="300" y2="80" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
+                     <text x="266" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">THẲNG LƯNG</text>`,
+                    'Chống khuỷu vuông góc', 'Siết bụng giữ thẳng'
+                ),
+                lunge: wrap(
+                    // Bước 1: Đứng thẳng
+                    `<circle cx="89" cy="38" r="8.5" fill="#0f766e"/>
+                     <line x1="89" y1="47" x2="89" y2="83" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="89" y1="57" x2="77" y2="75" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="57" x2="101" y2="75" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="83" x2="86" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="89" y1="83" x2="93" y2="119" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Chùng chân 2 góc 90 độ
+                    `<circle cx="271" cy="52" r="8.5" fill="#ea580c"/>
+                     <line x1="271" y1="61" x2="271" y2="93" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="271" y1="70" x2="283" y2="82" stroke="#fb923c" stroke-width="4"/>
+                     <polyline points="271,93 298,93 298,119" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <polyline points="271,93 255,113 238,119" fill="none" stroke="#64748b" stroke-width="4.5"/>`,
+                    'Đứng thẳng lưng', 'Bước tới hạ gối 90°'
+                ),
+                glute_bridge: wrap(
+                    // Bước 1: Nằm ngửa co gối
+                    `<circle cx="52" cy="111" r="8" fill="#0f766e"/>
+                     <line x1="60" y1="115" x2="98" y2="115" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="98,115 116,90 128,119" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="68" y1="117" x2="96" y2="119" stroke="#14b8a6" stroke-width="3.5"/>`,
+                    // Bước 2: Nâng hông thẳng hàng
+                    `<circle cx="232" cy="111" r="8" fill="#ea580c"/>
+                     <line x1="240" y1="115" x2="294" y2="88" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="294" y1="88" x2="306" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="246" y1="117" x2="280" y2="119" stroke="#fb923c" stroke-width="3.5"/>
+                     <path d="M276 112 L276 96 M272 100 L276 96 L280 100" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Nằm ngửa gập gối', 'Siết mông đẩy hông lên'
+                ),
+                mountain_climbers: wrap(
+                    // Bước 1: Plank cao
+                    `<circle cx="122" cy="70" r="8" fill="#0f766e"/>
+                     <line x1="114" y1="75" x2="54" y2="117" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="109" y1="79" x2="109" y2="119" stroke="#14b8a6" stroke-width="4.5"/>`,
+                    // Bước 2: Kéo gối về ngực
+                    `<circle cx="305" cy="70" r="8" fill="#ea580c"/>
+                     <line x1="297" y1="75" x2="262" y2="95" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="292" y1="79" x2="292" y2="119" stroke="#fb923c" stroke-width="4.5"/>
+                     <line x1="262" y1="95" x2="232" y2="118" stroke="#64748b" stroke-width="4.5"/>
+                     <polyline points="262,95 282,102 272,118" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <path d="M266 108 L280 102" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Tư thế Plank cao', 'Kéo gối nhanh về ngực'
+                ),
+                high_knees: wrap(
+                    // Bước 1: Nâng gối trái
+                    `<circle cx="89" cy="38" r="8.5" fill="#0f766e"/>
+                     <line x1="89" y1="47" x2="89" y2="83" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="89,56 76,68 84,78" fill="none" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="83" x2="87" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <polyline points="89,83 111,83 111,106" fill="none" stroke="#0d9488" stroke-width="4.5"/>`,
+                    // Bước 2: Đổi chân nhịp nhanh
+                    `<circle cx="271" cy="36" r="8.5" fill="#ea580c"/>
+                     <line x1="271" y1="45" x2="271" y2="81" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="271,54 286,66 278,76" fill="none" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="81" x2="274" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <polyline points="271,81 247,81 247,104" fill="none" stroke="#ea580c" stroke-width="4.5"/>
+                     <path d="M242 96 L242 82 M238 86 L242 82 L246 86" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Nâng gối ngang hông', 'Đổi chân đánh tay đều'
+                ),
+                crunches: wrap(
+                    // Bước 1: Nằm ngửa
+                    `<circle cx="52" cy="110" r="8" fill="#0f766e"/>
+                     <line x1="60" y1="115" x2="98" y2="115" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="98,115 116,90 128,119" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Cuộn vai lên siết bụng
+                    `<circle cx="242" cy="90" r="8" fill="#ea580c"/>
+                     <path d="M248 96 Q262 114 282 115" fill="none" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="282,115 300,90 312,119" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="252" y1="100" x2="268" y2="95" stroke="#fb923c" stroke-width="3.5"/>
+                     <path d="M236 106 Q234 94 242 86" fill="none" stroke="#f97316" stroke-width="1.8" stroke-dasharray="3 2"/>`,
+                    'Nằm ngửa gập gối', 'Cuộn vai siết bụng trên'
+                ),
+                bicycle_crunch: wrap(
+                    // Bước 1: Nâng chân 90 độ
+                    `<circle cx="52" cy="108" r="8" fill="#0f766e"/>
+                     <line x1="60" y1="113" x2="96" y2="113" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="96,113 106,88 128,88" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Khuỷu tay chạm gối chéo
+                    `<circle cx="242" cy="92" r="8" fill="#ea580c"/>
+                     <path d="M249 98 Q264 113 280 113" fill="none" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="280,113 272,88 288,92" fill="none" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="280" y1="113" x2="322" y2="104" stroke="#64748b" stroke-width="4.5"/>
+                     <line x1="250" y1="98" x2="268" y2="88" stroke="#fb923c" stroke-width="4"/>`,
+                    'Nâng gối góc 90°', 'Xoay eo chạm chéo'
+                ),
+                superman: wrap(
+                    // Bước 1: Nằm sấp duỗi thẳng
+                    `<circle cx="116" cy="111" r="8" fill="#0f766e"/>
+                     <line x1="42" y1="116" x2="108" y2="116" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="122" y1="116" x2="144" y2="116" stroke="#14b8a6" stroke-width="4"/>`,
+                    // Bước 2: Nâng tay ngực chân lên
+                    `<circle cx="295" cy="96" r="8" fill="#ea580c"/>
+                     <path d="M228 98 Q265 120 292 102" fill="none" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="296" y1="101" x2="324" y2="88" stroke="#fb923c" stroke-width="4"/>
+                     <path d="M226 112 L226 100 M322 104 L322 92" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Nằm sấp duỗi thẳng', 'Nâng tay & chân giữ 2s'
+                ),
+                burpee_light: wrap(
+                    // Bước 1: Hạ tay Squat -> Plank
+                    `<circle cx="114" cy="76" r="8" fill="#0f766e"/>
+                     <line x1="106" y1="81" x2="54" y2="118" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="102" y1="85" x2="102" y2="119" stroke="#14b8a6" stroke-width="4.5"/>`,
+                    // Bước 2: Đứng lên vươn tay
+                    `<circle cx="271" cy="40" r="8.5" fill="#ea580c"/>
+                     <line x1="271" y1="49" x2="271" y2="85" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="271" y1="54" x2="258" y2="24" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="54" x2="284" y2="24" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="85" x2="265" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="271" y1="85" x2="277" y2="119" stroke="#334155" stroke-width="4.5"/>`,
+                    'Bước chân ra Plank', 'Thu chân đứng vươn tay'
+                ),
+                brisk_walk: wrap(
+                    // Bước 1: Bước chân trái đánh tay
+                    `<circle cx="89" cy="38" r="8.5" fill="#0f766e"/>
+                     <line x1="89" y1="47" x2="89" y2="82" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="89,55 104,68 112,62" fill="none" stroke="#14b8a6" stroke-width="4"/>
+                     <line x1="89" y1="82" x2="72" y2="119" stroke="#64748b" stroke-width="4.5"/>
+                     <line x1="89" y1="82" x2="106" y2="119" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Nhịp bước đều nhanh
+                    `<circle cx="271" cy="38" r="8.5" fill="#ea580c"/>
+                     <line x1="271" y1="47" x2="271" y2="82" stroke="#ea580c" stroke-width="5"/>
+                     <polyline points="271,55 256,68 248,62" fill="none" stroke="#fb923c" stroke-width="4"/>
+                     <line x1="271" y1="82" x2="288" y2="119" stroke="#334155" stroke-width="4.5"/>
+                     <line x1="271" y1="82" x2="254" y2="119" stroke="#64748b" stroke-width="4.5"/>
+                     <path d="M298 62 H316 M311 58 L316 62 L311 66" fill="none" stroke="#f97316" stroke-width="2"/>`,
+                    'Lưng thẳng, đánh tay', 'Bước nhanh đều nhịp'
+                ),
+                cat_cow: wrap(
+                    // Bước 1: Tư thế Bò (võng nhẹ lưng)
+                    `<circle cx="118" cy="76" r="8" fill="#0f766e"/>
+                     <path d="M62 84 Q88 96 112 82" fill="none" stroke="#0f766e" stroke-width="5"/>
+                     <line x1="108" y1="84" x2="108" y2="119" stroke="#14b8a6" stroke-width="4.5"/>
+                     <polyline points="62,84 62,118 46,118" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Tư thế Mèo (cuộn tròn lưng lên)
+                    `<circle cx="298" cy="92" r="8" fill="#ea580c"/>
+                     <path d="M244 86 Q270 64 292 84" fill="none" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="290" y1="84" x2="290" y2="119" stroke="#fb923c" stroke-width="4.5"/>
+                     <polyline points="244,86 244,118 228,118" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    'Hít vào: Võng lưng nhẹ', 'Thở ra: Cuộn tròn lưng'
+                ),
+                child_pose: wrap(
+                    // Bước 1: Quỳ ngồi lên gót
+                    `<circle cx="89" cy="64" r="8" fill="#0f766e"/>
+                     <line x1="89" y1="73" x2="89" y2="105" stroke="#0f766e" stroke-width="5"/>
+                     <polyline points="89,105 106,118 76,118" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    // Bước 2: Gập người vươn dài tay
+                    `<circle cx="288" cy="110" r="8" fill="#ea580c"/>
+                     <path d="M242 108 Q264 90 282 108" fill="none" stroke="#ea580c" stroke-width="5"/>
+                     <line x1="282" y1="114" x2="322" y2="118" stroke="#fb923c" stroke-width="4"/>
+                     <polyline points="242,108 262,118 234,118" fill="none" stroke="#334155" stroke-width="4.5"/>`,
+                    'Quỳ lùi mông sát gót', 'Vươn tay thả lỏng lưng'
+                )
+            };
+
+            return diagrams[exKey] || diagrams.squat;
         }
 
         // Chuyển đổi tiêu chuẩn BMI
@@ -2558,168 +3287,200 @@
             // 5. Cập nhật thực đơn 7 ngày theo mức Calo mục tiêu & Chế độ dinh dưỡng
             currentTargetCalories = targetCalories;
             renderMenuSection();
+
+            // 6. Cập nhật Lịch tập thể dục 7 ngày (tính calo đốt cháy theo cân nặng hiện tại)
+            renderWorkoutSection();
         }
 
-        // Sinh hướng dẫn quy đổi khẩu phần linh hoạt dựa trên targetCalories và chế độ dinh dưỡng
-        function getPortionGuide(targetKcal, presetKey) {
-            const ratio = MACRO_PRESETS[presetKey];
-            const totalProteinG = Math.round((targetKcal * (ratio.protein / 100)) / 4);
-            const totalCarbG = Math.round((targetKcal * (ratio.carb / 100)) / 4);
-            const totalFatG = Math.round((targetKcal * (ratio.fat / 100)) / 9);
-
-            // 100g thịt/cá sống ~ 22g đạm; 1 chén cơm gạo lứt vừa (~130g chín) ~ 30g tinh bột
-            const rawMeatGrams = Math.round((totalProteinG * 0.75) / 0.22 / 10) * 10;
-            const riceBowls = Math.max(0, (totalCarbG * 0.65) / 30).toFixed(1);
-
-            if (presetKey === 'lowcarb') {
-                return `Ước tính ~${rawMeatGrams}g thịt/cá sống (hoặc tương đương trứng/đậu hũ), hạn chế tối đa cơm/bún trắng, bổ sung ~${totalFatG}g chất béo tốt (trái bơ, dầu ô liu, cá béo, hạt) và ≥ 400g rau xanh.`;
-            }
-            return `Ước tính ~${riceBowls} chén cơm gạo lứt/ngày (hoặc đổi sang khoai lang/bún/phở), ~${rawMeatGrams}g thịt/cá/tôm sống (chia đều các bữa) và ≥ 300–400g rau xanh.`;
+        // Chuyển đổi cấp độ tập luyện
+        function setWorkoutLevel(level) {
+            currentWorkoutLevel = level;
+            ['beginner', 'intermediate', 'advanced'].forEach((key) => {
+                const btn = document.getElementById(`wlevel-${key}`);
+                if (key === level) {
+                    btn.className = 'px-3 py-2 rounded-lg text-xs font-semibold bg-white text-orange-700 shadow-sm transition-all';
+                } else {
+                    btn.className = 'px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+                }
+            });
+            stopActiveTimer();
+            renderWorkoutSection();
         }
 
-        // Quy đổi định lượng gram/ml của từng thực phẩm theo mức calo mục tiêu (so với mức gốc 1.800 kcal)
-        function formatScaledQty(item, scale) {
-            const unit = item.unit || 'g';
-            if (item.fixed) {
-                return `${item.g}${unit}`;
-            }
-            const raw = item.g * scale;
-            let rounded;
-            if (item.g <= 10) {
-                rounded = Math.max(1, Math.round(raw));
-            } else if (item.g <= 30) {
-                rounded = Math.max(5, Math.round(raw / 5) * 5);
+        // Chuyển đổi ngày trong lịch tập 7 ngày
+        function setWorkoutDay(dayIdx) {
+            currentWorkoutDay = dayIdx;
+            stopActiveTimer();
+            renderWorkoutSection();
+        }
+
+        // Đánh dấu hoàn thành / bỏ hoàn thành một bài tập
+        function toggleExerciseDone(dayIdx, exIdx) {
+            const key = `${dayIdx}-${exIdx}`;
+            if (completedExercises.has(key)) {
+                completedExercises.delete(key);
             } else {
-                rounded = Math.max(10, Math.round(raw / 5) * 5);
+                completedExercises.add(key);
             }
-            return `${rounded}${unit}`;
+            renderWorkoutSection();
         }
 
-        // Hiển thị toàn bộ phần Thực đơn 7 ngày (theo ngày & tổng quan cả tuần)
-        function renderMenuSection() {
-            const preset = MACRO_PRESETS[currentMacro];
-            const menuDays = WEEKLY_MENUS[currentMacro];
-            const targetKcal = currentTargetCalories;
-            const scale = targetKcal / 1800;
+        // Dừng đồng hồ đếm ngược đang chạy (nếu có)
+        function stopActiveTimer() {
+            if (activeTimerInterval) {
+                clearInterval(activeTimerInterval);
+                activeTimerInterval = null;
+            }
+            activeTimerBtnId = null;
+        }
 
-            document.getElementById('menu-mode-badge').textContent = `Chế độ: ${preset.name}`;
-            document.getElementById('menu-mode-desc').textContent = preset.desc;
-            document.getElementById('portion-kcal-label').textContent = fmtNum(targetKcal);
-            document.getElementById('portion-guide-text').textContent = getPortionGuide(targetKcal, currentMacro);
+        // Bật / dừng đồng hồ bấm giờ mini cho từng bài tập
+        function toggleExerciseTimer(btnId, seconds) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
 
-            // 1. Vẽ thanh tab chọn Thứ 2 -> Chủ Nhật
-            const dayTabsEl = document.getElementById('day-tabs');
-            dayTabsEl.innerHTML = '';
-            menuDays.forEach((dayObj, idx) => {
-                const isActive = idx === currentDayIndex;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => setSelectedDay(idx);
-                btn.className = isActive
-                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25 transition-all'
-                    : 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 transition-all';
-                btn.textContent = dayObj.day;
-                dayTabsEl.appendChild(btn);
+            if (activeTimerBtnId === btnId) {
+                stopActiveTimer();
+                btn.textContent = `⏱ Bấm giờ ${seconds}s`;
+                btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 transition-colors';
+                return;
+            }
+
+            stopActiveTimer();
+            let remaining = seconds;
+            activeTimerBtnId = btnId;
+            btn.textContent = `⏸ Đang tập: ${remaining}s`;
+            btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-sm transition-colors';
+
+            activeTimerInterval = setInterval(() => {
+                remaining -= 1;
+                const currentBtn = document.getElementById(btnId);
+                if (!currentBtn) {
+                    stopActiveTimer();
+                    return;
+                }
+                if (remaining <= 0) {
+                    stopActiveTimer();
+                    currentBtn.textContent = '🎉 Xong hiệp! Bấm lại';
+                    currentBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-colors';
+                } else {
+                    currentBtn.textContent = `⏸ Đang tập: ${remaining}s`;
+                }
+            }, 1000);
+        }
+
+        // Hiển thị toàn bộ phần Lịch tập thể dục 7 ngày
+        function renderWorkoutSection() {
+            const weight = lastData ? lastData.weight : 65;
+            const levelCfg = WORKOUT_LEVELS[currentWorkoutLevel];
+            const dayPlan = WEEKLY_WORKOUTS[currentWorkoutDay];
+
+            document.getElementById('workout-level-badge').textContent = `Cấp độ: ${levelCfg.label}`;
+            document.getElementById('workout-day-theme').textContent = `${dayPlan.day}: ${dayPlan.theme}`;
+
+            // Tính tổng thời gian & tổng calo đốt ước tính của ngày đang chọn (MET × kg × giờ)
+            let totalDuration = 0;
+            let totalBurnKcal = 0;
+            let doneCount = 0;
+
+            dayPlan.exercises.forEach((exKey, idx) => {
+                const ex = EXERCISES_DB[exKey];
+                const adjMin = Math.round(ex.durationMin * levelCfg.setsMult);
+                totalDuration += adjMin;
+                totalBurnKcal += (ex.met * levelCfg.metMult) * weight * (adjMin / 60);
+                if (completedExercises.has(`${currentWorkoutDay}-${idx}`)) doneCount += 1;
             });
 
-            // 2. Vẽ 4 thẻ bữa ăn chi tiết cho ngày đang chọn (kèm hình ảnh món ăn thật & cân nặng từng loại thực phẩm)
-            const activeDay = menuDays[currentDayIndex];
-            document.getElementById('active-day-title').textContent = `Thực đơn ${activeDay.day}`;
-            document.getElementById('active-day-total').textContent = `Tổng mục tiêu: ${fmtNum(targetKcal)} kcal`;
+            document.getElementById('workout-day-duration').textContent = `~${totalDuration + 5} phút`;
+            document.getElementById('workout-day-kcal').textContent = fmtNum(totalBurnKcal);
 
-            const dailyGrid = document.getElementById('daily-meals-grid');
-            dailyGrid.innerHTML = '';
+            const totalEx = dayPlan.exercises.length;
+            const pctDone = totalEx > 0 ? Math.round((doneCount / totalEx) * 100) : 0;
+            document.getElementById('workout-progress-text').textContent = `${doneCount}/${totalEx} bài (${pctDone}%)`;
+            document.getElementById('workout-progress-bar').style.width = `${pctDone}%`;
 
-            MEAL_SLOTS.forEach((slot, slotIdx) => {
-                const { meal, replaced } = resolveMealForSlot(activeDay[slot.key], slot.key, currentDayIndex, currentMacro);
-                const mealKcal = Math.round(targetKcal * slot.pct);
-                const mealP = Math.round((mealKcal * (preset.protein / 100)) / 4);
-                const mealC = Math.round((mealKcal * (preset.carb / 100)) / 4);
-                const mealF = Math.round((mealKcal * (preset.fat / 100)) / 9);
-                const dishType = detectDishType(meal, slot.key);
+            // Vẽ thanh tab chọn Thứ 2 -> Chủ Nhật
+            const tabsEl = document.getElementById('workout-day-tabs');
+            tabsEl.innerHTML = '';
+            WEEKLY_WORKOUTS.forEach((wDay, idx) => {
+                const isActive = idx === currentWorkoutDay;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => setWorkoutDay(idx);
+                btn.className = isActive
+                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-sm shadow-orange-500/25 transition-all'
+                    : 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-orange-50 text-slate-600 hover:text-orange-700 transition-all';
+                btn.textContent = wDay.day;
+                tabsEl.appendChild(btn);
+            });
 
-                const itemsHtml = meal.items.map((ing) => `
-                    <li class="flex items-baseline justify-between gap-2 py-1.5 border-b border-slate-100 last:border-b-0 text-xs sm:text-sm">
-                        <span class="text-slate-700 flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0"></span>
-                            ${ing.name}
-                        </span>
-                        <span class="shrink-0 font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100">
-                            ${formatScaledQty(ing, scale)}
-                        </span>
+            // Vẽ thẻ từng bài tập kèm sơ đồ minh họa 2 bước và hướng dẫn 3 bước
+            const grid = document.getElementById('workout-exercises-grid');
+            grid.innerHTML = '';
+
+            dayPlan.exercises.forEach((exKey, idx) => {
+                const ex = EXERCISES_DB[exKey];
+                const isDone = completedExercises.has(`${currentWorkoutDay}-${idx}`);
+                const adjMin = Math.round(ex.durationMin * levelCfg.setsMult);
+                const exKcal = Math.round((ex.met * levelCfg.metMult) * weight * (adjMin / 60));
+                const targetText = ex.baseTarget[currentWorkoutLevel];
+                const timerBtnId = `timer-btn-${currentWorkoutDay}-${idx}`;
+
+                const stepsHtml = ex.steps.map((s, sIdx) => `
+                    <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <span class="shrink-0 w-5 h-5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-bold text-[11px] flex items-center justify-center mt-0.5">${sIdx + 1}</span>
+                        <span>${s}</span>
                     </li>
                 `).join('');
 
                 const card = document.createElement('div');
-                card.style.animationDelay = `${slotIdx * 60}ms`;
-                card.className = 'meal-card animate-fade-in-up rounded-2xl bg-white border border-slate-200/90 hover:border-teal-300 overflow-hidden shadow-sm flex flex-col justify-between print-break-inside-avoid';
+                card.style.animationDelay = `${idx * 55}ms`;
+                card.className = `meal-card animate-fade-in-up rounded-2xl border ${isDone ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200/90 bg-white hover:border-orange-300'} overflow-hidden shadow-sm flex flex-col justify-between print-break-inside-avoid`;
                 card.innerHTML = `
                     <div>
-                        <!-- Hình ảnh món ăn thật sắc nét -->
-                        <div class="relative h-44 sm:h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
-                            ${getDishPhotoHtml(dishType, meal.title)}
-                            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-slate-800 shadow-sm backdrop-blur-sm flex items-center gap-1">
-                                    <span>${slot.icon}</span> ${slot.label}
-                                </span>
-                                ${replaced ? '<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500 text-white shadow-sm">✨ Đã đổi món</span>' : ''}
-                            </div>
-                            <span class="absolute top-3 right-3 text-xs font-extrabold px-2.5 py-1 rounded-full border shadow-sm bg-white/95 ${slot.badgeClass}">
-                                ~${fmtNum(mealKcal)} kcal
+                        <!-- Sơ đồ minh họa từng bước (SVG 2 khung) -->
+                        <div class="relative h-40 sm:h-44 w-full border-b border-slate-100 overflow-hidden bg-slate-50">
+                            ${getExerciseIllustrationSvg(exKey)}
+                            <span class="absolute bottom-2 right-2.5 text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/90 text-rose-700 border border-rose-200 shadow-xs">
+                                🔥 ~${exKcal} kcal
                             </span>
                         </div>
 
-                        <!-- Nội dung chi tiết & định lượng gram -->
+                        <!-- Thông tin bài tập & 3 bước thực hiện -->
                         <div class="p-4">
-                            <h5 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5 leading-snug">${meal.title}</h5>
-                            <ul class="space-y-0.5">
-                                ${itemsHtml}
-                            </ul>
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-orange-600">${ex.muscle}</span>
+                                    <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mt-0.5">${idx + 1}. ${ex.name}</h4>
+                                </div>
+                                <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200">
+                                    ${targetText}
+                                </span>
+                            </div>
+
+                            <ol class="space-y-1.5 mt-3">
+                                ${stepsHtml}
+                            </ol>
+
+                            <p class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                                <strong class="text-slate-800">💡 Lưu ý kỹ thuật:</strong> ${ex.tip} <span class="text-slate-500">(Nghỉ ${levelCfg.restSec}s giữa các hiệp)</span>
+                            </p>
                         </div>
                     </div>
-                    <div class="px-4 py-2.5 bg-slate-50/90 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                        <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">Đạm: ~${mealP}g</span>
-                        <span class="text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-100">Tinh bột: ~${mealC}g</span>
-                        <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100">Chất béo: ~${mealF}g</span>
+
+                    <!-- Thanh hành động: Đồng hồ bấm giờ & Nút đánh dấu hoàn thành -->
+                    <div class="px-4 py-2.5 bg-slate-50/90 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 no-print">
+                        <button type="button" id="${timerBtnId}" onclick="toggleExerciseTimer('${timerBtnId}', ${ex.timerSec})"
+                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 transition-colors">
+                            ⏱ Bấm giờ ${ex.timerSec}s
+                        </button>
+                        <button type="button" onclick="toggleExerciseDone(${currentWorkoutDay}, ${idx})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${isDone ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200'}">
+                            ${isDone ? '✓ Đã hoàn thành' : '○ Đánh dấu xong'}
+                        </button>
                     </div>
                 `;
-                dailyGrid.appendChild(card);
-            });
-
-            // 3. Vẽ bảng Tổng quan cả tuần (7 ngày) với định lượng gram từng món (đã áp dụng bộ lọc nguyên liệu)
-            document.getElementById('wk-kcal-breakfast').textContent = `~${fmtNum(targetKcal * 0.25)} kcal`;
-            document.getElementById('wk-kcal-lunch').textContent = `~${fmtNum(targetKcal * 0.35)} kcal`;
-            document.getElementById('wk-kcal-snack').textContent = `~${fmtNum(targetKcal * 0.10)} kcal`;
-            document.getElementById('wk-kcal-dinner').textContent = `~${fmtNum(targetKcal * 0.30)} kcal`;
-
-            const formatWeeklyCell = (resolved) => {
-                const { meal, replaced } = resolved;
-                const list = meal.items
-                    .map((ing) => `<span class="inline-block mr-1.5"><strong class="text-teal-800">${formatScaledQty(ing, scale)}</strong> ${ing.name}</span>`)
-                    .join('• ');
-                return `
-                    <p class="font-semibold text-slate-900">
-                        ${meal.title}
-                        ${replaced ? '<span class="ml-1 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Đã đổi</span>' : ''}
-                    </p>
-                    <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${list}</p>
-                `;
-            };
-
-            const weeklyTbody = document.getElementById('weekly-menu-tbody');
-            weeklyTbody.innerHTML = '';
-
-            menuDays.forEach((dayObj, idx) => {
-                const tr = document.createElement('tr');
-                tr.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50';
-                tr.innerHTML = `
-                    <td class="py-3 px-3.5 font-bold text-teal-800 align-top whitespace-nowrap">${dayObj.day}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.breakfast, 'breakfast', idx, currentMacro))}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.lunch, 'lunch', idx, currentMacro))}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.snack, 'snack', idx, currentMacro))}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.dinner, 'dinner', idx, currentMacro))}</td>
-                `;
-                weeklyTbody.appendChild(tr);
+                grid.appendChild(card);
             });
         }
 
