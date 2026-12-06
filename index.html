@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ tính BMI</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;padding:40px 16px;margin:0}
+  .card{background:#fff;padding:28px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.1);width:100%;max-width:380px}
+  h1{margin:0 0 20px;font-size:22px;text-align:center}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+  input{width:100%;padding:10px;border:1px solid #ccd;border-radius:8px;font-size:16px;box-sizing:border-box}
+  button{width:100%;margin-top:20px;padding:12px;background:#2f6fed;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+  button:hover{background:#1f5bd1}
+  #result{margin-top:20px;text-align:center;font-size:16px}
+  #bmi{font-size:36px;font-weight:700}
+  .err{color:#d33}
+  table{width:100%;margin-top:18px;border-collapse:collapse;font-size:13px}
+  td{padding:5px 8px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Tính chỉ số BMI</h1>
+  <label for="w">Cân nặng (kg)</label>
+  <input id="w" type="number" step="0.1" min="0" placeholder="VD: 65">
+  <label for="h">Chiều cao (m)</label>
+  <input id="h" type="number" step="0.01" min="0" placeholder="VD: 1.70">
+  <button onclick="calc()">Tính BMI</button>
+  <div id="result"></div>
+  <table>
+    <tr><td>&lt; 18.5</td><td>Gầy</td></tr>
+    <tr><td>18.5 – 24.9</td><td>Bình thường</td></tr>
+    <tr><td>25 – 29.9</td><td>Thừa cân</td></tr>
+    <tr><td>≥ 30</td><td>Béo phì</td></tr>
+  </table>
+</div>
+<script>
+function calc(){
+  const w=parseFloat(document.getElementById('w').value);
+  const h=parseFloat(document.getElementById('h').value);
+  const r=document.getElementById('result');
+  if(!(w>0)||!(h>0)||h>3){r.innerHTML='<span class="err">Vui lòng nhập cân nặng (kg) và chiều cao (m) hợp lệ.</span>';return;}
+  const b=w/(h*h);
+  let t,c;
+  if(b<18.5){t='Gầy';c='#e6a100'}
+  else if(b<25){t='Bình thường';c='#2a9d4b'}
+  else if(b<30){t='Thừa cân';c='#e67300'}
+  else{t='Béo phì';c='#d33'}
+  r.innerHTML=`<div id="bmi" style="color:${c}">${b.toFixed(1)}</div><div style="color:${c};font-weight:600">${t}</div>`;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')calc()});
+</script>
+</body>
+</html>
