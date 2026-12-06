@@ -548,330 +548,809 @@
                 </div>
 
                 <!-- Khung hướng dẫn quy đổi khẩu phần linh hoạt theo mức Calo mục tiêu -->
-                <div class="mt-4 p-4 rounded-xl bg-teal-50/60 border border-teal-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="mt-4 p-4 rounded-xl bg-teal-50/60 border border-teal-100 flex flex-col gap-2">
                     <div class="flex items-start gap-2.5">
-                        <span class="text-lg leading-none mt-0.5">🥣</span>
+                        <span class="text-lg leading-none mt-0.5">⚖️</span>
                         <div class="text-xs sm:text-sm text-teal-950">
-                            <span class="font-bold">Gợi ý quy đổi khẩu phần mỗi ngày theo mức <span id="portion-kcal-label">0</span> kcal:</span>
+                            <span class="font-bold">Định lượng gram tự động theo mức <span id="portion-kcal-label">0</span> kcal/ngày:</span>
                             <span id="portion-guide-text" class="text-teal-800 ml-1"></span>
                         </div>
                     </div>
+                    <p class="text-[11px] sm:text-xs text-teal-700 pl-7">
+                        * Quy ước cân đo: <strong>Thịt, cá, hải sản</strong> tính theo khối lượng <strong>tươi sống</strong> (đã sơ chế, bỏ xương/da); <strong>cơm, khoai, bún, phở</strong> tính theo khối lượng <strong>chín / tươi ăn liền</strong>. Định lượng từng món bên dưới tự động co giãn khi bạn đổi mức calo mục tiêu.
+                    </p>
                 </div>
 
                 <!-- CHẾ ĐỘ 1: XEM THEO NGÀY -->
-                <div id="menu-daily-container" class="mt-5">
-                    <!-- Thanh tab chọn Thứ 2 -> Chủ Nhật -->
-                    <div id="day-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 no-print" role="tablist" aria-label="Chọn ngày trong tuần">
-                        <!-- Sinh tự động bằng JS -->
-                    </div>
-
-                    <!-- Tiêu đề ngày đang xem -->
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 id="active-day-title" class="text-base font-bold text-slate-900">Thực đơn Thứ 2</h4>
-                        <span id="active-day-total" class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-100">Tổng: 0 kcal</span>
-                    </div>
-
-                    <!-- 4 thẻ bữa ăn chi tiết -->
-                    <div id="daily-meals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Sinh tự động bằng JS -->
-                    </div>
-                </div>
-
-                <!-- CHẾ ĐỘ 2: XEM TỔNG QUAN CẢ TUẦN (7 NGÀY) -->
-                <div id="menu-weekly-container" class="hidden mt-5">
-                    <div class="overflow-x-auto rounded-xl border border-slate-200">
-                        <table class="w-full text-left border-collapse min-w-[760px]">
-                            <thead>
-                                <tr class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
-                                    <th class="py-3 px-3.5 w-24">Ngày</th>
-                                    <th class="py-3 px-3.5">🌅 Bữa Sáng (25%)<br><span id="wk-kcal-breakfast" class="font-semibold text-teal-700 normal-case">0 kcal</span></th>
-                                    <th class="py-3 px-3.5">☀️ Bữa Trưa (35%)<br><span id="wk-kcal-lunch" class="font-semibold text-teal-700 normal-case">0 kcal</span></th>
-                                    <th class="py-3 px-3.5">🍎 Bữa Phụ (10%)<br><span id="wk-kcal-snack" class="font-semibold text-teal-700 normal-case">0 kcal</span></th>
-                                    <th class="py-3 px-3.5">🌙 Bữa Tối (30%)<br><span id="wk-kcal-dinner" class="font-semibold text-teal-700 normal-case">0 kcal</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="weekly-menu-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700">
-                                <!-- Sinh tự động bằng JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- KHUNG MẸO CHẾ BIẾN & QUY TẮC ĂN CHUẨN VIỆT GIÚP GIẢM MỠ HIỆU QUẢ -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 print-shadow-none print-break-inside-avoid">
-                <div class="flex items-center gap-2.5 mb-4">
-                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Mẹo Chế Biến &amp; Quy Tắc Ăn Chuẩn Việt Giúp Giảm Mỡ Hiệu Quả</h3>
-                        <p class="text-xs text-slate-500">Áp dụng những nguyên tắc nhỏ giúp tiết kiệm 200–400 kcal ẩn mỗi ngày</p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <p class="text-sm font-bold text-slate-900 mb-1.5">🔥 Ưu tiên cách nấu ít dầu</p>
-                        <p class="text-xs text-slate-600 leading-relaxed">Chọn <strong>luộc, hấp, áp chảo chống dính, nướng nồi chiên không dầu</strong> thay vì chiên ngập dầu. Dùng bình xịt dầu hoặc đong đúng 1 thìa cà phê dầu ăn (~45 kcal).</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <p class="text-sm font-bold text-slate-900 mb-1.5">🧂 Giảm đường &amp; nước chấm</p>
-                        <p class="text-xs text-slate-600 leading-relaxed">Món kho Việt thường nhiều đường thắng và mỡ. Hãy kho nhạt, bỏ da gà/vịt, hạn chế nước thịt kho rưới cơm và pha nước mắm tỏi ớt ít đường.</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <p class="text-sm font-bold text-slate-900 mb-1.5">🥗 Quy tắc Rau → Đạm → Bột</p>
-                        <p class="text-xs text-slate-600 leading-relaxed">Ăn <strong>rau xanh trước</strong> để tạo lớp chất xơ, tiếp đến là <strong>thịt/cá/trứng</strong>, cuối cùng mới ăn <strong>cơm/bún</strong>. Cách này giúp no lâu và hạn chế tăng đường huyết đột ngột.</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <p class="text-sm font-bold text-slate-900 mb-1.5">🍜 Đổi món nhanh khi ăn ngoài</p>
-                        <p class="text-xs text-slate-600 leading-relaxed">Ăn phở/bún: dặn <em>"ít bánh, nhiều rau, thịt nạc/gà bỏ da, không nước béo"</em>. Ăn cơm tấm: chọn <em>sườn nạc nướng bỏ mỡ/bì</em>, thêm dưa leo &amp; canh rau.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Lưu ý y khoa -->
-        <footer class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-500 leading-relaxed">
-            <strong class="text-slate-700">Lưu ý y khoa:</strong> Công cụ này mang tính chất tham khảo dựa trên công thức BMI (IDI &amp; WPRO / WHO) và công thức tính chuyển hóa Mifflin-St Jeor, không thay thế cho chẩn đoán hay tư vấn trực tiếp từ bác sĩ hoặc chuyên gia dinh dưỡng. Chỉ số BMI không phân biệt giữa khối lượng cơ bắp và mỡ thừa, do đó cần cân nhắc thêm ở vận động viên, phụ nữ mang thai hoặc người có bệnh lý nền.
-        </footer>
-    </main>
-
-    <script>
-        /**
-         * Cấu hình 2 tiêu chuẩn phân loại BMI:
-         * - asia: IDI & WPRO (Châu Á - Thái Bình Dương)
-         * - who: Tổ chức Y tế Thế giới (Quốc tế)
-         */
-        const STANDARDS = {
-            asia: {
-                name: 'IDI & WPRO',
-                fullName: 'IDI & WPRO (Châu Á - Thái Bình Dương)',
-                desc: 'Khuyến nghị cho người Việt Nam và khu vực Châu Á - Thái Bình Dương.',
-                normalMin: 18.5,
-                normalMax: 22.9,
-                overweightThreshold: 23.0,
-                scaleMin: 14,
-                scaleMax: 35,
-                ticks: [18.5, 23, 25, 30],
-                categories: [
-                    { id: 'underweight', label: 'Thiếu cân (Gầy)', rangeText: '< 18.5', min: 0, max: 18.5, barColor: 'bg-sky-400', dotColor: 'bg-sky-500', badgeClass: 'bg-sky-100 text-sky-800', rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900' },
-                    { id: 'normal', label: 'Bình thường', rangeText: '18.5 – 22.9', min: 18.5, max: 23.0, barColor: 'bg-emerald-500', dotColor: 'bg-emerald-500', badgeClass: 'bg-emerald-100 text-emerald-800', rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900' },
-                    { id: 'overweight', label: 'Thừa cân', rangeText: '23.0 – 24.9', min: 23.0, max: 25.0, barColor: 'bg-amber-400', dotColor: 'bg-amber-500', badgeClass: 'bg-amber-100 text-amber-800', rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900' },
-                    { id: 'obese1', label: 'Béo phì độ I', rangeText: '25.0 – 29.9', min: 25.0, max: 30.0, barColor: 'bg-orange-500', dotColor: 'bg-orange-500', badgeClass: 'bg-orange-100 text-orange-800', rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900' },
-                    { id: 'obese2', label: 'Béo phì độ II', rangeText: '≥ 30.0', min: 30.0, max: Infinity, barColor: 'bg-rose-600', dotColor: 'bg-rose-600', badgeClass: 'bg-rose-100 text-rose-800', rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900' }
-                ]
-            },
-            who: {
-                name: 'WHO',
-                fullName: 'WHO (Tổ chức Y tế Thế giới)',
-                desc: 'Tiêu chuẩn quốc tế áp dụng rộng rãi trên toàn cầu.',
-                normalMin: 18.5,
-                normalMax: 24.9,
-                overweightThreshold: 25.0,
-                scaleMin: 14,
-                scaleMax: 44,
-                ticks: [18.5, 25, 30, 35, 40],
-                categories: [
-                    { id: 'underweight', label: 'Thiếu cân (Gầy)', rangeText: '< 18.5', min: 0, max: 18.5, barColor: 'bg-sky-400', dotColor: 'bg-sky-500', badgeClass: 'bg-sky-100 text-sky-800', rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900' },
-                    { id: 'normal', label: 'Bình thường', rangeText: '18.5 – 24.9', min: 18.5, max: 25.0, barColor: 'bg-emerald-500', dotColor: 'bg-emerald-500', badgeClass: 'bg-emerald-100 text-emerald-800', rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900' },
-                    { id: 'overweight', label: 'Thừa cân', rangeText: '25.0 – 29.9', min: 25.0, max: 30.0, barColor: 'bg-amber-400', dotColor: 'bg-amber-500', badgeClass: 'bg-amber-100 text-amber-800', rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900' },
-                    { id: 'obese1', label: 'Béo phì độ I', rangeText: '30.0 – 34.9', min: 30.0, max: 35.0, barColor: 'bg-orange-500', dotColor: 'bg-orange-500', badgeClass: 'bg-orange-100 text-orange-800', rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900' },
-                    { id: 'obese2', label: 'Béo phì độ II', rangeText: '35.0 – 39.9', min: 35.0, max: 40.0, barColor: 'bg-red-500', dotColor: 'bg-red-500', badgeClass: 'bg-red-100 text-red-800', rowHighlight: 'bg-red-50/90 font-semibold text-red-900' },
-                    { id: 'obese3', label: 'Béo phì độ III', rangeText: '≥ 40.0', min: 40.0, max: Infinity, barColor: 'bg-rose-700', dotColor: 'bg-rose-700', badgeClass: 'bg-rose-100 text-rose-900', rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900' }
-                ]
-            }
-        };
-
-        // Cấu hình tốc độ giảm cân (deficit kcal/ngày)
-        const PACES = {
-            mild: { label: 'Nhẹ nhàng', deficit: 300, kgPerWeek: 0.27 },
-            standard: { label: 'Khuyến nghị y khoa', deficit: 500, kgPerWeek: 0.45 },
-            aggressive: { label: 'Tích cực', deficit: 750, kgPerWeek: 0.68 }
-        };
-
-        // Cấu hình 3 chế độ phân bổ nhóm chất (Macros)
-        const MACRO_PRESETS = {
-            balanced: {
-                name: 'Cân bằng giảm mỡ',
-                desc: 'Các món Việt quen thuộc tinh chỉnh lành mạnh (40% Tinh bột • 30% Đạm • 30% Chất béo), dễ nấu và dễ duy trì lâu dài.',
-                protein: 30, carb: 40, fat: 30
-            },
-            highprotein: {
-                name: 'Giàu Đạm giữ cơ',
-                desc: 'Ưu tiên nguồn đạm nạc chất lượng cao trong từng bữa (35% Tinh bột • 40% Đạm • 25% Chất béo), giúp no lâu và bảo toàn cơ bắp.',
-                protein: 40, carb: 35, fat: 25
-            },
-            lowcarb: {
-                name: 'Low-Carb',
-                desc: 'Giảm tối đa cơm/bún/phở trắng, thay bằng rau củ & tăng chất béo tốt (20% Tinh bột • 35% Đạm • 45% Chất béo).',
-                protein: 35, carb: 20, fat: 45
-            }
-        };
-
-        // Tỷ lệ phân bổ năng lượng 4 bữa trong ngày
-        const MEAL_SLOTS = [
-            { key: 'breakfast', label: 'Bữa Sáng', icon: '🌅', pct: 0.25, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200/80' },
-            { key: 'lunch', label: 'Bữa Trưa', icon: '☀️', pct: 0.35, badgeClass: 'bg-teal-50 text-teal-800 border-teal-200/80' },
-            { key: 'snack', label: 'Bữa Phụ Chiều', icon: '🍎', pct: 0.10, badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200/80' },
-            { key: 'dinner', label: 'Bữa Tối', icon: '🌙', pct: 0.30, badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200/80' }
-        ];
-
-        // 3 BỘ THỰC ĐƠN 7 NGÀY CHUẨN ẨM THỰC VIỆT NAM (KHÔNG LẶP MÓN)
+        // 3 BỘ THỰC ĐƠN 7 NGÀY CHUẨN ẨM THỰC VIỆT NAM (ĐỊNH LƯỢNG GRAM CHI TIẾT Ở MỨC CHUẨN 1.800 KCAL)
         const WEEKLY_MENUS = {
             balanced: [
                 {
                     day: 'Thứ 2',
-                    breakfast: { title: 'Phở gà ta bỏ da ít bánh', detail: '1 tô phở gà ta phần ức bỏ da, 1/2 lượng bánh phở, nhiều hành ngò & giá trụng, không nước béo.' },
-                    lunch: { title: 'Cơm gạo lứt + Cá thu sốt cà chua', detail: 'Cơm gạo lứt dẻo + 1 khứa cá thu sốt cà ít dầu đường + rau muống luộc chấm nước mắm tỏi ớt.' },
-                    snack: { title: 'Ổi tươi & Sữa chua không đường', detail: '1 quả ổi nữ hoàng bỏ hạt + 1 hộp sữa chua không đường.' },
-                    dinner: { title: 'Đậu hũ nhồi thịt hấp + Canh bí đao tôm khô', detail: '2 miếng đậu hũ nhồi thịt nạc vai mộc nhĩ hấp + canh bí đao nấu tôm khô + 1/2 chén cơm gạo lứt.' }
+                    breakfast: {
+                        title: 'Phở gà ta bỏ da ít bánh',
+                        items: [
+                            { name: 'Ức gà ta bỏ da (sống)', g: 120 },
+                            { name: 'Bánh phở tươi', g: 120 },
+                            { name: 'Giá đỗ, hành ngò, rau thơm', g: 80 },
+                            { name: 'Nước dùng gà trong (không váng béo)', g: 350, unit: 'ml', fixed: true }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Cá thu sốt cà chua',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 160 },
+                            { name: 'Cá thu tươi (sống)', g: 150 },
+                            { name: 'Cà chua tươi làm sốt', g: 80 },
+                            { name: 'Rau muống luộc', g: 200 },
+                            { name: 'Dầu ăn nấu sốt', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Ổi tươi & Sữa chua không đường',
+                        items: [
+                            { name: 'Ổi tươi bỏ hạt', g: 150 },
+                            { name: 'Sữa chua không đường', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Đậu hũ nhồi thịt hấp + Canh bí đao tôm khô',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 100 },
+                            { name: 'Đậu hũ trắng', g: 150 },
+                            { name: 'Thịt nạc vai heo bằm (sống)', g: 100 },
+                            { name: 'Bí đao tươi', g: 200 },
+                            { name: 'Tôm khô', g: 15 },
+                            { name: 'Nấm mèo & hành lá', g: 15 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 3',
-                    breakfast: { title: 'Bánh mì nguyên cám trứng ốp la', detail: '2 lát bánh mì nguyên cám + 2 trứng ốp la chảo chống dính + dưa leo, cà chua & xà lách.' },
-                    lunch: { title: 'Cơm gạo lứt + Ức gà rim tiêu xanh', detail: 'Cơm gạo lứt + ức gà rim tiêu xanh ít đường + bông cải xanh & cà rốt luộc.' },
-                    snack: { title: 'Thanh long đỏ & Hạt điều', detail: '1/2 quả thanh long đỏ + 10 hạt điều rang mộc không muối.' },
-                    dinner: { title: 'Gỏi cuốn tôm thịt chấm tương đậu ít béo', detail: '3–4 cuốn gỏi cuốn tôm luộc, thịt nạc heo, bún ít, nhiều rau thơm + tương đậu pha loãng.' }
+                    breakfast: {
+                        title: 'Bánh mì nguyên cám trứng ốp la',
+                        items: [
+                            { name: 'Bánh mì nguyên cám', g: 70 },
+                            { name: 'Trứng gà nguyên quả (2 quả vừa)', g: 100 },
+                            { name: 'Dưa leo, cà chua, xà lách', g: 120 },
+                            { name: 'Dầu ô liu áp chảo', g: 5 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Ức gà rim tiêu xanh',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 160 },
+                            { name: 'Ức gà phi lê (sống)', g: 160 },
+                            { name: 'Bông cải xanh & cà rốt luộc', g: 200 },
+                            { name: 'Dầu ăn rim gà', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Thanh long đỏ & Hạt điều',
+                        items: [
+                            { name: 'Thanh long đỏ', g: 150 },
+                            { name: 'Hạt điều rang mộc không muối', g: 15 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Gỏi cuốn tôm thịt chấm tương đậu ít béo',
+                        items: [
+                            { name: 'Tôm sú tươi (sống, bỏ vỏ)', g: 100 },
+                            { name: 'Thịt nạc đùi heo luộc (sống)', g: 80 },
+                            { name: 'Bánh tráng mỏng', g: 40 },
+                            { name: 'Bún tươi', g: 80 },
+                            { name: 'Rau sống, xà lách, hẹ, dưa leo', g: 150 },
+                            { name: 'Tương đậu phộng pha loãng', g: 20 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 4',
-                    breakfast: { title: 'Cháo yến mạch thịt bằm nấm hương', detail: 'Yến mạch nấu cháo cùng thịt nạc bằm, nấm hương tươi, hành lá & tiêu xay.' },
-                    lunch: { title: 'Bún bò nạc ít bún nhiều rau', detail: '1 tô bún bò tái nạc (không giò, không chả béo), giảm 1/2 bún, ăn kèm thật nhiều rau muống bào & bắp chuối.' },
-                    snack: { title: 'Bưởi da xanh', detail: '3–4 múi bưởi da xanh tươi (giàu vitamin C và chất xơ).' },
-                    dinner: { title: 'Bò xào bông cải xanh + Canh cải bó xôi', detail: 'Thịt bò thăn xào bông cải xanh & ớt chuông ít dầu + canh cải bó xôi nấu thịt bằm + 1/2 chén cơm lứt.' }
+                    breakfast: {
+                        title: 'Cháo yến mạch thịt bằm nấm hương',
+                        items: [
+                            { name: 'Yến mạch cán dẹt (khô)', g: 50 },
+                            { name: 'Thịt nạc thăn heo bằm (sống)', g: 100 },
+                            { name: 'Nấm hương tươi & hành lá', g: 60 },
+                            { name: 'Dầu mè thơm', g: 3 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Bún bò nạc ít bún nhiều rau',
+                        items: [
+                            { name: 'Thịt bò thăn / bắp nạc (sống)', g: 150 },
+                            { name: 'Bún tươi', g: 130 },
+                            { name: 'Rau muống bào, bắp chuối, giá đỗ', g: 180 },
+                            { name: 'Nước dùng hớt váng béo', g: 350, unit: 'ml', fixed: true }
+                        ]
+                    },
+                    snack: {
+                        title: 'Bưởi da xanh & Sữa chua không đường',
+                        items: [
+                            { name: 'Bưởi da xanh tách múi', g: 180 },
+                            { name: 'Sữa chua không đường', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Bò xào bông cải xanh + Canh cải bó xôi',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 100 },
+                            { name: 'Thịt bò thăn (sống)', g: 130 },
+                            { name: 'Bông cải xanh & ớt chuông', g: 180 },
+                            { name: 'Cải bó xôi nấu canh', g: 120 },
+                            { name: 'Dầu ăn xào', g: 5 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 5',
-                    breakfast: { title: 'Khoai lang luộc & Trứng luộc + Sữa đậu nành', detail: '1 củ khoai lang mật luộc + 2 quả trứng gà luộc + 1 ly sữa đậu nành không đường.' },
-                    lunch: { title: 'Cơm gạo lứt + Cá basa kho tộ ít đường', detail: 'Cơm gạo lứt + cá basa kho tộ ít đường/dầu + canh chua bông điên điển (hoặc giá đỗ, đậu bắp).' },
-                    snack: { title: 'Mận (roi) tươi & Hạnh nhân', detail: '3–4 quả mận đỏ + 10–12 hạt hạnh nhân rang không muối.' },
-                    dinner: { title: 'Canh khổ qua nhồi thịt + Rau củ luộc', detail: 'Canh khổ qua (mướp đắng) nhồi thịt nạc & nấm mèo + đậu que luộc + 1/2 chén cơm gạo lứt.' }
+                    breakfast: {
+                        title: 'Khoai lang luộc, trứng luộc & sữa đậu nành',
+                        items: [
+                            { name: 'Khoai lang mật luộc chín', g: 150 },
+                            { name: 'Trứng gà luộc (2 quả vừa)', g: 100 },
+                            { name: 'Sữa đậu nành không đường', g: 250, unit: 'ml' }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Cá basa kho tộ ít đường',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 160 },
+                            { name: 'Cá basa phi lê (sống)', g: 150 },
+                            { name: 'Giá đỗ, đậu bắp, cà chua nấu canh chua', g: 200 },
+                            { name: 'Dầu ăn kho cá', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Mận (roi) tươi & Hạnh nhân',
+                        items: [
+                            { name: 'Mận đỏ (roi) tươi', g: 150 },
+                            { name: 'Hạt hạnh nhân rang mộc', g: 15 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Canh khổ qua nhồi thịt + Đậu que luộc',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 100 },
+                            { name: 'Thịt nạc vai bằm (sống)', g: 130 },
+                            { name: 'Khổ qua (mướp đắng) tươi', g: 180 },
+                            { name: 'Đậu que luộc', g: 150 },
+                            { name: 'Nấm mèo & bún tàu khô', g: 15 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 6',
-                    breakfast: { title: 'Bánh cuốn nóng nhân thịt ít dầu hành', detail: '1 đĩa bánh cuốn nóng nhân thịt mộc nhĩ (ít bánh), thêm chả lụa nạc, giá trụng & nước mắm pha nhạt.' },
-                    lunch: { title: 'Bún thịt nướng nạc', detail: 'Thịt nạc vai ướp sả nướng nồi chiên không dầu + bún tươi định lượng vừa + đồ chua, dưa leo & rau sống.' },
-                    snack: { title: 'Táo xanh & Sữa chua Hy Lạp', detail: '1 quả táo vừa + 1/2 hũ sữa chua không đường.' },
-                    dinner: { title: 'Tôm rim nhạt + Canh rau ngót thịt bằm', detail: 'Tôm sú rim nhạt ít dầu + canh rau ngót nấu thịt nạc bằm + 1/2 chén cơm gạo lứt.' }
+                    breakfast: {
+                        title: 'Bánh cuốn nóng nhân thịt ít dầu hành',
+                        items: [
+                            { name: 'Bánh cuốn tráng mỏng (nhân thịt mộc nhĩ)', g: 150 },
+                            { name: 'Chả lụa nạc ít béo', g: 60 },
+                            { name: 'Giá trụng, dưa leo, rau thơm', g: 100 },
+                            { name: 'Nước mắm pha nhạt', g: 20, unit: 'ml', fixed: true }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Bún thịt nướng nạc',
+                        items: [
+                            { name: 'Thịt nạc vai ướp sả nướng (sống)', g: 150 },
+                            { name: 'Bún tươi', g: 140 },
+                            { name: 'Rau sống, dưa leo, đồ chua', g: 180 },
+                            { name: 'Đậu phộng rang giã nhỏ', g: 10 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Táo xanh & Sữa chua không đường',
+                        items: [
+                            { name: 'Táo xanh tươi', g: 150 },
+                            { name: 'Sữa chua không đường', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Tôm rim nhạt + Canh rau ngót thịt bằm',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 100 },
+                            { name: 'Tôm sú tươi (sống, bỏ vỏ)', g: 140 },
+                            { name: 'Thịt nạc bằm nấu canh (sống)', g: 40 },
+                            { name: 'Rau ngót tươi', g: 150 },
+                            { name: 'Dầu ăn rim tôm', g: 5 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 7',
-                    breakfast: { title: 'Hủ tiếu nam vang nạc ít bánh', detail: 'Hủ tiếu nước trong với tôm, thịt nạc thái mỏng, trứng cút, giảm 1/2 hủ tiếu, thêm nhiều hẹ & xà lách.' },
-                    lunch: { title: 'Cơm gạo lứt + Cá diêu hồng hấp gừng hành', detail: 'Cơm gạo lứt + cá diêu hồng hấp gừng hành xì dầu nhạt + cải thìa luộc.' },
-                    snack: { title: 'Đu đủ chín', detail: '1 đĩa nhỏ đu đủ chín (~150g) hỗ trợ tiêu hóa tốt.' },
-                    dinner: { title: 'Gỏi gà xé phay rau răm + Cháo đậu xanh loãng', detail: 'Ức gà ta luộc xé phay trộn bắp cải, hành tây, rau răm + 1 chén nhỏ cháo đậu xanh.' }
+                    breakfast: {
+                        title: 'Hủ tiếu nam vang nạc ít bánh',
+                        items: [
+                            { name: 'Hủ tiếu tươi', g: 110 },
+                            { name: 'Tôm sú & thịt nạc thái mỏng (sống)', g: 110 },
+                            { name: 'Trứng cút luộc (2 quả)', g: 20 },
+                            { name: 'Hẹ, giá đỗ, xà lách', g: 100 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Cá diêu hồng hấp gừng hành',
+                        items: [
+                            { name: 'Cơm gạo lứt chín', g: 160 },
+                            { name: 'Cá diêu hồng phi lê (sống)', g: 160 },
+                            { name: 'Cải thìa luộc', g: 200 },
+                            { name: 'Dầu mè rưới cá hấp', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Đu đủ chín & Hạt bí xanh',
+                        items: [
+                            { name: 'Đu đủ chín', g: 160 },
+                            { name: 'Hạt bí xanh rang mộc', g: 15 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Gỏi gà xé phay rau răm + Cháo đậu xanh loãng',
+                        items: [
+                            { name: 'Ức gà ta luộc xé (cân sống)', g: 140 },
+                            { name: 'Bắp cải, hành tây, cà rốt, rau răm', g: 180 },
+                            { name: 'Gạo & đậu xanh nấu cháo (khô)', g: 35 },
+                            { name: 'Đậu phộng rang', g: 10 }
+                        ]
+                    }
                 },
                 {
                     day: 'Chủ Nhật',
-                    breakfast: { title: 'Bánh mì đen kẹp ức gà & bơ', detail: '2 lát bánh mì đen + ức gà áp chảo xé + vài lát bơ chín, rau xà lách & cà chua.' },
-                    lunch: { title: 'Cá lóc nướng trui cuốn rau sống', detail: 'Cá lóc nướng nồi chiên không dầu cuốn bánh tráng mỏng, bún ít, nhiều rau rừng/rau thơm + mắm nêm ít đường.' },
-                    snack: { title: 'Sữa chua không đường & Hạt óc chó', detail: '1 hộp sữa chua không đường + 3–4 nhân hạt óc chó.' },
-                    dinner: { title: 'Lẩu nấm hải sản thanh đạm', detail: 'Nước dùng xương ninh hớt béo + tôm, mực, cá phi lê, đậu hũ non và các loại nấm (kim châm, đùi gà, bào ngư), không ăn kèm mì.' }
+                    breakfast: {
+                        title: 'Bánh mì đen kẹp ức gà & trái bơ',
+                        items: [
+                            { name: 'Bánh mì đen nguyên cám', g: 70 },
+                            { name: 'Ức gà áp chảo (cân sống)', g: 90 },
+                            { name: 'Thịt trái bơ chín', g: 45 },
+                            { name: 'Xà lách & cà chua', g: 80 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cá lóc nướng trui cuốn rau sống',
+                        items: [
+                            { name: 'Cá lóc phi lê nướng (cân sống)', g: 160 },
+                            { name: 'Bánh tráng mỏng', g: 40 },
+                            { name: 'Bún tươi', g: 90 },
+                            { name: 'Rau thơm, khế chua, dưa leo, chuối chát', g: 200 },
+                            { name: 'Đậu phộng rang', g: 10 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa chua không đường & Hạt óc chó',
+                        items: [
+                            { name: 'Sữa chua không đường', g: 100 },
+                            { name: 'Nhân hạt óc chó', g: 15 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Lẩu nấm hải sản thanh đạm (không mì)',
+                        items: [
+                            { name: 'Tôm sú, mực ống, cá phi lê (sống)', g: 160 },
+                            { name: 'Đậu hũ non', g: 100 },
+                            { name: 'Nấm kim châm, nấm đùi gà, nấm bào ngư', g: 180 },
+                            { name: 'Rau tần ô, cải thảo', g: 150 },
+                            { name: 'Bún gạo lứt chín (tùy chọn ăn kèm)', g: 80 }
+                        ]
+                    }
                 }
             ],
             highprotein: [
                 {
                     day: 'Thứ 2',
-                    breakfast: { title: 'Trứng luộc + Lòng trắng & Khoai lang', detail: '2 quả trứng nguyên + 2 lòng trắng trứng luộc + 1 củ khoai lang nhỏ + dưa leo.' },
-                    lunch: { title: 'Cơm gạo lứt + Ức gà áp chảo lá chanh', detail: '180g ức gà ướp lá chanh áp chảo không dầu + cơm gạo lứt + bông cải xanh luộc.' },
-                    snack: { title: 'Sữa đậu nành không đường & Hạt hạnh nhân', detail: '1 ly sữa đậu nành không đường (300ml) + 8 hạt hạnh nhân.' },
-                    dinner: { title: 'Tôm sú hấp sả + Đậu hũ non hấp trứng', detail: '180g tôm sú hấp sả gừng + 1 chén đậu hũ non hấp trứng + rau muống luộc.' }
+                    breakfast: {
+                        title: 'Trứng luộc, lòng trắng & Khoai lang',
+                        items: [
+                            { name: 'Trứng gà nguyên quả (2 quả)', g: 100 },
+                            { name: 'Lòng trắng trứng gà (2 quả)', g: 70 },
+                            { name: 'Khoai lang luộc chín', g: 140 },
+                            { name: 'Dưa leo tươi', g: 100 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Ức gà áp chảo lá chanh',
+                        items: [
+                            { name: 'Ức gà phi lê (sống)', g: 200 },
+                            { name: 'Cơm gạo lứt chín', g: 140 },
+                            { name: 'Bông cải xanh luộc', g: 200 },
+                            { name: 'Dầu ô liu áp chảo', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa đậu nành không đường & Hạnh nhân',
+                        items: [
+                            { name: 'Sữa đậu nành không đường', g: 300, unit: 'ml' },
+                            { name: 'Hạt hạnh nhân rang mộc', g: 10 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Tôm sú hấp sả + Đậu hũ non hấp trứng',
+                        items: [
+                            { name: 'Tôm sú tươi (sống, bỏ vỏ)', g: 180 },
+                            { name: 'Đậu hũ non', g: 120 },
+                            { name: 'Trứng gà (1 quả hấp cùng đậu hũ)', g: 50 },
+                            { name: 'Rau muống luộc', g: 180 },
+                            { name: 'Cơm gạo lứt chín', g: 80 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 3',
-                    breakfast: { title: 'Bánh mì nguyên cám kẹp cá ngừ ngâm nước', detail: '2 lát bánh mì nguyên cám + 100g cá ngừ ngâm nước trộn tiêu chanh + xà lách, cà chua.' },
-                    lunch: { title: 'Cơm gạo lứt + Thăn bò xào cần tây tỏi', detail: '160g thăn bò nạc xào cần tây, hành tây ít dầu + cơm gạo lứt + canh bí đỏ nấu tôm.' },
-                    snack: { title: 'Sữa chua Hy Lạp không đường & Ổi', detail: '1 hũ sữa chua giàu đạm không đường + 1/2 quả ổi.' },
-                    dinner: { title: 'Cá hồi áp chảo + Măng tây & Đậu cô ve', detail: '150g phi lê cá hồi áp chảo muối tiêu + măng tây/đậu cô ve áp chảo + 1/2 củ khoai lang.' }
+                    breakfast: {
+                        title: 'Bánh mì nguyên cám kẹp cá ngừ ngâm nước',
+                        items: [
+                            { name: 'Bánh mì nguyên cám', g: 70 },
+                            { name: 'Cá ngừ đóng hộp ngâm nước (vắt ráo)', g: 120 },
+                            { name: 'Xà lách, cà chua, dưa leo', g: 120 },
+                            { name: 'Dầu ô liu trộn cá ngừ', g: 5 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Thăn bò xào cần tây tỏi',
+                        items: [
+                            { name: 'Thăn bò nạc (sống)', g: 180 },
+                            { name: 'Cơm gạo lứt chín', g: 140 },
+                            { name: 'Cần tây, hành tây xào', g: 150 },
+                            { name: 'Bí đỏ nấu canh', g: 120 },
+                            { name: 'Dầu ăn xào', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa chua Hy Lạp không đường & Ổi',
+                        items: [
+                            { name: 'Sữa chua Hy Lạp không đường', g: 100 },
+                            { name: 'Ổi tươi bỏ hạt', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Cá hồi áp chảo + Măng tây & Khoai lang',
+                        items: [
+                            { name: 'Cá hồi phi lê (sống)', g: 160 },
+                            { name: 'Măng tây / đậu cô ve áp chảo', g: 180 },
+                            { name: 'Khoai lang luộc chín', g: 100 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 4',
-                    breakfast: { title: 'Yến mạch nấu sữa đậu nành & Trứng ốp la', detail: 'Yến mạch nấu cùng sữa đậu nành không đường + 2 trứng gà ốp la ít dầu.' },
-                    lunch: { title: 'Thịt nạc heo luộc cuốn rau sống', detail: '160g thịt nạc đùi heo luộc thái mỏng cuốn bánh tráng mỏng, rau sống, dưa leo, khế chua + mắm tỏi ớt.' },
-                    snack: { title: 'Trứng luộc & Thanh long', detail: '2 lòng trắng trứng luộc + 1/2 quả thanh long trắng.' },
-                    dinner: { title: 'Ức gà nướng mật ong tỏi + Canh cải bó xôi', detail: '180g ức gà nướng nồi chiên không dầu (phết rất ít mật ong) + canh cải bó xôi nấu thịt nạc bằm.' }
+                    breakfast: {
+                        title: 'Yến mạch sữa đậu nành & Trứng ốp la',
+                        items: [
+                            { name: 'Yến mạch cán dẹt (khô)', g: 45 },
+                            { name: 'Sữa đậu nành không đường', g: 200, unit: 'ml' },
+                            { name: 'Trứng gà (2 quả) + 1 lòng trắng', g: 135 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Thịt nạc heo luộc cuốn rau sống',
+                        items: [
+                            { name: 'Thịt nạc đùi heo luộc (cân sống)', g: 190 },
+                            { name: 'Bánh tráng mỏng', g: 35 },
+                            { name: 'Bún tươi', g: 90 },
+                            { name: 'Rau sống, dưa leo, khế chua', g: 200 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Lòng trắng trứng luộc & Thanh long',
+                        items: [
+                            { name: 'Lòng trắng trứng gà luộc (3 quả)', g: 105 },
+                            { name: 'Thanh long trắng', g: 150 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Ức gà nướng mật ong tỏi + Canh cải bó xôi',
+                        items: [
+                            { name: 'Ức gà phi lê (sống)', g: 190 },
+                            { name: 'Thịt nạc bằm nấu canh (sống)', g: 40 },
+                            { name: 'Cải bó xôi tươi', g: 180 },
+                            { name: 'Cơm gạo lứt chín', g: 80 },
+                            { name: 'Mật ong phết nướng', g: 5 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 5',
-                    breakfast: { title: 'Phở gà ta nhân đôi phần thịt ức bỏ da', detail: '1 tô phở nhiều thịt ức gà ta bỏ da, chỉ lấy 1/3 bánh phở, nhiều rau thơm & giá đỗ.' },
-                    lunch: { title: 'Cơm gạo lứt + Cá ngừ áp chảo sốt tiêu đen', detail: '170g cá ngừ đại dương áp chảo + cơm gạo lứt + đậu bắp & cà rốt luộc.' },
-                    snack: { title: 'Đậu nành Nhật (Edamame) luộc', detail: '1 chén nhỏ đậu nành Nhật luộc rắc chút muối biển (rất giàu đạm thực vật).' },
-                    dinner: { title: 'Mực hấp gừng hành + Đậu hũ áp chảo', detail: '180g mực ống hấp gừng hành + 1 bìa đậu hũ trắng áp chảo + canh rau ngót.' }
+                    breakfast: {
+                        title: 'Phở gà ta nhân đôi phần thịt ức bỏ da',
+                        items: [
+                            { name: 'Ức gà ta bỏ da (sống)', g: 160 },
+                            { name: 'Bánh phở tươi', g: 90 },
+                            { name: 'Giá đỗ, hành ngò, rau thơm', g: 100 },
+                            { name: 'Nước dùng gà trong', g: 350, unit: 'ml', fixed: true }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Cá ngừ áp chảo sốt tiêu đen',
+                        items: [
+                            { name: 'Cá ngừ đại dương phi lê (sống)', g: 190 },
+                            { name: 'Cơm gạo lứt chín', g: 140 },
+                            { name: 'Đậu bắp & cà rốt luộc', g: 200 },
+                            { name: 'Dầu ô liu áp chảo', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Đậu nành Nhật (Edamame) luộc',
+                        items: [
+                            { name: 'Hạt đậu nành Nhật (đã tách vỏ)', g: 120 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Mực hấp gừng hành + Đậu hũ áp chảo',
+                        items: [
+                            { name: 'Mực ống tươi làm sạch (sống)', g: 180 },
+                            { name: 'Đậu hũ trắng áp chảo', g: 120 },
+                            { name: 'Rau ngót nấu canh', g: 160 },
+                            { name: 'Cơm gạo lứt chín', g: 80 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 6',
-                    breakfast: { title: 'Trứng cuộn nấm thịt nạc bằm + Bánh mì đen', detail: '2 trứng + 2 lòng trắng đánh đều cuộn nấm rơm & thịt bằm + 1 lát bánh mì đen.' },
-                    lunch: { title: 'Cơm gạo lứt + Thăn bò nướng sa tế nhẹ', detail: '160g thăn bò nướng nồi chiên không dầu + cơm gạo lứt + salad dưa leo cà chua.' },
-                    snack: { title: 'Sữa tươi không đường tách béo & Táo', detail: '1 hộp sữa tươi không đường tách béo + 1 quả táo nhỏ.' },
-                    dinner: { title: 'Cá chẽm hấp xì dầu + Canh bí đao', detail: '180g cá chẽm hấp gừng hành xì dầu nhạt + canh bí đao nấu tôm tươi + 1/2 chén cơm gạo lứt.' }
+                    breakfast: {
+                        title: 'Trứng cuộn nấm thịt bằm & Bánh mì đen',
+                        items: [
+                            { name: 'Trứng gà (2 quả) + 2 lòng trắng', g: 170 },
+                            { name: 'Thịt nạc bằm (sống)', g: 50 },
+                            { name: 'Nấm rơm tươi', g: 60 },
+                            { name: 'Bánh mì đen nguyên cám', g: 50 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Thăn bò nướng sa tế nhẹ',
+                        items: [
+                            { name: 'Thăn bò nạc (sống)', g: 180 },
+                            { name: 'Cơm gạo lứt chín', g: 140 },
+                            { name: 'Dưa leo, cà chua, xà lách', g: 180 },
+                            { name: 'Dầu ô liu ướp nướng', g: 5 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa tươi tách béo không đường & Táo',
+                        items: [
+                            { name: 'Sữa tươi tách béo không đường', g: 220, unit: 'ml' },
+                            { name: 'Táo tươi', g: 120 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Cá chẽm hấp xì dầu + Canh bí đao tôm tươi',
+                        items: [
+                            { name: 'Cá chẽm phi lê (sống)', g: 190 },
+                            { name: 'Tôm tươi nấu canh (sống)', g: 50 },
+                            { name: 'Bí đao tươi', g: 180 },
+                            { name: 'Cơm gạo lứt chín', g: 80 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 7',
-                    breakfast: { title: 'Cháo yến mạch ức gà xé nấm hương', detail: 'Yến mạch nấu cùng 120g ức gà xé sợi, nấm hương, hành ngò & tiêu.' },
-                    lunch: { title: 'Bún gạo lứt trộn tôm & thịt nạc nướng', detail: 'Bún gạo lứt + 100g tôm luộc + 100g thịt nạc nướng + rau sống, dưa leo, nước mắm chua ngọt ít đường.' },
-                    snack: { title: 'Phô mai ít béo & Bưởi', detail: '1 miếng phô mai tách béo (hoặc 1 hũ sữa chua không đường) + 2 múi bưởi.' },
-                    dinner: { title: 'Thịt bò áp chảo + Trứng chần & Rau luộc', detail: '150g bò thăn áp chảo + 1 quả trứng chần + bông cải trắng và cải ngọt luộc.' }
+                    breakfast: {
+                        title: 'Cháo yến mạch ức gà xé nấm hương',
+                        items: [
+                            { name: 'Ức gà phi lê (sống)', g: 140 },
+                            { name: 'Yến mạch cán dẹt (khô)', g: 45 },
+                            { name: 'Nấm hương tươi & hành ngò', g: 60 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Bún gạo lứt trộn tôm & thịt nạc nướng',
+                        items: [
+                            { name: 'Tôm sú tươi (sống, bỏ vỏ)', g: 100 },
+                            { name: 'Thịt nạc vai nướng (sống)', g: 100 },
+                            { name: 'Bún gạo lứt chín', g: 130 },
+                            { name: 'Rau sống, dưa leo, giá đỗ', g: 180 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa chua Hy Lạp & Bưởi',
+                        items: [
+                            { name: 'Sữa chua Hy Lạp không đường', g: 100 },
+                            { name: 'Bưởi da xanh tách múi', g: 120 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Thịt bò áp chảo + Trứng chần & Rau luộc',
+                        items: [
+                            { name: 'Thăn bò nạc (sống)', g: 160 },
+                            { name: 'Trứng gà chần (1 quả)', g: 50 },
+                            { name: 'Bông cải trắng & cải ngọt luộc', g: 200 },
+                            { name: 'Khoai lang luộc chín', g: 90 }
+                        ]
+                    }
                 },
                 {
                     day: 'Chủ Nhật',
-                    breakfast: { title: 'Bánh mì nguyên cám trứng bác & ức gà', detail: '2 lát bánh mì nguyên cám + trứng bác không bơ + 80g ức gà áp chảo + cà chua bi.' },
-                    lunch: { title: 'Cơm gạo lứt + Cá hồi nướng giấy bạc', detail: '160g cá hồi nướng giấy bạc cùng thì là, chanh + cơm gạo lứt + su su luộc.' },
-                    snack: { title: 'Sữa đậu nành không đường & Ổi', detail: '1 ly sữa đậu nành không đường + 1 quả ổi nhỏ.' },
-                    dinner: { title: 'Lẩu gà lá é (phần ức bỏ da) không bún', detail: 'Nước lẩu thanh ngọt với ức gà ta bỏ da, măng tươi, nấm bào ngư và thật nhiều lá é/rau xanh.' }
+                    breakfast: {
+                        title: 'Bánh mì nguyên cám trứng bác & ức gà',
+                        items: [
+                            { name: 'Bánh mì nguyên cám', g: 65 },
+                            { name: 'Trứng gà (2 quả)', g: 100 },
+                            { name: 'Ức gà áp chảo (cân sống)', g: 80 },
+                            { name: 'Cà chua bi & xà lách', g: 100 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cơm gạo lứt + Cá hồi nướng giấy bạc',
+                        items: [
+                            { name: 'Cá hồi phi lê (sống)', g: 170 },
+                            { name: 'Cơm gạo lứt chín', g: 140 },
+                            { name: 'Su su & cà rốt luộc', g: 200 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Sữa đậu nành không đường & Ổi',
+                        items: [
+                            { name: 'Sữa đậu nành không đường', g: 250, unit: 'ml' },
+                            { name: 'Ổi tươi bỏ hạt', g: 120 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Lẩu gà lá é (phần ức bỏ da) không bún',
+                        items: [
+                            { name: 'Ức gà ta bỏ da (sống)', g: 200 },
+                            { name: 'Nấm bào ngư & măng tươi', g: 180 },
+                            { name: 'Lá é & rau xanh nhúng lẩu', g: 150 },
+                            { name: 'Đậu hũ non', g: 100 }
+                        ]
+                    }
                 }
             ],
             lowcarb: [
                 {
                     day: 'Thứ 2',
-                    breakfast: { title: 'Trứng chiên nấm thịt bằm dầu ô liu', detail: '3 quả trứng gà chiên cùng thịt nạc bằm, nấm rơm bằng 1 thìa dầu ô liu + dưa leo.' },
-                    lunch: { title: 'Gỏi gà xé phay bắp cải & Trái bơ', detail: 'Ức & đùi gà ta xé phay trộn bắp cải trắng/tím, rau răm, đậu phộng rang + 1/3 quả bơ.' },
-                    snack: { title: 'Hạt hạnh nhân & Óc chó', detail: '15–20g hỗn hợp hạt hạnh nhân và hạt óc chó rang mộc.' },
-                    dinner: { title: 'Canh khổ qua nhồi thịt + Cá hồi áp chảo', detail: 'Canh khổ qua nhồi thịt nạc nấm mèo + 120g cá hồi áp chảo bơ tỏi + cải thìa xào tỏi.' }
+                    breakfast: {
+                        title: 'Trứng chiên nấm thịt bằm dầu ô liu',
+                        items: [
+                            { name: 'Trứng gà nguyên quả (3 quả)', g: 150 },
+                            { name: 'Thịt nạc bằm (sống)', g: 50 },
+                            { name: 'Nấm rơm & dưa leo', g: 120 },
+                            { name: 'Dầu ô liu chiên', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Gỏi gà xé phay bắp cải & Trái bơ',
+                        items: [
+                            { name: 'Thịt gà ta phần ức & đùi bỏ da (sống)', g: 180 },
+                            { name: 'Bắp cải trắng/tím, rau răm', g: 200 },
+                            { name: 'Thịt trái bơ chín', g: 80 },
+                            { name: 'Đậu phộng rang', g: 15 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Hạt hạnh nhân & Óc chó',
+                        items: [
+                            { name: 'Hạt hạnh nhân rang mộc', g: 15 },
+                            { name: 'Nhân hạt óc chó', g: 15 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Canh khổ qua nhồi thịt + Cá hồi áp chảo',
+                        items: [
+                            { name: 'Cá hồi phi lê (sống)', g: 130 },
+                            { name: 'Thịt nạc vai bằm nhồi khổ qua (sống)', g: 70 },
+                            { name: 'Khổ qua tươi', g: 150 },
+                            { name: 'Cải thìa xào tỏi', g: 150 },
+                            { name: 'Dầu ô liu', g: 8 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 3',
-                    breakfast: { title: 'Bơ nghiền trứng chần & Xà lách', detail: '1/2 quả bơ chín + 2 quả trứng chần rắc tiêu muối + rau xà lách trộn dầu ô liu.' },
-                    lunch: { title: 'Thịt nạc vai áp chảo cuốn xà lách', detail: '160g nạc vai/ba rọi ít mỡ áp chảo xém cạnh cuốn rau xà lách, tía tô, dưa leo, chấm mắm tỏi ớt không đường.' },
-                    snack: { title: 'Phô mai con bò cười / Cheddar & Dưa leo', detail: '2 miếng phô mai + 1 quả dưa leo thái thanh.' },
-                    dinner: { title: 'Cá nục kho măng ăn kèm rau luộc', detail: '2 khứa cá nục béo kho măng tươi (không đường) + đậu bắp và bông cải xanh luộc chấm nước cá.' }
+                    breakfast: {
+                        title: 'Bơ nghiền trứng chần & Salad dầu ô liu',
+                        items: [
+                            { name: 'Thịt trái bơ chín', g: 100 },
+                            { name: 'Trứng gà chần (2 quả)', g: 100 },
+                            { name: 'Xà lách & cà chua bi', g: 120 },
+                            { name: 'Dầu ô liu trộn salad', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Thịt nạc vai áp chảo cuốn xà lách',
+                        items: [
+                            { name: 'Thịt nạc vai có chút mỡ giắt (sống)', g: 180 },
+                            { name: 'Rau xà lách, tía tô, dưa leo', g: 220 },
+                            { name: 'Dầu ô liu áp chảo', g: 8 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Phô mai & Dưa leo tươi',
+                        items: [
+                            { name: 'Phô mai Cheddar / tam giác', g: 35 },
+                            { name: 'Dưa leo tươi', g: 120 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Cá nục kho măng (không đường) & Rau luộc',
+                        items: [
+                            { name: 'Cá nục tươi làm sạch (sống)', g: 180 },
+                            { name: 'Măng tươi', g: 120 },
+                            { name: 'Đậu bắp & bông cải xanh luộc', g: 200 },
+                            { name: 'Dầu ăn kho cá', g: 10 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 4',
-                    breakfast: { title: 'Trứng ốp la + Đậu hũ chiên nồi chiên không dầu', detail: '2 trứng ốp la dầu ô liu + 1 bìa đậu hũ chiên nồi chiên không dầu sốt mỡ hành nhẹ.' },
-                    lunch: { title: 'Bò lúc lắc ớt chuông + Salad bơ', detail: '160g thịt bò lúc lắc xào ớt chuông, hành tây + salad xà lách, 1/3 quả bơ trộn dầu ô liu chanh.' },
-                    snack: { title: 'Hạt bí xanh rang & Sữa chua không đường', detail: '15g hạt bí xanh + 1/2 hộp sữa chua không đường.' },
-                    dinner: { title: 'Lẩu nấm hải sản không bún', detail: 'Tôm, mực, cá phi lê nhúng nước lẩu nấm thanh ngọt, ăn kèm nấm kim châm, cải thảo & rau tần ô.' }
+                    breakfast: {
+                        title: 'Trứng ốp la + Đậu hũ chiên nồi chiên không dầu',
+                        items: [
+                            { name: 'Trứng gà (2 quả)', g: 100 },
+                            { name: 'Đậu hũ trắng', g: 150 },
+                            { name: 'Dầu ô liu ốp la & mỡ hành', g: 12 },
+                            { name: 'Dưa leo tươi', g: 100 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Bò lúc lắc ớt chuông + Salad bơ',
+                        items: [
+                            { name: 'Thịt bò lúc lắc (sống)', g: 180 },
+                            { name: 'Ớt chuông & hành tây', g: 140 },
+                            { name: 'Thịt trái bơ chín', g: 70 },
+                            { name: 'Xà lách trộn 10g dầu ô liu', g: 120 },
+                            { name: 'Dầu ô liu xào & trộn', g: 12 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Hạt bí xanh & Sữa chua không đường',
+                        items: [
+                            { name: 'Hạt bí xanh rang mộc', g: 20 },
+                            { name: 'Sữa chua không đường', g: 80 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Lẩu nấm hải sản không bún',
+                        items: [
+                            { name: 'Tôm sú, mực ống, cá phi lê (sống)', g: 190 },
+                            { name: 'Nấm kim châm, nấm đùi gà', g: 160 },
+                            { name: 'Cải thảo, rau tần ô', g: 180 },
+                            { name: 'Dầu mè phi tỏi nước lẩu', g: 10 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 5',
-                    breakfast: { title: 'Súp bí ngòi kem nhẹ & Trứng luộc', detail: 'Bí ngòi xào tỏi dầu ô liu nấu súp + 2 quả trứng gà luộc + 1 ít hạt điều.' },
-                    lunch: { title: 'Cá trích / Cá thu nướng muối ớt + Rau củ', detail: '160g cá béo (cá trích/cá thu) nướng nồi chiên không dầu + su su và bông cải xanh xào dầu ô liu.' },
-                    snack: { title: 'Dâu tây tươi & Hạt mắc ca', detail: '5–6 quả dâu tây tươi + 4–5 hạt mắc ca.' },
-                    dinner: { title: 'Đậu hũ nhồi thịt sốt cà không đường + Canh cải', detail: 'Đậu hũ nhồi thịt sốt cà chua tươi (không đường) + canh cải xanh nấu gừng thịt bằm.' }
+                    breakfast: {
+                        title: 'Súp bí ngòi dầu ô liu & Trứng luộc',
+                        items: [
+                            { name: 'Bí ngòi xanh', g: 180 },
+                            { name: 'Trứng gà luộc (3 quả)', g: 150 },
+                            { name: 'Hạt điều rang mộc', g: 15 },
+                            { name: 'Dầu ô liu', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cá thu nướng muối ớt + Rau củ xào dầu ô liu',
+                        items: [
+                            { name: 'Cá thu tươi (sống)', g: 180 },
+                            { name: 'Su su & bông cải xanh', g: 220 },
+                            { name: 'Dầu ô liu xào rau', g: 12 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Dâu tây tươi & Hạt mắc ca',
+                        items: [
+                            { name: 'Dâu tây tươi', g: 100 },
+                            { name: 'Hạt mắc ca', g: 20 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Đậu hũ nhồi thịt sốt cà (không đường) + Canh cải',
+                        items: [
+                            { name: 'Đậu hũ trắng', g: 150 },
+                            { name: 'Thịt nạc vai bằm (sống)', g: 130 },
+                            { name: 'Cà chua tươi', g: 80 },
+                            { name: 'Cải xanh nấu canh gừng', g: 160 },
+                            { name: 'Dầu ăn', g: 10 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 6',
-                    breakfast: { title: 'Trứng bác phô mai & Rau chân vịt', detail: '3 quả trứng đánh cùng phô mai ít béo và rau chân vịt (cải bó xôi) áp chảo dầu ô liu.' },
-                    lunch: { title: 'Sườn cốt lết áp chảo + Cơm súp lơ trắng', detail: '160g sườn cốt lết ướp tỏi tiêu áp chảo + súp lơ trắng băm nhỏ xào thay cơm + canh bí đao.' },
-                    snack: { title: 'Bơ dầm sữa chua không đường', detail: '1/3 quả bơ dầm cùng 1/2 hộp sữa chua không đường.' },
-                    dinner: { title: 'Tôm xào măng tây dầu ô liu + Canh rong biển', detail: '160g tôm sú xào măng tây & tỏi bằng dầu ô liu + canh rong biển đậu hũ non.' }
+                    breakfast: {
+                        title: 'Trứng bác phô mai & Rau chân vịt',
+                        items: [
+                            { name: 'Trứng gà (3 quả)', g: 150 },
+                            { name: 'Phô mai Cheddar bào', g: 25 },
+                            { name: 'Rau chân vịt (cải bó xôi)', g: 100 },
+                            { name: 'Dầu ô liu', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Sườn cốt lết áp chảo + Cơm súp lơ trắng',
+                        items: [
+                            { name: 'Sườn cốt lết heo bỏ xương (sống)', g: 180 },
+                            { name: 'Súp lơ trắng băm nhỏ xào thay cơm', g: 220 },
+                            { name: 'Bí đao nấu canh', g: 150 },
+                            { name: 'Dầu ô liu áp chảo & xào', g: 12 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Bơ dầm sữa chua không đường',
+                        items: [
+                            { name: 'Thịt trái bơ chín', g: 75 },
+                            { name: 'Sữa chua không đường', g: 80 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Tôm xào măng tây dầu ô liu + Canh rong biển',
+                        items: [
+                            { name: 'Tôm sú tươi (sống, bỏ vỏ)', g: 180 },
+                            { name: 'Măng tây tươi', g: 160 },
+                            { name: 'Đậu hũ non & rong biển khô (10g)', g: 110 },
+                            { name: 'Dầu ô liu xào', g: 12 }
+                        ]
+                    }
                 },
                 {
                     day: 'Thứ 7',
-                    breakfast: { title: 'Gà xé trộn bơ & Dưa leo', detail: '100g ức gà luộc xé trộn 1/2 quả bơ, dưa leo, chanh, tiêu & dầu ô liu.' },
-                    lunch: { title: 'Cá hồi kho tiêu ít đường + Bầu luộc', detail: '150g cá hồi kho tiêu (dùng chút đường ăn kiêng hoặc không đường) + bầu luộc chấm nước kho.' },
-                    snack: { title: 'Hạt điều rang mộc & Ổi', detail: '12 hạt điều rang mộc + 1/2 quả ổi (chọn phần ít ngọt).' },
-                    dinner: { title: 'Thịt bò cuốn nấm kim châm nướng + Salad', detail: 'Thịt bò ba chỉ ít mỡ cuốn nấm kim châm nướng nồi chiên không dầu + salad cà chua dưa leo.' }
+                    breakfast: {
+                        title: 'Gà xé trộn trái bơ & Dưa leo',
+                        items: [
+                            { name: 'Ức gà luộc xé (cân sống)', g: 120 },
+                            { name: 'Thịt trái bơ chín', g: 90 },
+                            { name: 'Dưa leo & xà lách', g: 120 },
+                            { name: 'Dầu ô liu trộn', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cá hồi kho tiêu (không đường) + Bầu luộc',
+                        items: [
+                            { name: 'Cá hồi phi lê (sống)', g: 170 },
+                            { name: 'Bầu tươi luộc', g: 220 },
+                            { name: 'Dầu ăn kho cá', g: 8 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Hạt điều rang mộc & Ổi',
+                        items: [
+                            { name: 'Hạt điều rang mộc', g: 20 },
+                            { name: 'Ổi tươi bỏ hạt', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Thịt bò cuốn nấm kim châm nướng + Salad',
+                        items: [
+                            { name: 'Thịt bò ba chỉ ít mỡ (sống)', g: 170 },
+                            { name: 'Nấm kim châm tươi', g: 140 },
+                            { name: 'Xà lách, cà chua, dưa leo', g: 150 },
+                            { name: 'Dầu ô liu trộn salad', g: 8 }
+                        ]
+                    }
                 },
                 {
                     day: 'Chủ Nhật',
-                    breakfast: { title: 'Trứng cuộn rong biển & Xúc xích ức gà', detail: '2 trứng cuộn rong biển + 1 cây xúc xích ức gà ít tinh bột + cà chua bi.' },
-                    lunch: { title: 'Cá diêu hồng chiên nồi chiên không dầu cuốn rau', detail: 'Cá diêu hồng nướng giòn cuốn xà lách, rau thơm, dưa leo, khế chua (không bánh tráng, không bún).' },
-                    snack: { title: 'Hạt óc chó & Bưởi', detail: '4 nhân hạt óc chó + 2 múi bưởi.' },
-                    dinner: { title: 'Canh chua cá lóc (ít thơm/đường) + Rau muống xào tỏi', detail: 'Canh chua cá lóc nấu dọc mùng, đậu bắp, giá đỗ (không đường) + rau muống xào tỏi dầu ô liu.' }
+                    breakfast: {
+                        title: 'Trứng cuộn rong biển & Xúc xích ức gà',
+                        items: [
+                            { name: 'Trứng gà (2 quả)', g: 100 },
+                            { name: 'Xúc xích ức gà ít tinh bột', g: 80 },
+                            { name: 'Rong biển lá & cà chua bi', g: 80 },
+                            { name: 'Dầu ô liu chiên trứng', g: 10 }
+                        ]
+                    },
+                    lunch: {
+                        title: 'Cá diêu hồng nướng cuốn rau (không bánh tráng)',
+                        items: [
+                            { name: 'Cá diêu hồng phi lê nướng (sống)', g: 200 },
+                            { name: 'Xà lách, rau thơm, dưa leo, khế chua', g: 220 },
+                            { name: 'Đậu phộng rang & dầu mè', g: 20 }
+                        ]
+                    },
+                    snack: {
+                        title: 'Hạt óc chó & Bưởi',
+                        items: [
+                            { name: 'Nhân hạt óc chó', g: 20 },
+                            { name: 'Bưởi da xanh tách múi', g: 100 }
+                        ]
+                    },
+                    dinner: {
+                        title: 'Canh chua cá lóc (không đường) + Rau muống xào tỏi',
+                        items: [
+                            { name: 'Cá lóc tươi (sống)', g: 180 },
+                            { name: 'Dọc mùng, đậu bắp, giá đỗ', g: 160 },
+                            { name: 'Rau muống xào tỏi', g: 180 },
+                            { name: 'Dầu ô liu xào rau', g: 12 }
+                        ]
+                    }
                 }
             ]
         };
@@ -1327,11 +1806,30 @@
             return `Ước tính ~${riceBowls} chén cơm gạo lứt/ngày (hoặc đổi sang khoai lang/bún/phở), ~${rawMeatGrams}g thịt/cá/tôm sống (chia đều các bữa) và ≥ 300–400g rau xanh.`;
         }
 
+        // Quy đổi định lượng gram/ml của từng thực phẩm theo mức calo mục tiêu (so với mức gốc 1.800 kcal)
+        function formatScaledQty(item, scale) {
+            const unit = item.unit || 'g';
+            if (item.fixed) {
+                return `${item.g}${unit}`;
+            }
+            const raw = item.g * scale;
+            let rounded;
+            if (item.g <= 10) {
+                rounded = Math.max(1, Math.round(raw));
+            } else if (item.g <= 30) {
+                rounded = Math.max(5, Math.round(raw / 5) * 5);
+            } else {
+                rounded = Math.max(10, Math.round(raw / 5) * 5);
+            }
+            return `${rounded}${unit}`;
+        }
+
         // Hiển thị toàn bộ phần Thực đơn 7 ngày (theo ngày & tổng quan cả tuần)
         function renderMenuSection() {
             const preset = MACRO_PRESETS[currentMacro];
             const menuDays = WEEKLY_MENUS[currentMacro];
             const targetKcal = currentTargetCalories;
+            const scale = targetKcal / 1800;
 
             document.getElementById('menu-mode-badge').textContent = `Chế độ: ${preset.name}`;
             document.getElementById('menu-mode-desc').textContent = preset.desc;
@@ -1355,7 +1853,7 @@
                 dayTabsEl.appendChild(btn);
             });
 
-            // 2. Vẽ 4 thẻ bữa ăn chi tiết cho ngày đang chọn
+            // 2. Vẽ 4 thẻ bữa ăn chi tiết cho ngày đang chọn (kèm cân nặng từng loại thực phẩm)
             const activeDay = menuDays[currentDayIndex];
             document.getElementById('active-day-title').textContent = `Thực đơn ${activeDay.day}`;
             document.getElementById('active-day-total').textContent = `Tổng mục tiêu: ${fmtNum(targetKcal)} kcal`;
@@ -1370,6 +1868,15 @@
                 const mealC = Math.round((mealKcal * (preset.carb / 100)) / 4);
                 const mealF = Math.round((mealKcal * (preset.fat / 100)) / 9);
 
+                const itemsHtml = meal.items.map((ing) => `
+                    <li class="flex items-baseline justify-between gap-2 py-1 border-b border-slate-200/50 last:border-b-0 text-xs sm:text-sm">
+                        <span class="text-slate-700">• ${ing.name}</span>
+                        <span class="shrink-0 font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100">
+                            ${formatScaledQty(ing, scale)}
+                        </span>
+                    </li>
+                `).join('');
+
                 const card = document.createElement('div');
                 card.className = 'p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-teal-200 transition-all flex flex-col justify-between print-break-inside-avoid';
                 card.innerHTML = `
@@ -1382,8 +1889,10 @@
                                 ~${fmtNum(mealKcal)} kcal
                             </span>
                         </div>
-                        <h5 class="text-sm sm:text-base font-bold text-slate-900">${meal.title}</h5>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${meal.detail}</p>
+                        <h5 class="text-sm sm:text-base font-bold text-slate-900 mb-2">${meal.title}</h5>
+                        <ul class="space-y-0.5">
+                            ${itemsHtml}
+                        </ul>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500">
                         <span class="text-emerald-700">Đạm: ~${mealP}g</span>
@@ -1394,11 +1903,21 @@
                 dailyGrid.appendChild(card);
             });
 
-            // 3. Vẽ bảng Tổng quan cả tuần (7 ngày)
+            // 3. Vẽ bảng Tổng quan cả tuần (7 ngày) với định lượng gram từng món
             document.getElementById('wk-kcal-breakfast').textContent = `~${fmtNum(targetKcal * 0.25)} kcal`;
             document.getElementById('wk-kcal-lunch').textContent = `~${fmtNum(targetKcal * 0.35)} kcal`;
             document.getElementById('wk-kcal-snack').textContent = `~${fmtNum(targetKcal * 0.10)} kcal`;
             document.getElementById('wk-kcal-dinner').textContent = `~${fmtNum(targetKcal * 0.30)} kcal`;
+
+            const formatWeeklyCell = (meal) => {
+                const list = meal.items
+                    .map((ing) => `<span class="inline-block mr-1.5"><strong class="text-teal-800">${formatScaledQty(ing, scale)}</strong> ${ing.name}</span>`)
+                    .join('• ');
+                return `
+                    <p class="font-semibold text-slate-900">${meal.title}</p>
+                    <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${list}</p>
+                `;
+            };
 
             const weeklyTbody = document.getElementById('weekly-menu-tbody');
             weeklyTbody.innerHTML = '';
@@ -1408,22 +1927,10 @@
                 tr.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50';
                 tr.innerHTML = `
                     <td class="py-3 px-3.5 font-bold text-teal-800 align-top whitespace-nowrap">${dayObj.day}</td>
-                    <td class="py-3 px-3.5 align-top">
-                        <p class="font-semibold text-slate-900">${dayObj.breakfast.title}</p>
-                        <p class="text-xs text-slate-500 mt-0.5">${dayObj.breakfast.detail}</p>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <p class="font-semibold text-slate-900">${dayObj.lunch.title}</p>
-                        <p class="text-xs text-slate-500 mt-0.5">${dayObj.lunch.detail}</p>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <p class="font-semibold text-slate-900">${dayObj.snack.title}</p>
-                        <p class="text-xs text-slate-500 mt-0.5">${dayObj.snack.detail}</p>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <p class="font-semibold text-slate-900">${dayObj.dinner.title}</p>
-                        <p class="text-xs text-slate-500 mt-0.5">${dayObj.dinner.detail}</p>
-                    </td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.breakfast)}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.lunch)}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.snack)}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.dinner)}</td>
                 `;
                 weeklyTbody.appendChild(tr);
             });
