@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải font chữ Inter hỗ trợ tiếng Việt -->
+
+    <!-- Font Inter từ Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -21,8 +23,41 @@
             }
         }
     </script>
-    <!-- CSS tối ưu khi In / Lưu PDF thực đơn -->
+
+    <!-- CSS tối ưu khi In / Lưu PDF thực đơn & Hiệu ứng sinh động -->
     <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .meal-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .meal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(15, 118, 110, 0.18);
+        }
+        .meal-card:hover .dish-img {
+            transform: scale(1.06);
+        }
+        .dish-img {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ingredient-chip {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ingredient-chip:active {
+            transform: scale(0.96);
+        }
         @media print {
             body {
                 background: #ffffff !important;
@@ -49,25 +84,25 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-gradient-to-br from-emerald-50/50 via-slate-50 to-teal-50/60 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Thanh tiêu đề (Header) -->
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20 backdrop-blur-md bg-white/90">
+    <header class="bg-white/85 border-b border-teal-100/80 sticky top-0 z-20 backdrop-blur-lg shadow-xs">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 via-emerald-500 to-green-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/25 shrink-0">
                     <!-- Icon Y tế / Trái tim -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight">Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</h1>
-                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng, tính năng lượng (BMR/TDEE) &amp; lộ trình dinh dưỡng chuẩn y khoa</p>
+                    <h1 class="text-base sm:text-xl font-extrabold bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-800 bg-clip-text text-transparent tracking-tight">Công Cụ Tính Chỉ Số BMI &amp; Dinh Dưỡng Giảm Cân</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng, tính BMR/TDEE &amp; thực đơn 7 ngày cá nhân hóa theo nguyên liệu</p>
                 </div>
             </div>
-            <div class="hidden md:flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100 shrink-0">
-                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-teal-700 bg-teal-50/90 px-3.5 py-1.5 rounded-full border border-teal-200/70 shrink-0 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 IDI &amp; WPRO / WHO
             </div>
         </div>
@@ -561,6 +596,59 @@
                     </p>
                 </div>
 
+                <!-- BỘ CHỌN LỌC NGUYÊN LIỆU TRƯỚC KHI LÊN THỰC ĐƠN -->
+                <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/60 border border-emerald-200/80 shadow-xs no-print">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-emerald-100">
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
+                                🥗
+                            </div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 flex flex-wrap items-center gap-2">
+                                    Chọn nguyên liệu bạn ăn được
+                                    <span id="excluded-count-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                                        Đang loại trừ 0 nhóm
+                                    </span>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Bấm bỏ chọn những nguyên liệu bạn bị dị ứng hoặc không ăn được — hệ thống sẽ tự động thay thế món phù hợp.</p>
+                            </div>
+                        </div>
+
+                        <!-- Các nút chọn nhanh (Presets) -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="applyIngredientPreset('all')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors">
+                                ✓ Ăn tất cả
+                            </button>
+                            <button type="button" onclick="applyIngredientPreset('no_seafood')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors">
+                                🚫 Không hải sản
+                            </button>
+                            <button type="button" onclick="applyIngredientPreset('no_red_meat')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors">
+                                🚫 Không heo &amp; bò
+                            </button>
+                            <button type="button" onclick="applyIngredientPreset('no_dairy')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors">
+                                🚫 Không sữa
+                            </button>
+                            <button type="button" onclick="applyIngredientPreset('vegetarian')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors">
+                                🌿 Ăn chay (trứng/sữa)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách các chip nguyên liệu -->
+                    <div id="ingredient-chips-container" class="mt-3.5 flex flex-wrap gap-2"></div>
+
+                    <!-- Thông báo trạng thái lọc nguyên liệu -->
+                    <div id="ingredient-filter-notice" class="hidden mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-center gap-2">
+                        <span>✨</span>
+                        <span id="ingredient-filter-notice-text"></span>
+                    </div>
+                </div>
+
                 <!-- CHẾ ĐỘ 1: XEM THEO NGÀY -->
                 <div id="menu-daily-container" class="mt-5">
                     <!-- Thanh tab chọn Thứ 2 -> Chủ Nhật -->
@@ -830,6 +918,295 @@
             { key: 'snack', label: 'Bữa phụ chiều', icon: '🍎', pct: 0.10, badgeClass: 'bg-sky-50 text-sky-800 border-sky-200' },
             { key: 'dinner', label: 'Bữa tối', icon: '🌙', pct: 0.30, badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200' }
         ];
+
+        // DANH SÁCH NGUYÊN LIỆU CHO NGƯỜI DÙNG CHỌN / LOẠI TRỪ
+        const INGREDIENT_OPTIONS = [
+            { id: 'chicken', label: 'Thịt gà', icon: '🍗' },
+            { id: 'pork', label: 'Thịt heo', icon: '🥩' },
+            { id: 'beef', label: 'Thịt bò', icon: '🐄' },
+            { id: 'fish', label: 'Các loại cá', icon: '🐟' },
+            { id: 'seafood', label: 'Tôm & Mực', icon: '🦐' },
+            { id: 'egg', label: 'Trứng gà/cút', icon: '🥚' },
+            { id: 'tofu', label: 'Đậu hũ & Đậu nành', icon: '🧈' },
+            { id: 'dairy', label: 'Sữa chua & Phô mai', icon: '🥛' },
+            { id: 'nuts', label: 'Các loại hạt', icon: '🥜' },
+            { id: 'noodles', label: 'Bún, Phở, Hủ tiếu', icon: '🍜' },
+            { id: 'bread', label: 'Bánh mì & Yến mạch', icon: '🍞' },
+            { id: 'avocado', label: 'Trái bơ', icon: '🥑' },
+            { id: 'mushroom', label: 'Các loại nấm', icon: '🍄' }
+        ];
+
+        // KHO MÓN ĂN THAY THẾ PHONG PHÚ (BAO GỒM CẢ MÓN CHAY, KHÔNG SỮA, KHÔNG HẢI SẢN, KHÔNG THỊT ĐỎ)
+        const FALLBACK_MEALS = {
+            breakfast: [
+                {
+                    title: 'Khoai lang luộc & Trứng gà luộc rau xanh',
+                    dishType: 'egg_bread',
+                    items: [
+                        { name: 'Khoai lang mật luộc chín', g: 160 },
+                        { name: 'Trứng gà luộc (2 quả vừa)', g: 100 },
+                        { name: 'Dưa leo & cà chua bi', g: 120 }
+                    ]
+                },
+                {
+                    title: 'Đậu hũ hấp gừng hành & Khoai lang luộc',
+                    dishType: 'hotpot_soup',
+                    items: [
+                        { name: 'Đậu hũ trắng hấp xì dầu gừng', g: 180 },
+                        { name: 'Khoai lang luộc chín', g: 150 },
+                        { name: 'Cải thìa luộc', g: 150 }
+                    ]
+                },
+                {
+                    title: 'Ức gà áp chảo & Khoai lang nướng nồi chiên',
+                    dishType: 'rice_chicken',
+                    items: [
+                        { name: 'Ức gà phi lê áp chảo (sống)', g: 130 },
+                        { name: 'Khoai lang luộc / nướng', g: 140 },
+                        { name: 'Xà lách & dưa leo', g: 100 },
+                        { name: 'Dầu ô liu áp chảo', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cháo gạo lứt đậu xanh & Đậu hũ kho tiêu',
+                    dishType: 'oatmeal',
+                    items: [
+                        { name: 'Gạo lứt & đậu xanh nấu cháo (khô)', g: 55 },
+                        { name: 'Đậu hũ trắng kho tiêu nhạt', g: 150 },
+                        { name: 'Hành lá, rau thơm', g: 40 }
+                    ]
+                },
+                {
+                    title: 'Bánh mì nguyên cám kẹp trứng & Rau củ tươi',
+                    dishType: 'egg_bread',
+                    items: [
+                        { name: 'Bánh mì nguyên cám', g: 70 },
+                        { name: 'Trứng gà ốp la (2 quả)', g: 100 },
+                        { name: 'Xà lách, cà chua, dưa leo', g: 120 },
+                        { name: 'Dầu ô liu', g: 5 }
+                    ]
+                }
+            ],
+            lunch: [
+                {
+                    title: 'Cơm gạo lứt + Ức gà nướng sả ớt & Rau luộc',
+                    dishType: 'rice_chicken',
+                    items: [
+                        { name: 'Cơm gạo lứt chín', g: 160 },
+                        { name: 'Ức gà phi lê ướp sả (sống)', g: 160 },
+                        { name: 'Bông cải xanh & cà rốt luộc', g: 200 },
+                        { name: 'Dầu ô liu', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cơm gạo lứt + Đậu hũ sốt cà chua & Canh cải',
+                    dishType: 'rice_fish',
+                    items: [
+                        { name: 'Cơm gạo lứt chín', g: 160 },
+                        { name: 'Đậu hũ trắng sốt cà chua', g: 220 },
+                        { name: 'Cà chua tươi làm sốt', g: 100 },
+                        { name: 'Cải ngọt nấu canh gừng', g: 180 },
+                        { name: 'Dầu ăn thực vật', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cơm gạo lứt + Trứng hấp vân rau củ & Rau muống luộc',
+                    dishType: 'egg_bread',
+                    items: [
+                        { name: 'Cơm gạo lứt chín', g: 160 },
+                        { name: 'Trứng gà (3 quả hấp rau củ)', g: 150 },
+                        { name: 'Rau muống luộc', g: 200 },
+                        { name: 'Dầu mè thơm', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cơm gạo lứt + Cá lóc kho tiêu nhạt & Bầu luộc',
+                    dishType: 'rice_fish',
+                    items: [
+                        { name: 'Cơm gạo lứt chín', g: 160 },
+                        { name: 'Cá lóc phi lê (sống)', g: 160 },
+                        { name: 'Bầu tươi luộc', g: 200 },
+                        { name: 'Dầu ăn kho cá', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cơm gạo lứt + Đậu gà hầm cà chua & Bông cải xanh',
+                    dishType: 'salad',
+                    items: [
+                        { name: 'Cơm gạo lứt chín', g: 140 },
+                        { name: 'Đậu gà luộc chín (chickpeas)', g: 160 },
+                        { name: 'Cà chua, bông cải xanh, cà rốt', g: 200 },
+                        { name: 'Dầu ô liu', g: 8 }
+                    ]
+                }
+            ],
+            snack: [
+                {
+                    title: 'Ổi tươi & Táo xanh giòn ngọt',
+                    dishType: 'fruit_yogurt',
+                    items: [
+                        { name: 'Ổi tươi bỏ hạt', g: 150 },
+                        { name: 'Táo xanh tươi', g: 120 }
+                    ]
+                },
+                {
+                    title: 'Bưởi da xanh & Thanh long đỏ',
+                    dishType: 'fruit_yogurt',
+                    items: [
+                        { name: 'Bưởi da xanh tách múi', g: 160 },
+                        { name: 'Thanh long đỏ', g: 140 }
+                    ]
+                },
+                {
+                    title: 'Đậu nành Nhật (Edamame) luộc',
+                    dishType: 'nuts_fruit',
+                    items: [
+                        { name: 'Đậu nành Nhật luộc (đã tách vỏ)', g: 120 }
+                    ]
+                },
+                {
+                    title: 'Trứng gà luộc & Dưa leo tươi',
+                    dishType: 'egg_bread',
+                    items: [
+                        { name: 'Trứng gà luộc (1 quả)', g: 50 },
+                        { name: 'Dưa leo tươi', g: 150 }
+                    ]
+                },
+                {
+                    title: 'Đu đủ chín & Mận đỏ tươi',
+                    dishType: 'fruit_yogurt',
+                    items: [
+                        { name: 'Đu đủ chín', g: 150 },
+                        { name: 'Mận đỏ (roi) tươi', g: 120 }
+                    ]
+                }
+            ],
+            dinner: [
+                {
+                    title: 'Gỏi ức gà bắp cải cà rốt & Canh bí đao',
+                    dishType: 'salad',
+                    items: [
+                        { name: 'Ức gà ta luộc xé (cân sống)', g: 150 },
+                        { name: 'Bắp cải, cà rốt, rau răm', g: 180 },
+                        { name: 'Bí đao nấu canh', g: 180 },
+                        { name: 'Cơm gạo lứt chín', g: 90 }
+                    ]
+                },
+                {
+                    title: 'Đậu hũ non hấp xì dầu + Canh rong biển rau củ',
+                    dishType: 'hotpot_soup',
+                    items: [
+                        { name: 'Đậu hũ non', g: 220 },
+                        { name: 'Rong biển khô nấu canh (ngâm nở)', g: 10 },
+                        { name: 'Bông cải xanh & cà rốt luộc', g: 180 },
+                        { name: 'Cơm gạo lứt chín', g: 100 },
+                        { name: 'Dầu mè thơm', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Trứng chiên cà chua ít dầu + Canh rau ngót',
+                    dishType: 'egg_bread',
+                    items: [
+                        { name: 'Trứng gà (2 quả) + 1 lòng trắng', g: 135 },
+                        { name: 'Cà chua tươi & hành lá', g: 100 },
+                        { name: 'Rau ngót nấu canh', g: 160 },
+                        { name: 'Cơm gạo lứt chín', g: 100 },
+                        { name: 'Dầu ăn', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Cá diêu hồng hấp gừng hành + Đậu que luộc',
+                    dishType: 'rice_fish',
+                    items: [
+                        { name: 'Cá diêu hồng phi lê (sống)', g: 160 },
+                        { name: 'Đậu que luộc', g: 180 },
+                        { name: 'Cơm gạo lứt chín', g: 100 },
+                        { name: 'Dầu mè thơm', g: 5 }
+                    ]
+                },
+                {
+                    title: 'Salad đậu gà, dưa leo, cà chua & Canh cải bó xôi',
+                    dishType: 'salad',
+                    items: [
+                        { name: 'Đậu gà luộc chín', g: 150 },
+                        { name: 'Xà lách, dưa leo, cà chua bi', g: 180 },
+                        { name: 'Cải bó xôi nấu canh', g: 150 },
+                        { name: 'Dầu ô liu trộn salad', g: 8 }
+                    ]
+                }
+            ]
+        };
+
+        // Tự động nhận diện các nhóm nguyên liệu có trong 1 món ăn dựa trên tên món & nguyên liệu
+        function detectMealTags(meal) {
+            const text = (meal.title + ' ' + meal.items.map(i => i.name).join(' ')).toLowerCase();
+            const tags = new Set();
+            if (/gà|ức gà/.test(text)) tags.add('chicken');
+            if (/heo|sườn|chả lụa|ba chỉ heo|nạc vai|nạc đùi|nạc thăn|thịt bằm|thịt nạc|thịt nướng/.test(text)) tags.add('pork');
+            if (/bò|thăn bò|bắp bò/.test(text)) tags.add('beef');
+            if (/cá |cá thu|cá hồi|cá basa|cá ngừ|cá lóc|cá diêu hồng|cá chẽm|cá nục/.test(text)) tags.add('fish');
+            if (/tôm|mực|hải sản/.test(text)) tags.add('seafood');
+            if (/trứng/.test(text)) tags.add('egg');
+            if (/đậu hũ|đậu nành|edamame/.test(text)) tags.add('tofu');
+            if (/sữa chua|sữa tươi|phô mai/.test(text)) tags.add('dairy');
+            if (/hạt điều|hạnh nhân|óc chó|hạt bí|mắc ca|đậu phộng|tương đậu phộng/.test(text)) tags.add('nuts');
+            if (/phở|bún|hủ tiếu|bánh cuốn|bánh tráng/.test(text)) tags.add('noodles');
+            if (/bánh mì|yến mạch/.test(text)) tags.add('bread');
+            if (/trái bơ|bơ nghiền|bơ dầm|salad bơ/.test(text)) tags.add('avocado');
+            if (/nấm/.test(text)) tags.add('mushroom');
+            return Array.from(tags);
+        }
+
+        // Tự động xác định loại hình minh họa món ăn (SVG) phù hợp nhất
+        function detectDishType(meal, slotKey) {
+            if (meal.dishType) return meal.dishType;
+            const t = meal.title.toLowerCase();
+            if (/phở|hủ tiếu/.test(t)) return 'pho';
+            if (/bún/.test(t)) return 'noodle_bowl';
+            if (/gỏi cuốn|cuốn rau/.test(t)) return 'spring_roll';
+            if (/gỏi gà|salad|gà xé/.test(t)) return 'salad';
+            if (/lẩu|canh khổ qua|đậu hũ nhồi|canh chua/.test(t)) return 'hotpot_soup';
+            if (/cháo|súp|yến mạch/.test(t)) return 'oatmeal';
+            if (/bánh mì|trứng|bơ nghiền|bánh cuốn/.test(t)) return 'egg_bread';
+            if (/cá|tôm|mực/.test(t)) return 'rice_fish';
+            if (/bò/.test(t)) return 'rice_beef';
+            if (/gà|heo|sườn/.test(t)) return 'rice_chicken';
+            if (slotKey === 'snack') {
+                if (/hạt|phô mai|đậu nành/.test(t)) return 'nuts_fruit';
+                return 'fruit_yogurt';
+            }
+            return 'rice_chicken';
+        }
+
+        // HÌNH ẢNH MÓN ĂN THẬT (ẢNH CHỤP SẮC NÉT TỪ PEXELS KÈM FALLBACK AN TOÀN)
+        const DISH_PHOTOS = {
+            pho: 'https://images.pexels.com/photos/32698015/pexels-photo-32698015.jpeg?auto=compress&cs=tinysrgb&w=800',
+            rice_chicken: 'https://images.pexels.com/photos/34472662/pexels-photo-34472662.jpeg?auto=compress&cs=tinysrgb&w=800',
+            rice_fish: 'https://images.pexels.com/photos/7531251/pexels-photo-7531251.jpeg?auto=compress&cs=tinysrgb&w=800',
+            rice_beef: 'https://images.pexels.com/photos/36477075/pexels-photo-36477075.jpeg?auto=compress&cs=tinysrgb&w=800',
+            noodle_bowl: 'https://images.pexels.com/photos/28907751/pexels-photo-28907751.jpeg?auto=compress&cs=tinysrgb&w=800',
+            spring_roll: 'https://images.pexels.com/photos/36165416/pexels-photo-36165416.jpeg?auto=compress&cs=tinysrgb&w=800',
+            egg_bread: 'https://images.pexels.com/photos/11975658/pexels-photo-11975658.jpeg?auto=compress&cs=tinysrgb&w=800',
+            oatmeal: 'https://images.pexels.com/photos/8286777/pexels-photo-8286777.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fruit_yogurt: 'https://images.pexels.com/photos/37151993/pexels-photo-37151993.jpeg?auto=compress&cs=tinysrgb&w=800',
+            nuts_fruit: 'https://images.pexels.com/photos/12940835/pexels-photo-12940835.jpeg?auto=compress&cs=tinysrgb&w=800',
+            salad: 'https://images.pexels.com/photos/27969809/pexels-photo-27969809.jpeg?auto=compress&cs=tinysrgb&w=800',
+            hotpot_soup: 'https://images.pexels.com/photos/36647667/pexels-photo-36647667.jpeg?auto=compress&cs=tinysrgb&w=800'
+        };
+
+        // Tạo thẻ ảnh thật kèm lớp phủ chuyển sắc và ảnh dự phòng khi mất mạng
+        function getDishPhotoHtml(dishType, title) {
+            const url = DISH_PHOTOS[dishType] || DISH_PHOTOS.rice_chicken;
+            const safeAlt = title.replace(/"/g, '&quot;');
+            const fallbackText = encodeURIComponent(title.slice(0, 28));
+            const fallbackUrl = `https://placehold.co/640x360/0f766e/ffffff?text=${fallbackText}`;
+            return `
+                <img src="${url}" alt="${safeAlt}" loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                    class="w-full h-full object-cover dish-img bg-slate-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-slate-900/20 pointer-events-none"></div>
+            `;
+        }
 
         // 3 BỘ THỰC ĐƠN 7 NGÀY CHUẨN ẨM THỰC VIỆT NAM (ĐỊNH LƯỢNG GRAM CHI TIẾT Ở MỨC CHUẨN 1.800 KCAL)
         const WEEKLY_MENUS = {
@@ -1632,6 +2009,7 @@
         let currentDayIndex = 0; // 0 = Thứ 2 ... 6 = Chủ Nhật
         let currentMenuView = 'daily'; // 'daily' | 'weekly'
         let currentTargetCalories = 1800;
+        let excludedIngredients = new Set(); // Tập hợp các nhóm nguyên liệu người dùng không ăn được
         let lastData = null;
 
         // Tham chiếu DOM
@@ -1729,6 +2107,130 @@
         function setSelectedDay(dayIdx) {
             currentDayIndex = dayIdx;
             renderMenuSection();
+        }
+
+        // Bật / tắt một nhóm nguyên liệu người dùng chọn lọc
+        function toggleIngredient(ingredientId) {
+            if (excludedIngredients.has(ingredientId)) {
+                excludedIngredients.delete(ingredientId);
+            } else {
+                excludedIngredients.add(ingredientId);
+            }
+            renderIngredientChips();
+            renderMenuSection();
+        }
+
+        // Áp dụng các mẫu chọn nhanh nguyên liệu (Presets)
+        function applyIngredientPreset(preset) {
+            excludedIngredients.clear();
+            if (preset === 'no_seafood') {
+                excludedIngredients.add('seafood');
+                excludedIngredients.add('fish');
+            } else if (preset === 'no_red_meat') {
+                excludedIngredients.add('pork');
+                excludedIngredients.add('beef');
+            } else if (preset === 'no_dairy') {
+                excludedIngredients.add('dairy');
+            } else if (preset === 'vegetarian') {
+                excludedIngredients.add('chicken');
+                excludedIngredients.add('pork');
+                excludedIngredients.add('beef');
+                excludedIngredients.add('fish');
+                excludedIngredients.add('seafood');
+            }
+            renderIngredientChips();
+            renderMenuSection();
+        }
+
+        // Vẽ danh sách các chip nguyên liệu có thể bật/tắt
+        function renderIngredientChips() {
+            const container = document.getElementById('ingredient-chips-container');
+            const badge = document.getElementById('excluded-count-badge');
+            const notice = document.getElementById('ingredient-filter-notice');
+            const noticeText = document.getElementById('ingredient-filter-notice-text');
+
+            container.innerHTML = '';
+            INGREDIENT_OPTIONS.forEach((opt) => {
+                const isExcluded = excludedIngredients.has(opt.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => toggleIngredient(opt.id);
+                btn.className = isExcluded
+                    ? 'ingredient-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 line-through opacity-80 hover:opacity-100'
+                    : 'ingredient-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 border border-emerald-300 shadow-xs hover:bg-emerald-50';
+                btn.innerHTML = `
+                    <span>${opt.icon}</span>
+                    <span>${opt.label}</span>
+                    <span class="ml-0.5 text-[10px] font-bold ${isExcluded ? 'text-rose-500 no-underline' : 'text-emerald-600'}">${isExcluded ? '✕' : '✓'}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (excludedIngredients.size > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = `Đang loại trừ ${excludedIngredients.size} nhóm`;
+                const excludedNames = INGREDIENT_OPTIONS
+                    .filter(o => excludedIngredients.has(o.id))
+                    .map(o => o.label)
+                    .join(', ');
+                notice.classList.remove('hidden');
+                noticeText.textContent = `Thực đơn 7 ngày đã tự động thay thế các món chứa: ${excludedNames}.`;
+            } else {
+                badge.classList.add('hidden');
+                notice.classList.add('hidden');
+            }
+        }
+
+        // Kiểm tra món ăn có hợp lệ với danh sách nguyên liệu người dùng chọn hay không
+        function isMealAllowed(meal) {
+            if (excludedIngredients.size === 0) return true;
+            const tags = detectMealTags(meal);
+            return !tags.some(t => excludedIngredients.has(t));
+        }
+
+        // Giải quyết món ăn cho một bữa cụ thể (nếu chứa nguyên liệu bị loại trừ sẽ tự động đổi sang món phù hợp)
+        function resolveMealForSlot(originalMeal, slotKey, dayIdx, presetKey) {
+            if (isMealAllowed(originalMeal)) {
+                return { meal: originalMeal, replaced: false };
+            }
+
+            // 1. Tìm trong cùng chế độ macro (các ngày khác)
+            const pool = [];
+            WEEKLY_MENUS[presetKey].forEach(d => {
+                if (isMealAllowed(d[slotKey])) pool.push(d[slotKey]);
+            });
+            // 2. Bổ sung từ kho món thay thế đa dạng
+            FALLBACK_MEALS[slotKey].forEach(m => {
+                if (isMealAllowed(m)) pool.push(m);
+            });
+            // 3. Nếu vẫn ít, mở rộng sang các chế độ macro khác
+            if (pool.length === 0) {
+                Object.keys(WEEKLY_MENUS).forEach(k => {
+                    if (k !== presetKey) {
+                        WEEKLY_MENUS[k].forEach(d => {
+                            if (isMealAllowed(d[slotKey])) pool.push(d[slotKey]);
+                        });
+                    }
+                });
+            }
+
+            if (pool.length > 0) {
+                return { meal: pool[dayIdx % pool.length], replaced: true };
+            }
+
+            // Trường hợp người dùng tắt gần như toàn bộ nguyên liệu
+            return {
+                meal: {
+                    title: 'Rau củ luộc thập cẩm & Cơm gạo lứt (Tạm thời)',
+                    dishType: 'salad',
+                    items: [
+                        { name: 'Cơm gạo lứt chín / Khoai lang luộc', g: 140 },
+                        { name: 'Rau củ xanh luộc theo sở thích', g: 250 },
+                        { name: 'Dầu ô liu trộn rau', g: 5 }
+                    ]
+                },
+                replaced: true
+            };
         }
 
         // Chuyển đổi chế độ xem Thực đơn: theo ngày / tổng quan cả tuần
@@ -2105,24 +2607,22 @@
             document.getElementById('portion-kcal-label').textContent = fmtNum(targetKcal);
             document.getElementById('portion-guide-text').textContent = getPortionGuide(targetKcal, currentMacro);
 
-            // 1. Vẽ thanh tab Thứ 2 -> Chủ Nhật
+            // 1. Vẽ thanh tab chọn Thứ 2 -> Chủ Nhật
             const dayTabsEl = document.getElementById('day-tabs');
             dayTabsEl.innerHTML = '';
-            menuDays.forEach((item, idx) => {
+            menuDays.forEach((dayObj, idx) => {
                 const isActive = idx === currentDayIndex;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.setAttribute('role', 'tab');
-                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
                 btn.onclick = () => setSelectedDay(idx);
                 btn.className = isActive
-                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition-all'
-                    : 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-all';
-                btn.textContent = item.day;
+                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25 transition-all'
+                    : 'shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 transition-all';
+                btn.textContent = dayObj.day;
                 dayTabsEl.appendChild(btn);
             });
 
-            // 2. Vẽ 4 thẻ bữa ăn chi tiết cho ngày đang chọn (kèm cân nặng từng loại thực phẩm)
+            // 2. Vẽ 4 thẻ bữa ăn chi tiết cho ngày đang chọn (kèm hình ảnh món ăn thật & cân nặng từng loại thực phẩm)
             const activeDay = menuDays[currentDayIndex];
             document.getElementById('active-day-title').textContent = `Thực đơn ${activeDay.day}`;
             document.getElementById('active-day-total').textContent = `Tổng mục tiêu: ${fmtNum(targetKcal)} kcal`;
@@ -2130,16 +2630,20 @@
             const dailyGrid = document.getElementById('daily-meals-grid');
             dailyGrid.innerHTML = '';
 
-            MEAL_SLOTS.forEach((slot) => {
-                const meal = activeDay[slot.key];
+            MEAL_SLOTS.forEach((slot, slotIdx) => {
+                const { meal, replaced } = resolveMealForSlot(activeDay[slot.key], slot.key, currentDayIndex, currentMacro);
                 const mealKcal = Math.round(targetKcal * slot.pct);
                 const mealP = Math.round((mealKcal * (preset.protein / 100)) / 4);
                 const mealC = Math.round((mealKcal * (preset.carb / 100)) / 4);
                 const mealF = Math.round((mealKcal * (preset.fat / 100)) / 9);
+                const dishType = detectDishType(meal, slot.key);
 
                 const itemsHtml = meal.items.map((ing) => `
-                    <li class="flex items-baseline justify-between gap-2 py-1 border-b border-slate-200/50 last:border-b-0 text-xs sm:text-sm">
-                        <span class="text-slate-700">• ${ing.name}</span>
+                    <li class="flex items-baseline justify-between gap-2 py-1.5 border-b border-slate-100 last:border-b-0 text-xs sm:text-sm">
+                        <span class="text-slate-700 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0"></span>
+                            ${ing.name}
+                        </span>
                         <span class="shrink-0 font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100">
                             ${formatScaledQty(ing, scale)}
                         </span>
@@ -2147,43 +2651,57 @@
                 `).join('');
 
                 const card = document.createElement('div');
-                card.className = 'p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-teal-200 transition-all flex flex-col justify-between print-break-inside-avoid';
+                card.style.animationDelay = `${slotIdx * 60}ms`;
+                card.className = 'meal-card animate-fade-in-up rounded-2xl bg-white border border-slate-200/90 hover:border-teal-300 overflow-hidden shadow-sm flex flex-col justify-between print-break-inside-avoid';
                 card.innerHTML = `
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                                <span>${slot.icon}</span> ${slot.label} (${Math.round(slot.pct * 100)}%)
-                            </span>
-                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${slot.badgeClass}">
+                        <!-- Hình ảnh món ăn thật sắc nét -->
+                        <div class="relative h-44 sm:h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                            ${getDishPhotoHtml(dishType, meal.title)}
+                            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-slate-800 shadow-sm backdrop-blur-sm flex items-center gap-1">
+                                    <span>${slot.icon}</span> ${slot.label}
+                                </span>
+                                ${replaced ? '<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500 text-white shadow-sm">✨ Đã đổi món</span>' : ''}
+                            </div>
+                            <span class="absolute top-3 right-3 text-xs font-extrabold px-2.5 py-1 rounded-full border shadow-sm bg-white/95 ${slot.badgeClass}">
                                 ~${fmtNum(mealKcal)} kcal
                             </span>
                         </div>
-                        <h5 class="text-sm sm:text-base font-bold text-slate-900 mb-2">${meal.title}</h5>
-                        <ul class="space-y-0.5">
-                            ${itemsHtml}
-                        </ul>
+
+                        <!-- Nội dung chi tiết & định lượng gram -->
+                        <div class="p-4">
+                            <h5 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5 leading-snug">${meal.title}</h5>
+                            <ul class="space-y-0.5">
+                                ${itemsHtml}
+                            </ul>
+                        </div>
                     </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500">
-                        <span class="text-emerald-700">Đạm: ~${mealP}g</span>
-                        <span class="text-sky-700">Tinh bột: ~${mealC}g</span>
-                        <span class="text-amber-700">Chất béo: ~${mealF}g</span>
+                    <div class="px-4 py-2.5 bg-slate-50/90 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                        <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">Đạm: ~${mealP}g</span>
+                        <span class="text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-100">Tinh bột: ~${mealC}g</span>
+                        <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100">Chất béo: ~${mealF}g</span>
                     </div>
                 `;
                 dailyGrid.appendChild(card);
             });
 
-            // 3. Vẽ bảng Tổng quan cả tuần (7 ngày) với định lượng gram từng món
+            // 3. Vẽ bảng Tổng quan cả tuần (7 ngày) với định lượng gram từng món (đã áp dụng bộ lọc nguyên liệu)
             document.getElementById('wk-kcal-breakfast').textContent = `~${fmtNum(targetKcal * 0.25)} kcal`;
             document.getElementById('wk-kcal-lunch').textContent = `~${fmtNum(targetKcal * 0.35)} kcal`;
             document.getElementById('wk-kcal-snack').textContent = `~${fmtNum(targetKcal * 0.10)} kcal`;
             document.getElementById('wk-kcal-dinner').textContent = `~${fmtNum(targetKcal * 0.30)} kcal`;
 
-            const formatWeeklyCell = (meal) => {
+            const formatWeeklyCell = (resolved) => {
+                const { meal, replaced } = resolved;
                 const list = meal.items
                     .map((ing) => `<span class="inline-block mr-1.5"><strong class="text-teal-800">${formatScaledQty(ing, scale)}</strong> ${ing.name}</span>`)
                     .join('• ');
                 return `
-                    <p class="font-semibold text-slate-900">${meal.title}</p>
+                    <p class="font-semibold text-slate-900">
+                        ${meal.title}
+                        ${replaced ? '<span class="ml-1 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Đã đổi</span>' : ''}
+                    </p>
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${list}</p>
                 `;
             };
@@ -2196,10 +2714,10 @@
                 tr.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50';
                 tr.innerHTML = `
                     <td class="py-3 px-3.5 font-bold text-teal-800 align-top whitespace-nowrap">${dayObj.day}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.breakfast)}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.lunch)}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.snack)}</td>
-                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(dayObj.dinner)}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.breakfast, 'breakfast', idx, currentMacro))}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.lunch, 'lunch', idx, currentMacro))}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.snack, 'snack', idx, currentMacro))}</td>
+                    <td class="py-3 px-3.5 align-top">${formatWeeklyCell(resolveMealForSlot(dayObj.dinner, 'dinner', idx, currentMacro))}</td>
                 `;
                 weeklyTbody.appendChild(tr);
             });
@@ -2315,6 +2833,7 @@
         // Khởi tạo với dữ liệu mẫu (72 kg, 1.65 m, Nam, 25 tuổi, Vận động nhẹ)
         window.addEventListener('DOMContentLoaded', () => {
             renderScaleBar();
+            renderIngredientChips();
             calculateAndRender(false);
         });
     </script>
