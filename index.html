@@ -1,55 +1,724 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Công cụ tính BMI</title>
-<style>
-  body{font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;padding:40px 16px;margin:0}
-  .card{background:#fff;padding:28px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.1);width:100%;max-width:380px}
-  h1{margin:0 0 20px;font-size:22px;text-align:center}
-  label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
-  input{width:100%;padding:10px;border:1px solid #ccd;border-radius:8px;font-size:16px;box-sizing:border-box}
-  button{width:100%;margin-top:20px;padding:12px;background:#2f6fed;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer}
-  button:hover{background:#1f5bd1}
-  #result{margin-top:20px;text-align:center;font-size:16px}
-  #bmi{font-size:36px;font-weight:700}
-  .err{color:#d33}
-  table{width:100%;margin-top:18px;border-collapse:collapse;font-size:13px}
-  td{padding:5px 8px;border-bottom:1px solid #eee}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Cụ Tính Chỉ Số BMI Chuẩn Y Khoa</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font chữ Inter hỗ trợ tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<div class="card">
-  <h1>Tính chỉ số BMI</h1>
-  <label for="w">Cân nặng (kg)</label>
-  <input id="w" type="number" step="0.1" min="0" placeholder="VD: 65">
-  <label for="h">Chiều cao (m)</label>
-  <input id="h" type="number" step="0.01" min="0" placeholder="VD: 1.70">
-  <button onclick="calc()">Tính BMI</button>
-  <div id="result"></div>
-  <table>
-    <tr><td>&lt; 18.5</td><td>Gầy</td></tr>
-    <tr><td>18.5 – 24.9</td><td>Bình thường</td></tr>
-    <tr><td>25 – 29.9</td><td>Thừa cân</td></tr>
-    <tr><td>≥ 30</td><td>Béo phì</td></tr>
-  </table>
-</div>
-<script>
-function calc(){
-  const w=parseFloat(document.getElementById('w').value);
-  const h=parseFloat(document.getElementById('h').value);
-  const r=document.getElementById('result');
-  if(!(w>0)||!(h>0)||h>3){r.innerHTML='<span class="err">Vui lòng nhập cân nặng (kg) và chiều cao (m) hợp lệ.</span>';return;}
-  const b=w/(h*h);
-  let t,c;
-  if(b<18.5){t='Gầy';c='#e6a100'}
-  else if(b<25){t='Bình thường';c='#2a9d4b'}
-  else if(b<30){t='Thừa cân';c='#e67300'}
-  else{t='Béo phì';c='#d33'}
-  r.innerHTML=`<div id="bmi" style="color:${c}">${b.toFixed(1)}</div><div style="color:${c};font-weight:600">${t}</div>`;
-}
-document.addEventListener('keydown',e=>{if(e.key==='Enter')calc()});
-</script>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Thanh tiêu đề (Header) -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20 backdrop-blur-md bg-white/90">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm">
+                    <!-- Icon Y tế / Trái tim -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Tính Chỉ Số BMI</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Đánh giá thể trạng chuẩn y khoa</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                IDI &amp; WPRO / WHO
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        
+        <!-- Lưới 2 cột trên màn hình lớn, 1 cột trên điện thoại -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            
+            <!-- CỘT TRÁI: Form nhập liệu -->
+            <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="mb-5">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Thông số cơ thể</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Nhập cân nặng (kg) và chiều cao (m) của bạn</p>
+                </div>
+
+                <!-- Bộ chọn tiêu chuẩn phân loại -->
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                        Tiêu chuẩn phân loại
+                    </label>
+                    <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="radiogroup" aria-label="Tiêu chuẩn phân loại BMI">
+                        <button type="button" id="std-asia" onclick="setStandard('asia')"
+                            class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-teal-700 shadow-sm">
+                            IDI &amp; WPRO (Châu Á)
+                        </button>
+                        <button type="button" id="std-who" onclick="setStandard('who')"
+                            class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900">
+                            WHO (Quốc tế)
+                        </button>
+                    </div>
+                    <p id="standard-desc" class="text-xs text-slate-500 mt-2">
+                        Khuyến nghị cho người Việt Nam và khu vực Châu Á - Thái Bình Dương.
+                    </p>
+                </div>
+
+                <form id="bmi-form" novalidate class="space-y-4">
+                    <!-- Nhập Cân nặng (kg) -->
+                    <div>
+                        <label for="weight" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Cân nặng
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="weight" name="weight" step="0.1" min="1" max="500"
+                                placeholder="Ví dụ: 65.5"
+                                inputmode="decimal"
+                                class="w-full pl-4 pr-14 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
+                                kg
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Nhập Chiều cao (m) -->
+                    <div>
+                        <label for="height" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Chiều cao
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="height" name="height" step="0.01" min="0.3" max="3.0"
+                                placeholder="Ví dụ: 1.70"
+                                inputmode="decimal"
+                                class="w-full pl-4 pr-14 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400 select-none">
+                                m
+                            </span>
+                        </div>
+
+                        <!-- Cảnh báo thông minh khi người dùng lỡ nhập cm (giá trị > 3) -->
+                        <div id="cm-warning" class="hidden mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2 text-xs text-amber-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                <span id="cm-warning-text">Có vẻ bạn đang nhập theo centimet (cm)?</span>
+                            </div>
+                            <button type="button" id="convert-cm-btn"
+                                class="shrink-0 text-xs font-semibold text-amber-900 bg-amber-200/80 hover:bg-amber-300 px-2.5 py-1 rounded-lg transition-colors">
+                                Đổi sang m
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thông báo lỗi nhập liệu -->
+                    <div id="error-box" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="error-message">Vui lòng nhập đầy đủ thông tin hợp lệ.</span>
+                    </div>
+
+                    <!-- Các nút hành động -->
+                    <div class="pt-2 flex gap-3">
+                        <button type="submit"
+                            class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold text-sm sm:text-base shadow-sm shadow-teal-600/20 active:scale-[0.99] transition-all">
+                            Tính BMI
+                        </button>
+                        <button type="button" id="reset-btn"
+                            class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base active:scale-[0.99] transition-all">
+                            Đặt lại
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Ghi chú công thức -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span class="font-medium">Công thức tính:</span>
+                        <span class="font-mono font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                            BMI = Cân nặng (kg) / [Chiều cao (m)]²
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CỘT PHẢI: Kết quả & Thước đo -->
+            <section class="lg:col-span-7 space-y-6">
+                
+                <!-- Khối hiển thị kết quả -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    
+                    <!-- Trạng thái chờ (chưa nhập) -->
+                    <div id="empty-state" class="py-10 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">Chưa có dữ liệu tính toán</h3>
+                        <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+                            Nhập cân nặng và chiều cao của bạn ở biểu mẫu bên cạnh, sau đó nhấn <strong>Tính BMI</strong> để xem kết quả chi tiết.
+                        </p>
+                    </div>
+
+                    <!-- Trạng thái có kết quả -->
+                    <div id="result-state" class="hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chỉ số BMI của bạn</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="bmi-value" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">0.0</span>
+                                    <span class="text-sm font-semibold text-slate-400">kg/m²</span>
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Phân loại thể trạng</p>
+                                <span id="bmi-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold">
+                                    <span id="bmi-badge-dot" class="w-2 h-2 rounded-full"></span>
+                                    <span id="bmi-category-label">Bình thường</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Thanh thước đo BMI (Gauge / Scale Bar) -->
+                        <div class="mt-6 mb-2">
+                            <div class="flex justify-between text-xs font-medium text-slate-400 mb-2">
+                                <span>Thước đo BMI (<span id="scale-std-name">IDI &amp; WPRO</span>)</span>
+                                <span id="bmi-range-hint" class="text-slate-600 font-semibold"></span>
+                            </div>
+                            
+                            <div class="relative pt-5 pb-6">
+                                <!-- Con trỏ di chuyển mượt mà -->
+                                <div id="bmi-pointer" class="absolute top-0 -translate-x-1/2 transition-all duration-700 ease-out z-10" style="left: 50%;">
+                                    <div class="flex flex-col items-center">
+                                        <span id="pointer-val" class="text-[11px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-md shadow-sm">22.0</span>
+                                        <div class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[6px] border-t-slate-900"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Thanh màu phân đoạn -->
+                                <div id="scale-bar" class="h-3.5 w-full rounded-full overflow-hidden flex shadow-inner bg-slate-100">
+                                    <!-- Các đoạn màu sẽ được render động theo tiêu chuẩn -->
+                                </div>
+
+                                <!-- Nhãn mốc số dưới thanh thước đo -->
+                                <div id="scale-ticks" class="relative h-4 mt-1.5 text-[11px] font-medium text-slate-400">
+                                    <!-- Các mốc số sẽ được render động -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Khoảng cân nặng lý tưởng & Chênh lệch -->
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100">
+                                <p class="text-xs font-semibold text-teal-700 uppercase tracking-wide">Cân nặng lý tưởng</p>
+                                <p id="ideal-weight-range" class="text-lg font-bold text-slate-900 mt-1">-- - -- kg</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Tương ứng chiều cao <span id="res-height-text" class="font-medium text-slate-700"></span></p>
+                            </div>
+                            <div id="diff-card" class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Đánh giá chênh lệch</p>
+                                <p id="weight-diff-text" class="text-sm font-bold text-slate-800 mt-1.5 leading-snug">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng tham chiếu phân loại BMI -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Bảng tham chiếu phân loại BMI</h3>
+                            <p id="table-subtitle" class="text-xs text-slate-500 mt-0.5">Theo tiêu chuẩn IDI &amp; WPRO (Châu Á - Thái Bình Dương)</p>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Đơn vị: kg/m²</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-100">
+                                    <th class="py-3 px-5 sm:px-6">Phân loại</th>
+                                    <th class="py-3 px-5 sm:px-6 text-right">Chỉ số BMI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reference-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dữ liệu bảng được render bằng JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- Lưu ý y khoa -->
+        <footer class="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <strong class="text-slate-700">Lưu ý y khoa:</strong> Chỉ số BMI là công cụ sàng lọc phổ biến giúp ước lượng tình trạng cân nặng ở người trưởng thành (từ 18 tuổi trở lên). Tuy nhiên, BMI không phân biệt được khối lượng cơ bắp và mỡ thừa, do đó có thể không phản ánh chính xác ở vận động viên, phụ nữ mang thai hoặc người cao tuổi. Hãy tham khảo ý kiến bác sĩ hoặc chuyên gia dinh dưỡng để được tư vấn toàn diện.
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * Cấu hình 2 tiêu chuẩn phân loại BMI:
+         * - asia: IDI & WPRO (Châu Á - Thái Bình Dương)
+         * - who: Tổ chức Y tế Thế giới (Quốc tế)
+         */
+        const STANDARDS = {
+            asia: {
+                name: 'IDI & WPRO',
+                fullName: 'IDI & WPRO (Châu Á - Thái Bình Dương)',
+                desc: 'Khuyến nghị cho người Việt Nam và khu vực Châu Á - Thái Bình Dương.',
+                normalMin: 18.5,
+                normalMax: 22.9,
+                scaleMin: 14,
+                scaleMax: 35,
+                ticks: [18.5, 23, 25, 30],
+                categories: [
+                    {
+                        id: 'underweight',
+                        label: 'Thiếu cân (Gầy)',
+                        rangeText: '< 18.5',
+                        min: 0,
+                        max: 18.5,
+                        barColor: 'bg-sky-400',
+                        dotColor: 'bg-sky-500',
+                        badgeClass: 'bg-sky-100 text-sky-800',
+                        rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900'
+                    },
+                    {
+                        id: 'normal',
+                        label: 'Bình thường',
+                        rangeText: '18.5 – 22.9',
+                        min: 18.5,
+                        max: 23.0,
+                        barColor: 'bg-emerald-500',
+                        dotColor: 'bg-emerald-500',
+                        badgeClass: 'bg-emerald-100 text-emerald-800',
+                        rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900'
+                    },
+                    {
+                        id: 'overweight',
+                        label: 'Thừa cân / Tiền béo phì',
+                        rangeText: '23.0 – 24.9',
+                        min: 23.0,
+                        max: 25.0,
+                        barColor: 'bg-amber-400',
+                        dotColor: 'bg-amber-500',
+                        badgeClass: 'bg-amber-100 text-amber-800',
+                        rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900'
+                    },
+                    {
+                        id: 'obese1',
+                        label: 'Béo phì độ I',
+                        rangeText: '25.0 – 29.9',
+                        min: 25.0,
+                        max: 30.0,
+                        barColor: 'bg-orange-500',
+                        dotColor: 'bg-orange-500',
+                        badgeClass: 'bg-orange-100 text-orange-800',
+                        rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900'
+                    },
+                    {
+                        id: 'obese2',
+                        label: 'Béo phì độ II',
+                        rangeText: '≥ 30.0',
+                        min: 30.0,
+                        max: Infinity,
+                        barColor: 'bg-rose-600',
+                        dotColor: 'bg-rose-600',
+                        badgeClass: 'bg-rose-100 text-rose-800',
+                        rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900'
+                    }
+                ]
+            },
+            who: {
+                name: 'WHO',
+                fullName: 'WHO (Tổ chức Y tế Thế giới)',
+                desc: 'Tiêu chuẩn quốc tế áp dụng rộng rãi trên toàn cầu.',
+                normalMin: 18.5,
+                normalMax: 24.9,
+                scaleMin: 14,
+                scaleMax: 44,
+                ticks: [18.5, 25, 30, 35, 40],
+                categories: [
+                    {
+                        id: 'underweight',
+                        label: 'Thiếu cân (Gầy)',
+                        rangeText: '< 18.5',
+                        min: 0,
+                        max: 18.5,
+                        barColor: 'bg-sky-400',
+                        dotColor: 'bg-sky-500',
+                        badgeClass: 'bg-sky-100 text-sky-800',
+                        rowHighlight: 'bg-sky-50/90 font-semibold text-sky-900'
+                    },
+                    {
+                        id: 'normal',
+                        label: 'Bình thường',
+                        rangeText: '18.5 – 24.9',
+                        min: 18.5,
+                        max: 25.0,
+                        barColor: 'bg-emerald-500',
+                        dotColor: 'bg-emerald-500',
+                        badgeClass: 'bg-emerald-100 text-emerald-800',
+                        rowHighlight: 'bg-emerald-50/90 font-semibold text-emerald-900'
+                    },
+                    {
+                        id: 'overweight',
+                        label: 'Thừa cân',
+                        rangeText: '25.0 – 29.9',
+                        min: 25.0,
+                        max: 30.0,
+                        barColor: 'bg-amber-400',
+                        dotColor: 'bg-amber-500',
+                        badgeClass: 'bg-amber-100 text-amber-800',
+                        rowHighlight: 'bg-amber-50/90 font-semibold text-amber-900'
+                    },
+                    {
+                        id: 'obese1',
+                        label: 'Béo phì độ I',
+                        rangeText: '30.0 – 34.9',
+                        min: 30.0,
+                        max: 35.0,
+                        barColor: 'bg-orange-500',
+                        dotColor: 'bg-orange-500',
+                        badgeClass: 'bg-orange-100 text-orange-800',
+                        rowHighlight: 'bg-orange-50/90 font-semibold text-orange-900'
+                    },
+                    {
+                        id: 'obese2',
+                        label: 'Béo phì độ II',
+                        rangeText: '35.0 – 39.9',
+                        min: 35.0,
+                        max: 40.0,
+                        barColor: 'bg-red-500',
+                        dotColor: 'bg-red-500',
+                        badgeClass: 'bg-red-100 text-red-800',
+                        rowHighlight: 'bg-red-50/90 font-semibold text-red-900'
+                    },
+                    {
+                        id: 'obese3',
+                        label: 'Béo phì độ III',
+                        rangeText: '≥ 40.0',
+                        min: 40.0,
+                        max: Infinity,
+                        barColor: 'bg-rose-700',
+                        dotColor: 'bg-rose-700',
+                        badgeClass: 'bg-rose-100 text-rose-900',
+                        rowHighlight: 'bg-rose-50/90 font-semibold text-rose-900'
+                    }
+                ]
+            }
+        };
+
+        // Trạng thái ứng dụng
+        let currentStandard = 'asia';
+        let lastResult = null; // Lưu kết quả gần nhất { weight, height, bmi }
+
+        // Lấy các phần tử DOM
+        const form = document.getElementById('bmi-form');
+        const weightInput = document.getElementById('weight');
+        const heightInput = document.getElementById('height');
+        const resetBtn = document.getElementById('reset-btn');
+        const cmWarning = document.getElementById('cm-warning');
+        const cmWarningText = document.getElementById('cm-warning-text');
+        const convertCmBtn = document.getElementById('convert-cm-btn');
+        const errorBox = document.getElementById('error-box');
+        const errorMessage = document.getElementById('error-message');
+
+        const emptyState = document.getElementById('empty-state');
+        const resultState = document.getElementById('result-state');
+        const bmiValueEl = document.getElementById('bmi-value');
+        const bmiBadgeEl = document.getElementById('bmi-badge');
+        const bmiBadgeDotEl = document.getElementById('bmi-badge-dot');
+        const bmiCategoryLabelEl = document.getElementById('bmi-category-label');
+        const scaleStdNameEl = document.getElementById('scale-std-name');
+        const bmiRangeHintEl = document.getElementById('bmi-range-hint');
+        const bmiPointerEl = document.getElementById('bmi-pointer');
+        const pointerValEl = document.getElementById('pointer-val');
+        const scaleBarEl = document.getElementById('scale-bar');
+        const scaleTicksEl = document.getElementById('scale-ticks');
+        const idealWeightRangeEl = document.getElementById('ideal-weight-range');
+        const resHeightTextEl = document.getElementById('res-height-text');
+        const weightDiffTextEl = document.getElementById('weight-diff-text');
+        const diffCardEl = document.getElementById('diff-card');
+
+        const tableSubtitleEl = document.getElementById('table-subtitle');
+        const referenceTbodyEl = document.getElementById('reference-tbody');
+
+        /**
+         * Chuyển đổi tiêu chuẩn phân loại (IDI & WPRO hoặc WHO)
+         */
+        function setStandard(std) {
+            currentStandard = std;
+            const stdAsiaBtn = document.getElementById('std-asia');
+            const stdWhoBtn = document.getElementById('std-who');
+            const descEl = document.getElementById('standard-desc');
+
+            if (std === 'asia') {
+                stdAsiaBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-teal-700 shadow-sm';
+                stdWhoBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900';
+            } else {
+                stdWhoBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-teal-700 shadow-sm';
+                stdAsiaBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900';
+            }
+
+            descEl.textContent = STANDARDS[std].desc;
+            renderScaleBar();
+            
+            // Nếu đã có kết quả, cập nhật lại ngay theo tiêu chuẩn mới
+            if (lastResult) {
+                displayResult(lastResult.weight, lastResult.height, lastResult.bmi);
+            } else {
+                renderReferenceTable(null);
+            }
+        }
+
+        /**
+         * Tìm phân loại tương ứng với chỉ số BMI
+         */
+        function getCategory(bmi, stdKey) {
+            const categories = STANDARDS[stdKey].categories;
+            for (const cat of categories) {
+                if (bmi >= cat.min && bmi < cat.max) {
+                    return cat;
+                }
+            }
+            return categories[categories.length - 1];
+        }
+
+        /**
+         * Vẽ thanh thước đo màu và các mốc số theo tiêu chuẩn hiện tại
+         */
+        function renderScaleBar() {
+            const config = STANDARDS[currentStandard];
+            const totalSpan = config.scaleMax - config.scaleMin;
+
+            // Vẽ các đoạn màu
+            scaleBarEl.innerHTML = '';
+            config.categories.forEach((cat) => {
+                const segStart = Math.max(cat.min, config.scaleMin);
+                const segEnd = Math.min(cat.max, config.scaleMax);
+                if (segEnd > segStart) {
+                    const widthPct = ((segEnd - segStart) / totalSpan) * 100;
+                    const div = document.createElement('div');
+                    div.className = `${cat.barColor} h-full transition-all duration-300`;
+                    div.style.width = `${widthPct}%`;
+                    div.title = `${cat.label} (${cat.rangeText})`;
+                    scaleBarEl.appendChild(div);
+                }
+            });
+
+            // Vẽ các mốc số bên dưới
+            scaleTicksEl.innerHTML = '';
+            config.ticks.forEach((tick) => {
+                const posPct = ((tick - config.scaleMin) / totalSpan) * 100;
+                const span = document.createElement('span');
+                span.className = 'absolute -translate-x-1/2';
+                span.style.left = `${posPct}%`;
+                span.textContent = tick;
+                scaleTicksEl.appendChild(span);
+            });
+        }
+
+        /**
+         * Vẽ bảng tham chiếu phân loại và làm nổi bật dòng hiện tại
+         */
+        function renderReferenceTable(activeCategoryId) {
+            const config = STANDARDS[currentStandard];
+            tableSubtitleEl.textContent = `Theo tiêu chuẩn ${config.fullName}`;
+            referenceTbodyEl.innerHTML = '';
+
+            config.categories.forEach((cat) => {
+                const isActive = cat.id === activeCategoryId;
+                const tr = document.createElement('tr');
+                tr.className = isActive
+                    ? `${cat.rowHighlight} transition-colors`
+                    : 'hover:bg-slate-50/80 text-slate-700 transition-colors';
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-5 sm:px-6 flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full ${cat.dotColor} shrink-0"></span>
+                        <span>${cat.label}</span>
+                        ${isActive ? '<span class="ml-1.5 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/80 shadow-sm border border-black/5">Của bạn</span>' : ''}
+                    </td>
+                    <td class="py-3.5 px-5 sm:px-6 text-right font-mono ${isActive ? 'font-bold' : 'font-medium text-slate-600'}">
+                        ${cat.rangeText}
+                    </td>
+                `;
+                referenceTbodyEl.appendChild(tr);
+            });
+        }
+
+        /**
+         * Hiển thị kết quả tính toán BMI
+         */
+        function displayResult(weight, height, bmi) {
+            const config = STANDARDS[currentStandard];
+            const category = getCategory(bmi, currentStandard);
+            const bmiFormatted = bmi.toFixed(1);
+
+            emptyState.classList.add('hidden');
+            resultState.classList.remove('hidden');
+
+            // Số BMI & Nhãn phân loại
+            bmiValueEl.textContent = bmiFormatted;
+            bmiCategoryLabelEl.textContent = category.label;
+            bmiBadgeEl.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold ${category.badgeClass}`;
+            bmiBadgeDotEl.className = `w-2 h-2 rounded-full ${category.dotColor}`;
+
+            // Cập nhật thước đo & con trỏ
+            scaleStdNameEl.textContent = config.name;
+            bmiRangeHintEl.textContent = `Ngưỡng bình thường: ${config.normalMin} – ${config.normalMax}`;
+            pointerValEl.textContent = bmiFormatted;
+
+            const clampedBmi = Math.max(config.scaleMin, Math.min(config.scaleMax, bmi));
+            const pointerPct = ((clampedBmi - config.scaleMin) / (config.scaleMax - config.scaleMin)) * 100;
+            // Giữ con trỏ không bị tràn sát mép
+            const safePct = Math.max(3, Math.min(97, pointerPct));
+            bmiPointerEl.style.left = `${safePct}%`;
+
+            // Tính khoảng cân nặng lý tưởng
+            const idealMin = config.normalMin * height * height;
+            const idealMax = config.normalMax * height * height;
+            idealWeightRangeEl.textContent = `${idealMin.toFixed(1)} – ${idealMax.toFixed(1)} kg`;
+            resHeightTextEl.textContent = `${height.toFixed(2)} m`;
+
+            // Tính chênh lệch cân nặng
+            if (weight < idealMin) {
+                const diff = (idealMin - weight).toFixed(1);
+                weightDiffTextEl.innerHTML = `Cần tăng thêm ít nhất <span class="text-sky-700">${diff} kg</span> để đạt mức cân nặng bình thường.`;
+                diffCardEl.className = 'p-4 rounded-xl bg-sky-50/70 border border-sky-100';
+            } else if (weight > idealMax) {
+                const diff = (weight - idealMax).toFixed(1);
+                weightDiffTextEl.innerHTML = `Cần giảm ít nhất <span class="text-rose-700">${diff} kg</span> để đưa cân nặng về mức bình thường.`;
+                diffCardEl.className = 'p-4 rounded-xl bg-rose-50/70 border border-rose-100';
+            } else {
+                weightDiffTextEl.innerHTML = `<span class="text-emerald-700">Tuyệt vời!</span> Cân nặng của bạn đang nằm trong khoảng lý tưởng.`;
+                diffCardEl.className = 'p-4 rounded-xl bg-emerald-50/70 border border-emerald-100';
+            }
+
+            // Cập nhật bảng tham chiếu với dòng được highlight
+            renderReferenceTable(category.id);
+        }
+
+        /**
+         * Hiển thị / ẩn thông báo lỗi
+         */
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        /**
+         * Kiểm tra cảnh báo nếu người dùng lỡ nhập chiều cao theo cm (> 3)
+         */
+        heightInput.addEventListener('input', () => {
+            hideError();
+            const val = parseFloat(heightInput.value);
+            if (!isNaN(val) && val > 3) {
+                const converted = (val / 100).toFixed(2);
+                cmWarningText.textContent = `Bạn đang nhập ${val}. Nếu đây là cm, hãy đổi sang ${converted} m.`;
+                cmWarning.classList.remove('hidden');
+            } else {
+                cmWarning.classList.add('hidden');
+            }
+        });
+
+        weightInput.addEventListener('input', hideError);
+
+        // Nút chuyển đổi nhanh từ cm sang m
+        convertCmBtn.addEventListener('click', () => {
+            const val = parseFloat(heightInput.value);
+            if (!isNaN(val) && val > 3) {
+                heightInput.value = (val / 100).toFixed(2);
+                cmWarning.classList.add('hidden');
+                hideError();
+            }
+        });
+
+        // Xử lý submit form (nút Tính BMI hoặc nhấn Enter)
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            hideError();
+
+            const weight = parseFloat(weightInput.value);
+            const height = parseFloat(heightInput.value);
+
+            if (isNaN(weight) || weight <= 0 || weight > 500) {
+                showError('Vui lòng nhập cân nặng hợp lệ (từ 1 đến 500 kg).');
+                weightInput.focus();
+                return;
+            }
+
+            if (isNaN(height) || height <= 0) {
+                showError('Vui lòng nhập chiều cao hợp lệ theo đơn vị mét (ví dụ: 1.70).');
+                heightInput.focus();
+                return;
+            }
+
+            if (height > 3) {
+                showError('Chiều cao tính theo mét không thể lớn hơn 3 m. Hãy bấm "Đổi sang m" nếu bạn nhập theo cm.');
+                heightInput.focus();
+                return;
+            }
+
+            if (height < 0.3) {
+                showError('Chiều cao quá nhỏ. Vui lòng kiểm tra lại (tối thiểu 0.3 m).');
+                heightInput.focus();
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            lastResult = { weight, height, bmi };
+            displayResult(weight, height, bmi);
+        });
+
+        // Xử lý nút Đặt lại (Reset)
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            hideError();
+            cmWarning.classList.add('hidden');
+            lastResult = null;
+            resultState.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            renderReferenceTable(null);
+            weightInput.focus();
+        });
+
+        // Khởi tạo giao diện ban đầu
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScaleBar();
+            renderReferenceTable(null);
+        });
+    </script>
 </body>
 </html>
